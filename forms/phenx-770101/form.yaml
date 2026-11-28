@@ -1,0 +1,56 @@
+id: phenx-770101
+title: Self-Reported General Health Status
+description: The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health;
+  official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+_sourceData:
+  phenx:
+    protocolId: '770101'
+    title: Self-Reported General Health Status
+    url: https://www.phenxtoolkit.org/protocols/view/770101
+    doi: https://doi.org/10.82568/phenx_toolkit/770101
+    protocolReleaseDate: '2016-08-30'
+    instrument: https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX770101.zip
+    instrumentSha256: 5ea02503ce84b171fa783bdc8011786590efb3614aa79878e3315c91c337e607
+    retrievedOn: '2026-11-28'
+    originalSource: CDC/NCHS, 2014 National Health Interview Survey, Family Questionnaire, PHSTAT (FHS.500_00.000).
+      Questionnaire version dated May 28, 2015.
+    originalQuestionnaireUrl: https://ftp.cdc.gov/pub/health_statistics/NCHS/Survey_Questionnaires/NHIS/2014/english/qfamily.pdf
+    originalRights: CDC/NCHS identifies the 2014 NHIS questionnaires as public domain. See Guidelines
+      for Citation of Data Source, PDF page 6.
+    originalRightsUrl: https://ftp.cdc.gov/pub/health_Statistics/nchs/Dataset_Documentation/NHIS/2014/srvydesc.pdf#page=6
+    license: https://creativecommons.org/licenses/by/4.0/
+    licenseNoticeUrl: https://www.phenxtoolkit.org/resources/download
+    attribution: The Web-based PhenX Toolkit currently receives funding from the National Institutes of
+      Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+    adaptations:
+    - Converted the English REDCap instrument to native eSheet YAML and omitted the administrative REDCap
+      record ID.
+    - Used the source wording for a respondent answering about their own health, substituting “your” for
+      the interviewer’s self/proxy prompt.
+pages:
+- id: survey
+  fields:
+  - id: PX770101010000
+    fieldType: radio
+    question: Would you say your health in general is excellent, very good, good, fair, or poor?
+    options:
+    - id: '1'
+      value: Excellent
+    - id: '2'
+      value: Very good
+    - id: '3'
+      value: Good
+    - id: '4'
+      value: Fair
+    - id: '5'
+      value: Poor
+    - id: '7'
+      value: Refused
+    - id: '9'
+      value: Don't know
+    _sourceData:
+      phenx:
+        variableId: PX770101010000
+        redcapName: selfreported_health_status_assessment
+        originalQuestion: 'Would you say [fill: your/ALIAS''s] health in general is excellent, very good,
+          good, fair, or poor?'
