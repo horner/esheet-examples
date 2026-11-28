@@ -1,0 +1,13 @@
+{
+  "toolkitRelease": "November 20, 2026, Ver 49.5",
+  "officialIndexes": {
+    "protocols": "https://www.phenxtoolkit.org/protocols",
+    "available": "https://www.phenxtoolkit.org/protocols?avail%5B%5D=1",
+    "limited": "https://www.phenxtoolkit.org/protocols?avail%5B%5D=2",
+    "redcap": "https://www.phenxtoolkit.org/resources/redcap"
+  },
+  "sha256": {
+    "protocols.tsv": "4ca3234afdf9654d9d8eda65bafa3421e8f640ff126cbc76870743df7a28057b",
+    "redcap.tsv": "d9c45ac9b8faa1d740a9612ea5ef0aa1c6f6d155fb9028147b7063fa462bd591"
+  }
+}

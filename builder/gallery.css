@@ -1,0 +1,344 @@
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #182d33;
+  background: #f5f7f8;
+}
+body {
+  margin: 0;
+}
+.skip {
+  position: absolute;
+  top: -5em;
+  z-index: 10;
+  left: 0.5rem;
+  background: white;
+  padding: 0.75rem;
+}
+.skip:focus {
+  top: 0.5rem;
+}
+.app-bar,
+.library,
+.feature-heading,
+.record-note,
+.edit-help {
+  box-sizing: border-box;
+}
+.app-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem clamp(1rem, 3vw, 2rem);
+  background: #123c44;
+  color: white;
+  line-height: 1.4;
+}
+.brand {
+  font-weight: 750;
+  font-size: 1.375rem;
+  letter-spacing: -0.04em;
+}
+.divider {
+  width: 1px;
+  align-self: stretch;
+  background: #618085;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(16rem, 19.5rem) minmax(0, 1fr);
+  min-height: calc(100vh - 3.5rem);
+}
+.library {
+  padding: 1.5rem 1rem;
+  background: #fff;
+  border-right: 1px solid #ccd8d9;
+  max-height: calc(100dvh - 3.5rem);
+  overflow: auto;
+  position: sticky;
+  top: 0;
+}
+.library h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1.2rem;
+}
+.search-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+.library input {
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid #80949a;
+  border-radius: 0.4rem;
+  font: inherit;
+  color: inherit;
+  min-height: 2.6rem;
+  padding: 0.5rem 0.65rem;
+  background: white;
+}
+.library button,
+.mobile-library,
+.record-note button {
+  font: inherit;
+  cursor: pointer;
+}
+.library-modes {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0.7rem 0;
+}
+.library-modes button,
+.more,
+.mobile-library,
+.record-note button {
+  border: 1px solid #a0b1b4;
+  border-radius: 0.4rem;
+  background: white;
+  color: #26464d;
+  padding: 0.5rem 0.55rem;
+}
+.library-modes button {
+  font-size: 0.8125rem;
+  flex: 1;
+}
+.library-modes button[aria-pressed='true'] {
+  color: #fff;
+  background: #195861;
+  border-color: #195861;
+}
+.result-count {
+  color: #52696e;
+  font-size: 0.8rem;
+  margin: 0.9rem 0 0.4rem;
+}
+.results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.results button {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  text-align: left;
+  padding: 0.75rem 0.65rem;
+  border: 0;
+  border-left: 0.22rem solid transparent;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: inherit;
+}
+.results strong {
+  display: block;
+  font-size: 0.93rem;
+  line-height: 1.35;
+}
+.results span {
+  display: block;
+  margin-top: 0.22rem;
+  color: #52696e;
+  font-size: 0.78rem;
+}
+.results button:hover {
+  background: #f1f5f5;
+}
+.results button[aria-current='true'] {
+  background: #e6f2f0;
+  border-color: #19736e;
+}
+.more {
+  margin-top: 0.7rem;
+  width: 100%;
+}
+.library :focus-visible,
+.resources a:focus-visible,
+.mobile-library:focus-visible,
+.record-note :focus-visible {
+  outline: 3px solid #076cb3;
+  outline-offset: 2px;
+}
+.workspace {
+  min-width: 0;
+  padding: clamp(0.9rem, 2.6vw, 2rem);
+}
+.feature-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.6rem 1.5rem;
+}
+.heading-copy {
+  min-width: 0;
+}
+.protocol-meta {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #3d696b;
+}
+.feature-heading h1,
+.record-note h1 {
+  margin: 0.3rem 0 0;
+  font-size: clamp(1.5rem, 2.6vw, 2.3rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+.feature-heading h1:focus {
+  outline: 0;
+}
+.resources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.85rem;
+}
+.resources a,
+.record-note a,
+.source-details a,
+.usage-note a {
+  color: #0e6268;
+  text-underline-offset: 0.16em;
+  font-weight: 600;
+}
+.resources a {
+  font-size: 0.87rem;
+}
+.edit-help,
+.record-note p {
+  color: #52696e;
+  line-height: 1.5;
+}
+.edit-help {
+  font-size: 0.875rem;
+  margin: 0.7rem 0 1.1rem;
+}
+.usage-note {
+  margin: 0 0 1rem;
+  padding: 0.8rem 1rem;
+  background: #fff8e8;
+  border-left: 0.25rem solid #a56812;
+  line-height: 1.5;
+}
+.usage-note h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+.usage-note p {
+  margin: 0.3rem 0;
+}
+.source-details {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.source-details summary {
+  width: fit-content;
+  cursor: pointer;
+  color: #195861;
+  font-weight: 650;
+}
+.source-details dl {
+  max-width: 72ch;
+  margin: 0.5rem 0 0;
+  padding: 0.8rem 1rem;
+  border-left: 0.2rem solid #a7c7c6;
+  background: white;
+}
+.source-details dt {
+  margin-top: 0.7rem;
+  font-weight: 650;
+}
+.source-details dt:first-child {
+  margin: 0;
+}
+.source-details dd,
+.source-details ul {
+  margin: 0;
+}
+.source-details ul {
+  padding-left: 1.3em;
+  list-style: disc;
+}
+.term-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.8rem;
+}
+.builder-frame {
+  background: #fff;
+  border: 1px solid #ccd8d9;
+  border-radius: 0.7rem;
+  min-width: 0;
+  max-width: 100%;
+}
+.record-note {
+  margin-top: 1rem;
+  background: white;
+  border: 1px solid #ccd8d9;
+  border-radius: 0.7rem;
+  padding: 1.25rem;
+}
+.record-note h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.record-note p {
+  margin: 0.6rem 0;
+}
+.mobile-library {
+  display: none;
+}
+@media (max-width: 960px) {
+  .layout {
+    display: block;
+  }
+  .mobile-library {
+    display: block;
+    margin-left: auto;
+    border-color: #acc8ca;
+    background: transparent;
+    color: white;
+    font-size: 0.875rem;
+  }
+  .library {
+    display: none;
+    position: static;
+    border-right: 0;
+    max-height: 65dvh;
+    border-bottom: 1px solid #ccd8d9;
+  }
+  .library.open {
+    display: block;
+  }
+  .workspace {
+    padding: 1rem 0.65rem;
+  }
+  .builder-frame {
+    border-radius: 0.4rem;
+  }
+}
+
+/* The native dry-run dialog makes the rest of the page inert when opened.
+   Keep its ancestor visible on phones so its dismissal button accepts taps. */
+@media (max-width: 1023px) {
+  .builder-frame .builder-header > div:has(> dialog:modal) {
+    display: block !important;
+  }
+}
+
+.catalog-notice {
+  margin: 1.25rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #52696e;
+  max-width: 60rem;
+}
+.catalog-notice p {
+  margin: 0;
+}
+.catalog-notice a {
+  color: #0e6268;
+}

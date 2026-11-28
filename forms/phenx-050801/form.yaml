@@ -1,0 +1,704 @@
+id: phenx-050801
+title: Percent Energy from Fat
+description: The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health;
+  official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+_sourceData:
+  phenx:
+    protocolId: '050801'
+    title: Percent Energy from Fat
+    url: https://www.phenxtoolkit.org/protocols/view/50801
+    doi: https://doi.org/10.82568/phenx_toolkit/050801
+    protocolReleaseDate: '2009-10-30'
+    instrument: https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX050801.zip
+    instrumentSha256: '43d5d97a1be7190e65b0577922b9a5df6eed97e8f97ec7aebb998579dc58b209'
+    retrievedOn: '2026-11-28'
+    originalSource: National Cancer Institute. (1996). Percentage energy from fat short instrument (PFat).
+      Retrieved from http://appliedresearch.cancer.gov/diet/screeners/fat/
+    originalQuestionnaireUrl: https://epi.grants.cancer.gov/diet/screeners/fat/
+    originalRights: The U.S. National Cancer Institute identifies the Percentage Energy from Fat instrument
+      as public domain.
+    originalRightsUrl: https://epi.grants.cancer.gov/diet/screeners/fat/
+    license: https://creativecommons.org/licenses/by/4.0/
+    licenseNoticeUrl: https://www.phenxtoolkit.org/resources/download
+    attribution: The Web-based PhenX Toolkit currently receives funding from the National Institutes of
+      Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+    adaptations:
+    - Converted the English REDCap instrument to native eSheet fields and omitted its administrative record
+      ID.
+    - Kept the REDCap option identifiers beginning with UNDEFINED_CODE verbatim. These identifiers distinguish
+      labeled choices within each field.
+    loinc:
+    - '62285-2'
+    variableIds:
+      pxt50801_cereal_frequency: PX050801010100
+      skim_milk_frequency: PX050801010200
+      egg_frequency: PX050801010300
+      sausage_bacon_frequency: PX050801010400
+      butter_on_bread_frequency: PX050801010500
+      pxt50801_orange_juice_frequency: PX050801010600
+      pxt50801_fruit_frequency: PX050801010700
+      hot_dog_frequency: PX050801010800
+      pxt50801_cheese_frequency: PX050801010900
+      pxt50801_french_fries_frequency: PX050801011000
+      butter_on_vegetable_frequency: PX050801011100
+      mayonnaise_frequency: PX050801011200
+      salad_dressing_frequency: PX050801011300
+      rice_frequency: PX050801011400
+      butter_on_rice_frequency: PX050801011500
+      reduced_fat_margarine_frequency: PX050801020000
+      diet_in_fat: PX050801030000
+  redcap:
+    administrativeRecord: phenx_percent_energy_from_fat_record_id
+pages:
+- id: survey
+  fields:
+  - id: PX050801010100
+    fieldType: radio
+    question: Think about your eating habits over the past 12 months. About how often did you eat Cold
+      cereal? Remember breakfast, lunch, dinner, snacks, and eating out. Choose only one answer.
+    options:
+    - id: UNDEFINED_CODE
+      value: Never
+    - id: UNDEFINED_CODE_1
+      value: Less than Once Per Month
+    - id: UNDEFINED_CODE_2
+      value: '1-3 Times Per Month'
+    - id: UNDEFINED_CODE_3
+      value: '1-2 Times Per Week'
+    - id: UNDEFINED_CODE_4
+      value: '3-4 Times Per Week'
+    - id: UNDEFINED_CODE_5
+      value: '5-6 Times Per Week'
+    - id: UNDEFINED_CODE_6
+      value: '1 Time Per Day'
+    - id: UNDEFINED_CODE_7
+      value: '2 or More Times Per Day'
+    _sourceData:
+      phenx:
+        variableId: PX050801010100
+        variableIdSource: source.json variableIds
+        redcapName: pxt50801_cereal_frequency
+        originalQuestion: Think about your eating habits over the past 12 months. About how often did
+          you eat Cold cereal? Remember breakfast, lunch, dinner, snacks, and eating out. Choose only
+          one answer.
+        sourcePlaceholderCodes:
+        - UNDEFINED_CODE
+        - UNDEFINED_CODE_1
+        - UNDEFINED_CODE_2
+        - UNDEFINED_CODE_3
+        - UNDEFINED_CODE_4
+        - UNDEFINED_CODE_5
+        - UNDEFINED_CODE_6
+        - UNDEFINED_CODE_7
+        fieldNote: PX050801
+  - id: PX050801010200
+    fieldType: radio
+    question: Think about your eating habits over the past 12 months. About how often did you drink Skim
+      milk, on cereal or to drink? Remember breakfast, lunch, dinner, snacks, and eating out. Choose only
+      one answer.
+    options:
+    - id: UNDEFINED_CODE
+      value: Never
+    - id: UNDEFINED_CODE_1
+      value: Less than Once Per Month
+    - id: UNDEFINED_CODE_2
+      value: '1-3 Times Per Month'
+    - id: UNDEFINED_CODE_3
+      value: '1-2 Times Per Week'
+    - id: UNDEFINED_CODE_4
+      value: '3-4 Times Per Week'
+    - id: UNDEFINED_CODE_5
+      value: '5-6 Times Per Week'
+    - id: UNDEFINED_CODE_6
+      value: '1 Time Per Day'
+    - id: UNDEFINED_CODE_7
+      value: '2 or More Times Per Day'
+    _sourceData:
+      phenx:
+        variableId: PX050801010200
+        variableIdSource: source.json variableIds
+        redcapName: skim_milk_frequency
+        originalQuestion: Think about your eating habits over the past 12 months. About how often did
+          you drink Skim milk, on cereal or to drink? Remember breakfast, lunch, dinner, snacks, and eating
+          out. Choose only one answer.
+        sourcePlaceholderCodes:
+        - UNDEFINED_CODE
+        - UNDEFINED_CODE_1
+        - UNDEFINED_CODE_2
+        - UNDEFINED_CODE_3
+        - UNDEFINED_CODE_4
+        - UNDEFINED_CODE_5
+        - UNDEFINED_CODE_6
+        - UNDEFINED_CODE_7
+        fieldNote: PX050801
+  - id: PX050801010300
+    fieldType: radio
+    question: Think about your eating habits over the past 12 months. About how often did you eat Eggs,
+      fried or scrambled in margarine, butter, or oil? Remember breakfast, lunch, dinner, snacks, and
+      eating out. Choose only one answer.
+    options:
+    - id: UNDEFINED_CODE
+      value: Never
+    - id: UNDEFINED_CODE_1
+      value: Less than Once Per Month
+    - id: UNDEFINED_CODE_2
+      value: '1-3 Times Per Month'
+    - id: UNDEFINED_CODE_3
+      value: '1-2 Times Per Week'
+    - id: UNDEFINED_CODE_4
+      value: '3-4 Times Per Week'
+    - id: UNDEFINED_CODE_5
+      value: '5-6 Times Per Week'
+    - id: UNDEFINED_CODE_6
+      value: '1 Time Per Day'
+    - id: UNDEFINED_CODE_7
+      value: '2 or More Times Per Day'
+    _sourceData:
+      phenx:
+        variableId: PX050801010300
+        variableIdSource: source.json variableIds
+        redcapName: egg_frequency
+        originalQuestion: Think about your eating habits over the past 12 months. About how often did
+          you eat Eggs, fried or scrambled in margarine, butter, or oil? Remember breakfast, lunch, dinner,
+          snacks, and eating out. Choose only one answer.
+        sourcePlaceholderCodes:
+        - UNDEFINED_CODE
+        - UNDEFINED_CODE_1
+        - UNDEFINED_CODE_2
+        - UNDEFINED_CODE_3
+        - UNDEFINED_CODE_4
+        - UNDEFINED_CODE_5
+        - UNDEFINED_CODE_6
+        - UNDEFINED_CODE_7
+        fieldNote: PX050801
+  - id: PX050801010400
+    fieldType: radio
+    question: Think about your eating habits over the past 12 months. About how often did you eat Sausage
+      or bacon, regular-fat? Remember breakfast, lunch, dinner, snacks, and eating out. Choose only one
+      answer.
+    options:
+    - id: UNDEFINED_CODE
+      value: Never
+    - id: UNDEFINED_CODE_1
+      value: Less than Once Per Month
+    - id: UNDEFINED_CODE_2
+      value: '1-3 Times Per Month'
+    - id: UNDEFINED_CODE_3
+      value: '1-2 Times Per Week'
+    - id: UNDEFINED_CODE_4
+      value: '3-4 Times Per Week'
+    - id: UNDEFINED_CODE_5
+      value: '5-6 Times Per Week'
+    - id: UNDEFINED_CODE_6
+      value: '1 Time Per Day'
+    - id: UNDEFINED_CODE_7
+      value: '2 or More Times Per Day'
+    _sourceData:
+      phenx:
+        variableId: PX050801010400
+        variableIdSource: source.json variableIds
+        redcapName: sausage_bacon_frequency
+        originalQuestion: Think about your eating habits over the past 12 months. About how often did
+          you eat Sausage or bacon, regular-fat? Remember breakfast, lunch, dinner, snacks, and eating
+          out. Choose only one answer.
+        sourcePlaceholderCodes:
+        - UNDEFINED_CODE
+        - UNDEFINED_CODE_1
+        - UNDEFINED_CODE_2
+        - UNDEFINED_CODE_3
+        - UNDEFINED_CODE_4
+        - UNDEFINED_CODE_5
+        - UNDEFINED_CODE_6
+        - UNDEFINED_CODE_7
+        fieldNote: PX050801
+  - id: PX050801010500
+    fieldType: radio
+    question: Think about your eating habits over the past 12 months. About how often did you eat Margarine
+      or butter on bread, rolls, pancakes? Remember breakfast, lunch, dinner, snacks, and eating out.
+      Choose only one answer.
+    options:
+    - id: UNDEFINED_CODE
+      value: Never
+    - id: UNDEFINED_CODE_1
+      value: Less than Once Per Month
+    - id: UNDEFINED_CODE_2
+      value: '1-3 Times Per Month'
+    - id: UNDEFINED_CODE_3
+      value: '1-2 Times Per Week'
+    - id: UNDEFINED_CODE_4
+      value: '3-4 Times Per Week'
+    - id: UNDEFINED_CODE_5
+      value: '5-6 Times Per Week'
+    - id: UNDEFINED_CODE_6
+      value: '1 Time Per Day'
+    - id: UNDEFINED_CODE_7
+      value: '2 or More Times Per Day'
+    _sourceData:
+      phenx:
+        variableId: PX050801010500
+        variableIdSource: source.json variableIds
+        redcapName: butter_on_bread_frequency
+        originalQuestion: Think about your eating habits over the past 12 months. About how often did
+          you eat Margarine or butter on bread, rolls, pancakes? Remember breakfast, lunch, dinner, snacks,
+          and eating out. Choose only one answer.
+        sourcePlaceholderCodes:
+        - UNDEFINED_CODE
+        - UNDEFINED_CODE_1
+        - UNDEFINED_CODE_2
+        - UNDEFINED_CODE_3
+        - UNDEFINED_CODE_4
+        - UNDEFINED_CODE_5
+        - UNDEFINED_CODE_6
+        - UNDEFINED_CODE_7
+        fieldNote: PX050801
+  - id: PX050801010600
+    fieldType: radio
+    question: Think about your eating habits over the past 12 months. About how often did you drink Orange
+      juice or grapefruit juice? Remember breakfast, lunch, dinner, snacks, and eating out. Choose only
+      one answer.
+    options:
+    - id: UNDEFINED_CODE
+      value: Never
+    - id: UNDEFINED_CODE_1
+      value: Less than Once Per Month
+    - id: UNDEFINED_CODE_2
+      value: '1-3 Times Per Month'
+    - id: UNDEFINED_CODE_3
+      value: '1-2 Times Per Week'
+    - id: UNDEFINED_CODE_4
+      value: '3-4 Times Per Week'
+    - id: UNDEFINED_CODE_5
+      value: '5-6 Times Per Week'
+    - id: UNDEFINED_CODE_6
+      value: '1 Time Per Day'
+    - id: UNDEFINED_CODE_7
+      value: '2 or More Times Per Day'
+    _sourceData:
+      phenx:
+        variableId: PX050801010600
+        variableIdSource: source.json variableIds
+        redcapName: pxt50801_orange_juice_frequency
+        originalQuestion: Think about your eating habits over the past 12 months. About how often did
+          you drink Orange juice or grapefruit juice? Remember breakfast, lunch, dinner, snacks, and eating
+          out. Choose only one answer.
+        sourcePlaceholderCodes:
+        - UNDEFINED_CODE
+        - UNDEFINED_CODE_1
+        - UNDEFINED_CODE_2
+        - UNDEFINED_CODE_3
+        - UNDEFINED_CODE_4
+        - UNDEFINED_CODE_5
+        - UNDEFINED_CODE_6
+        - UNDEFINED_CODE_7
+        fieldNote: PX050801
+  - id: PX050801010700
+    fieldType: radio
+    question: Think about your eating habits over the past 12 months. About how often did you eat Fruit
+      (not juices)? Remember breakfast, lunch, dinner, snacks, and eating out. Choose only one answer.
+    options:
+    - id: UNDEFINED_CODE
+      value: Never
+    - id: UNDEFINED_CODE_1
+      value: Less than Once Per Month
+    - id: UNDEFINED_CODE_2
+      value: '1-3 Times Per Month'
+    - id: UNDEFINED_CODE_3
+      value: '1-2 Times Per Week'
+    - id: UNDEFINED_CODE_4
+      value: '3-4 Times Per Week'
+    - id: UNDEFINED_CODE_5
+      value: '5-6 Times Per Week'
+    - id: UNDEFINED_CODE_6
+      value: '1 Time Per Day'
+    - id: UNDEFINED_CODE_7
+      value: '2 or More Times Per Day'
+    _sourceData:
+      phenx:
+        variableId: PX050801010700
+        variableIdSource: source.json variableIds
+        redcapName: pxt50801_fruit_frequency
+        originalQuestion: Think about your eating habits over the past 12 months. About how often did
+          you eat Fruit (not juices)? Remember breakfast, lunch, dinner, snacks, and eating out. Choose
+          only one answer.
+        sourcePlaceholderCodes:
+        - UNDEFINED_CODE
+        - UNDEFINED_CODE_1
+        - UNDEFINED_CODE_2
+        - UNDEFINED_CODE_3
+        - UNDEFINED_CODE_4
+        - UNDEFINED_CODE_5
+        - UNDEFINED_CODE_6
+        - UNDEFINED_CODE_7
+        fieldNote: PX050801
+  - id: PX050801010800
+    fieldType: radio
+    question: Think about your eating habits over the past 12 months. About how often did you eat Beef
+      or pork hot dogs, regular-fat? Remember breakfast, lunch, dinner, snacks, and eating out. Choose
+      only one answer.
+    options:
+    - id: UNDEFINED_CODE
+      value: Never
+    - id: UNDEFINED_CODE_1
+      value: Less than Once Per Month
+    - id: UNDEFINED_CODE_2
+      value: '1-3 Times Per Month'
+    - id: UNDEFINED_CODE_3
+      value: '1-2 Times Per Week'
+    - id: UNDEFINED_CODE_4
+      value: '3-4 Times Per Week'
+    - id: UNDEFINED_CODE_5
+      value: '5-6 Times Per Week'
+    - id: UNDEFINED_CODE_6
+      value: '1 Time Per Day'
+    - id: UNDEFINED_CODE_7
+      value: '2 or More Times Per Day'
+    _sourceData:
+      phenx:
+        variableId: PX050801010800
+        variableIdSource: source.json variableIds
+        redcapName: hot_dog_frequency
+        originalQuestion: Think about your eating habits over the past 12 months. About how often did
+          you eat Beef or pork hot dogs, regular-fat? Remember breakfast, lunch, dinner, snacks, and eating
+          out. Choose only one answer.
+        sourcePlaceholderCodes:
+        - UNDEFINED_CODE
+        - UNDEFINED_CODE_1
+        - UNDEFINED_CODE_2
+        - UNDEFINED_CODE_3
+        - UNDEFINED_CODE_4
+        - UNDEFINED_CODE_5
+        - UNDEFINED_CODE_6
+        - UNDEFINED_CODE_7
+        fieldNote: PX050801
+  - id: PX050801010900
+    fieldType: radio
+    question: Think about your eating habits over the past 12 months. About how often did you eat Cheese
+      or cheese spread, regular-fat? Remember breakfast, lunch, dinner, snacks, and eating out. Choose
+      only one answer.
+    options:
+    - id: UNDEFINED_CODE
+      value: Never
+    - id: UNDEFINED_CODE_1
+      value: Less than Once Per Month
+    - id: UNDEFINED_CODE_2
+      value: '1-3 Times Per Month'
+    - id: UNDEFINED_CODE_3
+      value: '1-2 Times Per Week'
+    - id: UNDEFINED_CODE_4
+      value: '3-4 Times Per Week'
+    - id: UNDEFINED_CODE_5
+      value: '5-6 Times Per Week'
+    - id: UNDEFINED_CODE_6
+      value: '1 Time Per Day'
+    - id: UNDEFINED_CODE_7
+      value: '2 or More Times Per Day'
+    _sourceData:
+      phenx:
+        variableId: PX050801010900
+        variableIdSource: source.json variableIds
+        redcapName: pxt50801_cheese_frequency
+        originalQuestion: Think about your eating habits over the past 12 months. About how often did
+          you eat Cheese or cheese spread, regular-fat? Remember breakfast, lunch, dinner, snacks, and
+          eating out. Choose only one answer.
+        sourcePlaceholderCodes:
+        - UNDEFINED_CODE
+        - UNDEFINED_CODE_1
+        - UNDEFINED_CODE_2
+        - UNDEFINED_CODE_3
+        - UNDEFINED_CODE_4
+        - UNDEFINED_CODE_5
+        - UNDEFINED_CODE_6
+        - UNDEFINED_CODE_7
+        fieldNote: PX050801
+  - id: PX050801011000
+    fieldType: radio
+    question: Think about your eating habits over the past 12 months. About how often did you eat French
+      fries, home fries, or hash brown potatoes? Remember breakfast, lunch, dinner, snacks, and eating
+      out. Choose only one answer.
+    options:
+    - id: UNDEFINED_CODE
+      value: Never
+    - id: UNDEFINED_CODE_1
+      value: Less than Once Per Month
+    - id: UNDEFINED_CODE_2
+      value: '1-3 Times Per Month'
+    - id: UNDEFINED_CODE_3
+      value: '1-2 Times Per Week'
+    - id: UNDEFINED_CODE_4
+      value: '3-4 Times Per Week'
+    - id: UNDEFINED_CODE_5
+      value: '5-6 Times Per Week'
+    - id: UNDEFINED_CODE_6
+      value: '1 Time Per Day'
+    - id: UNDEFINED_CODE_7
+      value: '2 or More Times Per Day'
+    _sourceData:
+      phenx:
+        variableId: PX050801011000
+        variableIdSource: source.json variableIds
+        redcapName: pxt50801_french_fries_frequency
+        originalQuestion: Think about your eating habits over the past 12 months. About how often did
+          you eat French fries, home fries, or hash brown potatoes? Remember breakfast, lunch, dinner,
+          snacks, and eating out. Choose only one answer.
+        sourcePlaceholderCodes:
+        - UNDEFINED_CODE
+        - UNDEFINED_CODE_1
+        - UNDEFINED_CODE_2
+        - UNDEFINED_CODE_3
+        - UNDEFINED_CODE_4
+        - UNDEFINED_CODE_5
+        - UNDEFINED_CODE_6
+        - UNDEFINED_CODE_7
+        fieldNote: PX050801
+  - id: PX050801011100
+    fieldType: radio
+    question: Think about your eating habits over the past 12 months. About how often did you eat Margarine
+      or butter on vegetables, including potatoes? Remember breakfast, lunch, dinner, snacks, and eating
+      out. Choose only one answer.
+    options:
+    - id: UNDEFINED_CODE
+      value: Never
+    - id: UNDEFINED_CODE_1
+      value: Less than Once Per Month
+    - id: UNDEFINED_CODE_2
+      value: '1-3 Times Per Month'
+    - id: UNDEFINED_CODE_3
+      value: '1-2 Times Per Week'
+    - id: UNDEFINED_CODE_4
+      value: '3-4 Times Per Week'
+    - id: UNDEFINED_CODE_5
+      value: '5-6 Times Per Week'
+    - id: UNDEFINED_CODE_6
+      value: '1 Time Per Day'
+    - id: UNDEFINED_CODE_7
+      value: '2 or More Times Per Day'
+    _sourceData:
+      phenx:
+        variableId: PX050801011100
+        variableIdSource: source.json variableIds
+        redcapName: butter_on_vegetable_frequency
+        originalQuestion: Think about your eating habits over the past 12 months. About how often did
+          you eat Margarine or butter on vegetables, including potatoes? Remember breakfast, lunch, dinner,
+          snacks, and eating out. Choose only one answer.
+        sourcePlaceholderCodes:
+        - UNDEFINED_CODE
+        - UNDEFINED_CODE_1
+        - UNDEFINED_CODE_2
+        - UNDEFINED_CODE_3
+        - UNDEFINED_CODE_4
+        - UNDEFINED_CODE_5
+        - UNDEFINED_CODE_6
+        - UNDEFINED_CODE_7
+        fieldNote: PX050801
+  - id: PX050801011200
+    fieldType: radio
+    question: Think about your eating habits over the past 12 months. About how often did you eat Mayonnaise,
+      regular-fat? Remember breakfast, lunch, dinner, snacks, and eating out. Choose only one answer.
+    options:
+    - id: UNDEFINED_CODE
+      value: Never
+    - id: UNDEFINED_CODE_1
+      value: Less than Once Per Month
+    - id: UNDEFINED_CODE_2
+      value: '1-3 Times Per Month'
+    - id: UNDEFINED_CODE_3
+      value: '1-2 Times Per Week'
+    - id: UNDEFINED_CODE_4
+      value: '3-4 Times Per Week'
+    - id: UNDEFINED_CODE_5
+      value: '5-6 Times Per Week'
+    - id: UNDEFINED_CODE_6
+      value: '1 Time Per Day'
+    - id: UNDEFINED_CODE_7
+      value: '2 or More Times Per Day'
+    _sourceData:
+      phenx:
+        variableId: PX050801011200
+        variableIdSource: source.json variableIds
+        redcapName: mayonnaise_frequency
+        originalQuestion: Think about your eating habits over the past 12 months. About how often did
+          you eat Mayonnaise, regular-fat? Remember breakfast, lunch, dinner, snacks, and eating out.
+          Choose only one answer.
+        sourcePlaceholderCodes:
+        - UNDEFINED_CODE
+        - UNDEFINED_CODE_1
+        - UNDEFINED_CODE_2
+        - UNDEFINED_CODE_3
+        - UNDEFINED_CODE_4
+        - UNDEFINED_CODE_5
+        - UNDEFINED_CODE_6
+        - UNDEFINED_CODE_7
+        fieldNote: PX050801
+  - id: PX050801011300
+    fieldType: radio
+    question: Think about your eating habits over the past 12 months. About how often did you eat Salad
+      dressings, regular-fat? Remember breakfast, lunch, dinner, snacks, and eating out. Choose only one
+      answer.
+    options:
+    - id: UNDEFINED_CODE
+      value: Never
+    - id: UNDEFINED_CODE_1
+      value: Less than Once Per Month
+    - id: UNDEFINED_CODE_2
+      value: '1-3 Times Per Month'
+    - id: UNDEFINED_CODE_3
+      value: '1-2 Times Per Week'
+    - id: UNDEFINED_CODE_4
+      value: '3-4 Times Per Week'
+    - id: UNDEFINED_CODE_5
+      value: '5-6 Times Per Week'
+    - id: UNDEFINED_CODE_6
+      value: '1 Time Per Day'
+    - id: UNDEFINED_CODE_7
+      value: '2 or More Times Per Day'
+    _sourceData:
+      phenx:
+        variableId: PX050801011300
+        variableIdSource: source.json variableIds
+        redcapName: salad_dressing_frequency
+        originalQuestion: Think about your eating habits over the past 12 months. About how often did
+          you eat Salad dressings, regular-fat? Remember breakfast, lunch, dinner, snacks, and eating
+          out. Choose only one answer.
+        sourcePlaceholderCodes:
+        - UNDEFINED_CODE
+        - UNDEFINED_CODE_1
+        - UNDEFINED_CODE_2
+        - UNDEFINED_CODE_3
+        - UNDEFINED_CODE_4
+        - UNDEFINED_CODE_5
+        - UNDEFINED_CODE_6
+        - UNDEFINED_CODE_7
+        fieldNote: PX050801
+  - id: PX050801011400
+    fieldType: radio
+    question: Think about your eating habits over the past 12 months. About how often did you eat Rice?
+      Remember breakfast, lunch, dinner, snacks, and eating out. Choose only one answer.
+    options:
+    - id: UNDEFINED_CODE
+      value: Never
+    - id: UNDEFINED_CODE_1
+      value: Less than Once Per Month
+    - id: UNDEFINED_CODE_2
+      value: '1-3 Times Per Month'
+    - id: UNDEFINED_CODE_3
+      value: '1-2 Times Per Week'
+    - id: UNDEFINED_CODE_4
+      value: '3-4 Times Per Week'
+    - id: UNDEFINED_CODE_5
+      value: '5-6 Times Per Week'
+    - id: UNDEFINED_CODE_6
+      value: '1 Time Per Day'
+    - id: UNDEFINED_CODE_7
+      value: '2 or More Times Per Day'
+    _sourceData:
+      phenx:
+        variableId: PX050801011400
+        variableIdSource: source.json variableIds
+        redcapName: rice_frequency
+        originalQuestion: Think about your eating habits over the past 12 months. About how often did
+          you eat Rice? Remember breakfast, lunch, dinner, snacks, and eating out. Choose only one answer.
+        sourcePlaceholderCodes:
+        - UNDEFINED_CODE
+        - UNDEFINED_CODE_1
+        - UNDEFINED_CODE_2
+        - UNDEFINED_CODE_3
+        - UNDEFINED_CODE_4
+        - UNDEFINED_CODE_5
+        - UNDEFINED_CODE_6
+        - UNDEFINED_CODE_7
+        fieldNote: PX050801
+  - id: PX050801011500
+    fieldType: radio
+    question: Think about your eating habits over the past 12 months. About how often did you eat Margarine,
+      butter, or oil on rice or pasta? Remember breakfast, lunch, dinner, snacks, and eating out. Choose
+      only one answer.
+    options:
+    - id: UNDEFINED_CODE
+      value: Never
+    - id: UNDEFINED_CODE_1
+      value: Less than Once Per Month
+    - id: UNDEFINED_CODE_2
+      value: '1-3 Times Per Month'
+    - id: UNDEFINED_CODE_3
+      value: '1-2 Times Per Week'
+    - id: UNDEFINED_CODE_4
+      value: '3-4 Times Per Week'
+    - id: UNDEFINED_CODE_5
+      value: '5-6 Times Per Week'
+    - id: UNDEFINED_CODE_6
+      value: '1 Time Per Day'
+    - id: UNDEFINED_CODE_7
+      value: '2 or More Times Per Day'
+    _sourceData:
+      phenx:
+        variableId: PX050801011500
+        variableIdSource: source.json variableIds
+        redcapName: butter_on_rice_frequency
+        originalQuestion: Think about your eating habits over the past 12 months. About how often did
+          you eat Margarine, butter, or oil on rice or pasta? Remember breakfast, lunch, dinner, snacks,
+          and eating out. Choose only one answer.
+        sourcePlaceholderCodes:
+        - UNDEFINED_CODE
+        - UNDEFINED_CODE_1
+        - UNDEFINED_CODE_2
+        - UNDEFINED_CODE_3
+        - UNDEFINED_CODE_4
+        - UNDEFINED_CODE_5
+        - UNDEFINED_CODE_6
+        - UNDEFINED_CODE_7
+        fieldNote: PX050801
+  - id: PX050801020000
+    fieldType: radio
+    question: Over the past 12 months, when you prepared foods with margarine or ate margarine, how often
+      did you use reduced-fat margarine?
+    options:
+    - id: UNDEFINED_CODE
+      value: DIDN'T USE MARGARINE
+    - id: UNDEFINED_CODE_1
+      value: Almost never
+    - id: UNDEFINED_CODE_2
+      value: About 1/4 of the time
+    - id: UNDEFINED_CODE_3
+      value: About 1/2 of the time
+    - id: UNDEFINED_CODE_4
+      value: About 3/4 of the time
+    - id: UNDEFINED_CODE_5
+      value: Almost always or always
+    _sourceData:
+      phenx:
+        variableId: PX050801020000
+        variableIdSource: source.json variableIds
+        redcapName: reduced_fat_margarine_frequency
+        originalQuestion: Over the past 12 months, when you prepared foods with margarine or ate margarine,
+          how often did you use reduced-fat margarine?
+        sourcePlaceholderCodes:
+        - UNDEFINED_CODE
+        - UNDEFINED_CODE_1
+        - UNDEFINED_CODE_2
+        - UNDEFINED_CODE_3
+        - UNDEFINED_CODE_4
+        - UNDEFINED_CODE_5
+        fieldNote: PX050801
+  - id: PX050801030000
+    fieldType: radio
+    question: Overall, when you think about the foods you ate over the past 12 months, would you say your
+      diet was high, medium, or low in fat?
+    options:
+    - id: UNDEFINED_CODE
+      value: High
+    - id: UNDEFINED_CODE_1
+      value: Medium
+    - id: UNDEFINED_CODE_2
+      value: Low
+    _sourceData:
+      phenx:
+        variableId: PX050801030000
+        variableIdSource: source.json variableIds
+        redcapName: diet_in_fat
+        originalQuestion: Overall, when you think about the foods you ate over the past 12 months, would
+          you say your diet was high, medium, or low in fat?
+        sourcePlaceholderCodes:
+        - UNDEFINED_CODE
+        - UNDEFINED_CODE_1
+        - UNDEFINED_CODE_2
+        fieldNote: PX050801

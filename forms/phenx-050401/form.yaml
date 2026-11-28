@@ -1,0 +1,137 @@
+id: phenx-050401
+title: Dairy Food Intake (Daily Servings)
+description: The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health;
+  official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+_sourceData:
+  phenx:
+    protocolId: '050401'
+    title: Dairy Food Intake (Daily Servings)
+    url: https://www.phenxtoolkit.org/protocols/view/50401
+    doi: https://doi.org/10.82568/phenx_toolkit/050401
+    protocolReleaseDate: '2009-10-30'
+    instrument: https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX050401.zip
+    instrumentSha256: '467d589034be3d1bfaebd70a766628559c91967787dba34cecd363d9dd621781'
+    retrievedOn: '2026-11-28'
+    originalSource: 'Centers for Disease Control and Prevention, National Center for Health Statistics.
+      (2005). National Health Interview Survey (NHIS): Diet and nutrition questionnaire. Questions NAC.020_00.00
+      (question 1) and NAC.138_00.00 (question 2). National Cancer Institute. (2005). Five-factor screener:
+      National Health Interview Survey (NHIS) diet and nutrition. NAC.010-NAC.138.'
+    originalQuestionnaireUrl: https://epi.grants.cancer.gov/diet/screeners/NHIS2005.pdf
+    originalRights: CDC/NCHS identifies the National Health Interview Survey questionnaires as public
+      domain and asks users to cite NCHS.
+    originalRightsUrl: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHIS/2020/srvydesc-508.pdf#page=5
+    license: https://creativecommons.org/licenses/by/4.0/
+    licenseNoticeUrl: https://www.phenxtoolkit.org/resources/download
+    attribution: The Web-based PhenX Toolkit currently receives funding from the National Institutes of
+      Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+    adaptations:
+    - Converted the English REDCap instrument to native eSheet fields and omitted its administrative record
+      ID.
+    loinc:
+    - '62281-1'
+    hpo:
+    - HP:0004364
+    variableIds:
+      pxt50401_milk_frequency: PX050401010000
+      pxt50401_cheese_frequency: PX050401020000
+  redcap:
+    administrativeRecord: phenx_dairy_food_intake_daily_servings_record_id
+pages:
+- id: survey
+  fields:
+  - id: instructions2
+    fieldType: display
+    content: 'These questions are about the different kinds of foods you ate or drank during the PAST
+      MONTH, that is, the past 30 days. When answering, please include meals and snacks eaten at home,
+      at work or school, in restaurants, and anyplace else.
+
+
+      *Read text if the respondent needs further clarification about the information requested.'
+    _sourceData:
+      phenx:
+        redcapName: instructions2
+        originalQuestion: "These questions are about the different kinds of foods you ate or drank during\
+          \ the PAST MONTH, that is, the past 30 days. When answering, please include meals and snacks\
+          \ eaten at home, at work or school, in restaurants, and anyplace else.\r\r\n\r\r\n*Read text\
+          \ if the respondent needs further clarification about the information requested."
+        fieldNote: PX050401
+  - id: PX050401010000
+    fieldType: radio
+    question: 'During the past month... How often did you have MILK, either to drink or on cereal? Do
+      NOT include small amounts of milk in coffee or tea.  *Read if necessary: Do NOT include cream or
+      soy milk. INCLUDE skim, no-fat, low-fat, whole milk, buttermilk, and lactose-free milk. Also INCLUDE
+      chocolate or other flavored milks.'
+    options:
+    - id: '00'
+      value: Never
+    - id: '01'
+      value: '1-3 times last month'
+    - id: '02'
+      value: '1-2 times per week'
+    - id: '03'
+      value: '3-4 times per week'
+    - id: '04'
+      value: '5-6 times per week'
+    - id: '05'
+      value: '1 time per day'
+    - id: '06'
+      value: '2 times per day'
+    - id: '07'
+      value: '3 times per day'
+    - id: '08'
+      value: '4 times per day'
+    - id: '09'
+      value: '5 or more times per day'
+    - id: '97'
+      value: Refused
+    - id: '99'
+      value: Don't know
+    _sourceData:
+      phenx:
+        variableId: PX050401010000
+        variableIdSource: source.json variableIds
+        redcapName: pxt50401_milk_frequency
+        originalQuestion: 'During the past month... How often did you have MILK, either to drink or on
+          cereal? Do NOT include small amounts of milk in coffee or tea.  *Read if necessary: Do NOT include
+          cream or soy milk. INCLUDE skim, no-fat, low-fat, whole milk, buttermilk, and lactose-free milk.
+          Also INCLUDE chocolate or other flavored milks.'
+        fieldNote: PX050401
+  - id: PX050401020000
+    fieldType: radio
+    question: 'During the past month... How often did you eat any kind of CHEESE? Include cheese as a
+      snack, cheese on burgers, sandwiches, or pizza, and cheese mixed into such foods as lasagna, enchiladas,
+      or casseroles.  *Read if necessary: Do NOT count cream cheese.'
+    options:
+    - id: '00'
+      value: Never
+    - id: '01'
+      value: '1-3 times last month'
+    - id: '02'
+      value: '1-2 times per week'
+    - id: '03'
+      value: '3-4 times per week'
+    - id: '04'
+      value: '5-6 times per week'
+    - id: '05'
+      value: '1 time per day'
+    - id: '06'
+      value: '2 times per day'
+    - id: '07'
+      value: '3 times per day'
+    - id: '08'
+      value: '4 times per day'
+    - id: '09'
+      value: '5 or more times per day'
+    - id: '97'
+      value: Refused
+    - id: '99'
+      value: Don't know
+    _sourceData:
+      phenx:
+        variableId: PX050401020000
+        variableIdSource: source.json variableIds
+        redcapName: pxt50401_cheese_frequency
+        originalQuestion: 'During the past month... How often did you eat any kind of CHEESE? Include
+          cheese as a snack, cheese on burgers, sandwiches, or pizza, and cheese mixed into such foods
+          as lasagna, enchiladas, or casseroles.  *Read if necessary: Do NOT count cream cheese.'
+        fieldNote: PX050401

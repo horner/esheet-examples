@@ -1,0 +1,219 @@
+id: phenx-051001
+title: Sugar Intake (Added)
+description: The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health;
+  official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+_sourceData:
+  phenx:
+    protocolId: '051001'
+    title: Sugar Intake (Added)
+    url: https://www.phenxtoolkit.org/protocols/view/51001
+    doi: https://doi.org/10.82568/phenx_toolkit/051001
+    protocolReleaseDate: '2009-10-30'
+    instrument: https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX051001.zip
+    instrumentSha256: '5d4ddc89293890ae6c89f5d877d357ff5eadde77dc2d46343212d9a844ee28b9'
+    retrievedOn: '2026-11-28'
+    originalSource: Centers for Disease Control and Prevention, National Center for Health Statistics.
+      National Health Interview Survey (NHIS) 2005. Diet and Nutrition Questionnaire, questions NAC.030_00.00
+      (question 1), NAC.060_00.00 (question 2), NAC.136_00.00 (question 3), and NAC.137_00.00 (question
+      4). National Cancer Institute, Five-Factor Screener 2005. National Health Interview Survey (NHIS)
+      Diet and Nutrition, NAC.010-NAC.138.
+    originalQuestionnaireUrl: https://epi.grants.cancer.gov/diet/screeners/NHIS2005.pdf
+    originalRights: CDC/NCHS identifies the National Health Interview Survey questionnaires as public
+      domain and asks users to cite NCHS.
+    originalRightsUrl: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHIS/2020/srvydesc-508.pdf#page=5
+    license: https://creativecommons.org/licenses/by/4.0/
+    licenseNoticeUrl: https://www.phenxtoolkit.org/resources/download
+    attribution: The Web-based PhenX Toolkit currently receives funding from the National Institutes of
+      Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+    adaptations:
+    - Converted the English REDCap instrument to native eSheet fields and omitted its administrative record
+      ID.
+    loinc:
+    - '62286-0'
+    hpo:
+    - HP:0011014
+    variableIds:
+      pxt51001_soda_frequency: PX051001010000
+      pxt51001_fruit_flavored_drink_frequency: PX051001020000
+      pxt51001_doughnut_frequency: PX051001030000
+      pxt51001_cookie_cake_pie_frequency: PX051001040000
+  redcap:
+    administrativeRecord: phenx_sugar_intake_added_record_id
+pages:
+- id: survey
+  fields:
+  - id: instructions_sugar
+    fieldType: display
+    content: 'These questions are about the different kinds of foods you ate or drank during the PAST
+      MONTH, that is, the past 30 days. When answering, please include meals and snacks eaten at home,
+      at work or school, in restaurants, and anyplace else.
+
+
+      *Read text if the respondent needs further clarification about the information requested.'
+    _sourceData:
+      phenx:
+        redcapName: instructions_sugar
+        originalQuestion: "These questions are about the different kinds of foods you ate or drank during\
+          \ the PAST MONTH, that is, the past 30 days. When answering, please include meals and snacks\
+          \ eaten at home, at work or school, in restaurants, and anyplace else.\r\r\n\r\r\n*Read text\
+          \ if the respondent needs further clarification about the information requested."
+        fieldNote: PX051001
+  - id: PX051001010000
+    fieldType: radio
+    question: 'During the past month, how often did you drink regular, carbonated SODA OR SOFT DRINKS
+      that contain sugar? Do NOT include diet soda.  *Read if necessary: Do NOT include diet or sugar-free
+      fruit drinks. Do NOT include juices or tea in cans. DO NOT include diet mineral water or diet flavored
+      waters.'
+    options:
+    - id: '00'
+      value: Never
+    - id: '01'
+      value: '1-3 times last month'
+    - id: '02'
+      value: '1-2 times per week'
+    - id: '03'
+      value: '3-4 times per week'
+    - id: '04'
+      value: '5-6 times per week'
+    - id: '05'
+      value: '1 time per day'
+    - id: '06'
+      value: '2 times per day'
+    - id: '07'
+      value: '3 times per day'
+    - id: '08'
+      value: '4 times per day'
+    - id: '09'
+      value: '5 or more times per day'
+    - id: '97'
+      value: Refused
+    - id: '99'
+      value: Don't know
+    _sourceData:
+      phenx:
+        variableId: PX051001010000
+        variableIdSource: source.json variableIds
+        redcapName: pxt51001_soda_frequency
+        originalQuestion: 'During the past month, how often did you drink regular, carbonated SODA OR
+          SOFT DRINKS that contain sugar? Do NOT include diet soda.  *Read if necessary: Do NOT include
+          diet or sugar-free fruit drinks. Do NOT include juices or tea in cans. DO NOT include diet mineral
+          water or diet flavored waters.'
+        fieldNote: PX051001
+  - id: PX051001020000
+    fieldType: radio
+    question: 'How often did you drink FRUIT-FLAVORED DRINKS with sugar (such as Kool-Aid®, Hi-C®, lemonade,
+      or cranberry cocktail)? Do NOT include diet drinks.  *Read if necessary: INCLUDE Gatorade® and other
+      sports drinks with added sugar. INCLUDE Tampico®, Sunny Delight®, and Twister®. Do NOT include 100%
+      fruit juices or soda. Do NOT include yogurt drinks or carbonated water.'
+    options:
+    - id: '00'
+      value: Never
+    - id: '01'
+      value: '1-3 times last month'
+    - id: '02'
+      value: '1-2 times per week'
+    - id: '03'
+      value: '3-4 times per week'
+    - id: '04'
+      value: '5-6 times per week'
+    - id: '05'
+      value: '1 time per day'
+    - id: '06'
+      value: '2 times per day'
+    - id: '07'
+      value: '3 times per day'
+    - id: '08'
+      value: '4 times per day'
+    - id: '09'
+      value: '5 or more times per day'
+    - id: '97'
+      value: Refused
+    - id: '99'
+      value: Don't know
+    _sourceData:
+      phenx:
+        variableId: PX051001020000
+        variableIdSource: source.json variableIds
+        redcapName: pxt51001_fruit_flavored_drink_frequency
+        originalQuestion: 'How often did you drink FRUIT-FLAVORED DRINKS with sugar (such as Kool-Aid®,
+          Hi-C®, lemonade, or cranberry cocktail)? Do NOT include diet drinks.  *Read if necessary: INCLUDE
+          Gatorade® and other sports drinks with added sugar. INCLUDE Tampico®, Sunny Delight®, and Twister®.
+          Do NOT include 100% fruit juices or soda. Do NOT include yogurt drinks or carbonated water.'
+        fieldNote: PX051001
+  - id: PX051001030000
+    fieldType: radio
+    question: 'During the past month, how often did you eat DOUGHNUTS, sweet rolls, Danish, muffins, or
+      Pop-Tarts®? Do NOT include sugar-free items. *Read if necessary: INCLUDE low-fat kinds'
+    options:
+    - id: '00'
+      value: Never
+    - id: '01'
+      value: '1-3 times last month'
+    - id: '02'
+      value: '1-2 times per week'
+    - id: '03'
+      value: '3-4 times per week'
+    - id: '04'
+      value: '5-6 times per week'
+    - id: '05'
+      value: '1 time per day'
+    - id: '06'
+      value: '2 times per day'
+    - id: '07'
+      value: '3 times per day'
+    - id: '08'
+      value: '4 times per day'
+    - id: '09'
+      value: '5 or more times per day'
+    - id: '97'
+      value: Refused
+    - id: '99'
+      value: Don't know
+    _sourceData:
+      phenx:
+        variableId: PX051001030000
+        variableIdSource: source.json variableIds
+        redcapName: pxt51001_doughnut_frequency
+        originalQuestion: 'During the past month, how often did you eat DOUGHNUTS, sweet rolls, Danish,
+          muffins, or Pop-Tarts®? Do NOT include sugar-free items. *Read if necessary: INCLUDE low-fat
+          kinds'
+        fieldNote: PX051001
+  - id: PX051001040000
+    fieldType: radio
+    question: 'During the past month... How often did you eat COOKIES, CAKE, PIE, or BROWNIES? Do NOT
+      include sugar-free kinds.  *Read if necessary: INCLUDE low-fat kinds. Do NOT include ice cream and
+      other frozen desserts or candy.'
+    options:
+    - id: '00'
+      value: Never
+    - id: '01'
+      value: '1-3 times last month'
+    - id: '02'
+      value: '1-2 times per week'
+    - id: '03'
+      value: '3-4 times per week'
+    - id: '04'
+      value: '5-6 times per week'
+    - id: '05'
+      value: '1 time per day'
+    - id: '06'
+      value: '2 times per day'
+    - id: '07'
+      value: '3 times per day'
+    - id: '08'
+      value: '4 times per day'
+    - id: '09'
+      value: '5 or more times per day'
+    - id: '97'
+      value: Refused
+    - id: '99'
+      value: Don't know
+    _sourceData:
+      phenx:
+        variableId: PX051001040000
+        variableIdSource: source.json variableIds
+        redcapName: pxt51001_cookie_cake_pie_frequency
+        originalQuestion: 'During the past month... How often did you eat COOKIES, CAKE, PIE, or BROWNIES?
+          Do NOT include sugar-free kinds.  *Read if necessary: INCLUDE low-fat kinds. Do NOT include
+          ice cream and other frozen desserts or candy.'
+        fieldNote: PX051001

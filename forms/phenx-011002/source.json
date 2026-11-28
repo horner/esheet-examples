@@ -1,0 +1,23 @@
+{
+  "protocolId": "011002",
+  "title": "Educational Attainment - Individual",
+  "url": "https://www.phenxtoolkit.org/protocols/view/11002",
+  "doi": "https://doi.org/10.82568/phenx_toolkit/011002",
+  "protocolReleaseDate": "2020-07-21",
+  "instrument": "https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX011002.zip",
+  "instrumentSha256": "b3ea95663790ca55c9b2d21342d27589002585909426a20102f796b569355169",
+  "retrievedOn": "2026-11-28",
+  "originalSource": "Centers for Disease Control and Prevention. (2020). National Health and Nutrition Examination Survey (NHANES), Demographics Module, 2019–2020. Atlanta, GA: Author. Question number: DMQ.141.",
+  "originalQuestionnaireUrl": "https://wwwn.cdc.gov/nchs/nhanes/",
+  "originalRights": "NCHS identifies federal agency materials as generally in the public domain and provides a citation for NHANES survey questions. This example uses the CDC/NCHS items identified in the protocol source.",
+  "originalRightsUrl": "https://wwwn.cdc.gov/Nchs/Nhanes/Nhanescitation.Aspx",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseNoticeUrl": "https://www.phenxtoolkit.org/resources/download",
+  "attribution": "The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.",
+  "adaptations": [
+    "Converted the English REDCap instrument to native eSheet fields and omitted its administrative record ID."
+  ],
+  "loinc": [
+    "63056-6"
+  ]
+}

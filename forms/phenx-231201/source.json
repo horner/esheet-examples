@@ -1,0 +1,47 @@
+{
+  "protocolId": "231201",
+  "title": "Dietary Intake",
+  "url": "https://www.phenxtoolkit.org/protocols/view/231201",
+  "doi": "https://doi.org/10.82568/phenx_toolkit/231201",
+  "protocolReleaseDate": "2015-11-30",
+  "instrument": "https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX231201.zip",
+  "instrumentSha256": "96d9780c91f75edbaf7000424ae401950b650265e3237e7235e2b8dd5d512e15",
+  "retrievedOn": "2026-11-28",
+  "originalSource": "Centers for Disease Control and Prevention (CDC), National Center for Health Statistics (NCHS). (2009-2010). National Health and Nutrition Examination Survey Questionnaire (NHANES). Hyattsville, MD: U.S. Department of Health and Human Services, Centers for Disease Control and Prevention Question numbers: DTQ.010-DTQ.265.",
+  "originalQuestionnaireUrl": "https://wwwn.cdc.gov/nchs/nhanes/",
+  "originalRights": "NCHS identifies federal agency materials as generally in the public domain and provides a citation for NHANES survey questions. This example uses the CDC/NCHS items identified in the protocol source.",
+  "originalRightsUrl": "https://wwwn.cdc.gov/Nchs/Nhanes/Nhanescitation.Aspx",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseNoticeUrl": "https://www.phenxtoolkit.org/resources/download",
+  "attribution": "The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.",
+  "adaptations": [
+    "Converted the English REDCap instrument to native eSheet fields and omitted its administrative record ID."
+  ],
+  "hpo": [
+    "HP:0001513"
+  ],
+  "variableIds": {
+    "dietary_intake_cereal": "PX231201010100",
+    "dietary_intake_cereal_encoded": "PX231201010300",
+    "dietary_intake_milk": "PX231201050100",
+    "dietary_intake_milk_encoded": "PX231201050300",
+    "dietary_intake_soda": "PX231201070100",
+    "dietary_intake_soda_encoded": "PX231201070300",
+    "dietary_intake_fruit": "PX231201150100",
+    "dietary_intake_fruit_encoded": "PX231201150300",
+    "dietary_intake_beans": "PX231201230100",
+    "dietary_intake_beans_encoded": "PX231201230300",
+    "dietary_intake_salsa": "PX231201290100",
+    "dietary_intake_salsa_encoded": "PX231201290300",
+    "dietary_intake_pizza": "PX231201310100",
+    "dietary_intake_pizza_encoded": "PX231201310300",
+    "dietary_intake_cheese": "PX231201350100",
+    "dietary_intake_cheese_encoded": "PX231201350300",
+    "dietary_intake_chocolate": "PX231201430100",
+    "dietary_intake_chocolate_encoded": "PX231201430300",
+    "dietary_intake_doughnuts": "PX231201450100",
+    "dietary_intake_doughnuts_encoded": "PX231201450300",
+    "dietary_intake_popcorn": "PX231201510100",
+    "dietary_intake_popcorn_encoded": "PX231201510300"
+  }
+}

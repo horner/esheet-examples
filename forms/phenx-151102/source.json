@@ -1,0 +1,42 @@
+{
+  "protocolId": "151102",
+  "title": "Physical Functioning - Subjective",
+  "url": "https://www.phenxtoolkit.org/protocols/view/151102",
+  "doi": "https://doi.org/10.82568/phenx_toolkit/151102",
+  "protocolReleaseDate": "2024-09-16",
+  "instrument": "https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX151102.zip",
+  "instrumentSha256": "592ced774c5c7ba4c316ab4f0665d025ad98877a097429143cf46df2c87c09c5",
+  "retrievedOn": "2026-11-28",
+  "originalSource": "Centers for Disease Control and Prevention, National Center for Health Statistics. National Health and Nutritional Examination Survey (NHANES) 2017-2018. Physical functioning module (Question PFQ.061). Hyattsville, MD: U.S. Department of Health and Human Services, Centers for Disease Control and Prevention.",
+  "originalQuestionnaireUrl": "https://wwwn.cdc.gov/nchs/nhanes/",
+  "originalRights": "NCHS identifies federal agency materials as generally in the public domain and provides a citation for NHANES survey questions. This example uses the CDC/NCHS items identified in the protocol source.",
+  "originalRightsUrl": "https://wwwn.cdc.gov/Nchs/Nhanes/Nhanescitation.Aspx",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseNoticeUrl": "https://www.phenxtoolkit.org/resources/download",
+  "attribution": "The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.",
+  "adaptations": [
+    "Converted the English REDCap instrument to native eSheet fields and omitted its administrative record ID.",
+    "Presented the unranked matrix as individually labeled questions with the same choices in the original row order."
+  ],
+  "variableIds": {
+    "physical_functioning_subjective_managing_money": "PX151102010001",
+    "physical_functioning_subjective_walking_quarter_mile": "PX151102010002",
+    "physical_functioning_subjective_walking_ten_steps": "PX151102010003",
+    "physical_functioning_subjective_stooping": "PX151102010004",
+    "physical_functioning_subjective_lifting_ten_pounds": "PX151102010005",
+    "physical_functioning_subjective_doing_chores": "PX151102010006",
+    "physical_functioning_subjective_preparing_own_meals": "PX151102010007",
+    "physical_functioning_subjective_walking_room": "PX151102010008",
+    "physical_functioning_subjective_standing_armless_straight_chair": "PX151102010009",
+    "physical_functioning_subjective_getting_in_bed": "PX151102010010",
+    "physical_functioning_subjective_eating": "PX151102010011",
+    "physical_functioning_subjective_dressing": "PX151102010012",
+    "physical_functioning_subjective_standing_two_hours": "PX151102010013",
+    "physical_functioning_subjective_reaching_over_head": "PX151102010015",
+    "physical_functioning_subjective_grasping_small_objects": "PX151102010016",
+    "physical_functioning_subjective_going_out": "PX151102010017",
+    "physical_functioning_subjective_social_activities": "PX151102010018",
+    "physical_functioning_subjective_relax": "PX151102010019",
+    "physical_functioning_subjective_pushing_large_objects": "PX151102010020"
+  }
+}

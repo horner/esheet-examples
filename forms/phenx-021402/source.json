@@ -1,0 +1,20 @@
+{
+  "protocolId": "021402",
+  "title": "Weight Loss/Gain",
+  "url": "https://www.phenxtoolkit.org/protocols/view/21402",
+  "doi": "https://doi.org/10.82568/phenx_toolkit/021402",
+  "protocolReleaseDate": "2024-09-16",
+  "instrument": "https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX021402.zip",
+  "instrumentSha256": "596e1dd94a2fcf95d29406b13e2f2cc408b254f3658126d00b2b388d9d21f81b",
+  "retrievedOn": "2026-11-28",
+  "originalSource": "Centers for Disease Control and Prevention, National Center for Health Statistics. National Health and Nutritional Examination Survey (NHANES) 2019-2020. Weight History - WHQ (Question WHQ.053). Hyattsville, MD: U.S. Department of Health and Human Services, Centers for Disease Control and Prevention.",
+  "originalQuestionnaireUrl": "https://wwwn.cdc.gov/nchs/nhanes/",
+  "originalRights": "NCHS identifies federal agency materials as generally in the public domain and provides a citation for NHANES survey questions. This example uses the CDC/NCHS items identified in the protocol source.",
+  "originalRightsUrl": "https://wwwn.cdc.gov/Nchs/Nhanes/Nhanescitation.Aspx",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseNoticeUrl": "https://www.phenxtoolkit.org/resources/download",
+  "attribution": "The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.",
+  "adaptations": [
+    "Converted the English REDCap instrument to native eSheet fields and omitted its administrative record ID."
+  ]
+}

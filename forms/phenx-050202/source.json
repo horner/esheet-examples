@@ -1,0 +1,46 @@
+{
+  "protocolId": "050202",
+  "title": "Calcium Intake - Adults",
+  "url": "https://www.phenxtoolkit.org/protocols/view/50202",
+  "doi": "https://doi.org/10.82568/phenx_toolkit/050202",
+  "protocolReleaseDate": "2009-10-30",
+  "instrument": "https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX050202.zip",
+  "instrumentSha256": "e3f5aba809223f7dcfef4332d20d905bf75c3fb3ce16575c95e6dbe9a49ec1dd",
+  "retrievedOn": "2026-11-28",
+  "originalSource": "Centers for Disease Control and Prevention, National Center for Health Statistics. (2005). National Health Interview Survey, Diet and Nutrition Questionnaire. Questions NAC.010_00.00 (question 1), NAC.015_00.00 (question 2), NAC.020_00.00 (question 3), NAC.030_00.00 (question 4), NAC.040_00.00 (question 5), NAC.060_00.00 (question 6), NAC.070_00.00 (question 7), NAC.090_00.00 (question 8), NAC.100_00.00 (question 9), NAC.110_00.00 (question 10), NAC.120_00.00 (question 11), NAC.130_00.00 (question 12), NAC.131_00.00 (question 13), NAC.132_00.00 (question 14), NAC.135_00.00 (question 15), NAC.136_00.00 (question 16), NAC.137_00.00 (question 17), and NAC.138_00.00 (question 18). National Cancer Institute. (2005). Five-Factor Screener, National Health Interview Survey, Diet and Nutrition. NAC.010-NAC.138",
+  "originalQuestionnaireUrl": "https://epi.grants.cancer.gov/diet/screeners/NHIS2005.pdf",
+  "originalRights": "CDC/NCHS identifies the National Health Interview Survey questionnaires as public domain and asks users to cite NCHS.",
+  "originalRightsUrl": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHIS/2020/srvydesc-508.pdf#page=5",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseNoticeUrl": "https://www.phenxtoolkit.org/resources/download",
+  "attribution": "The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.",
+  "adaptations": [
+    "Converted the English REDCap instrument to native eSheet fields and omitted its administrative record ID."
+  ],
+  "loinc": [
+    "62289-4"
+  ],
+  "hpo": [
+    "HP:0004363"
+  ],
+  "variableIds": {
+    "pxt50202_cereal_frequency": "PX050202010000",
+    "cereal_variety": "PX050202020000",
+    "pxt50202_milk_frequency": "PX050202030000",
+    "soda_frequency": "PX050202040000",
+    "fruit_juice_frequency": "PX050202050000",
+    "fruit_flavored_drink_frequency": "PX050202060000",
+    "fruit_frequency": "PX050202070000",
+    "salad_frequency": "PX050202080000",
+    "french_fries_frequency": "PX050202090000",
+    "white_potato_frequency": "PX050202100000",
+    "bean_frequency": "PX050202110000",
+    "other_vegetable_frequency": "PX050202120000",
+    "tomato_sauce_frequency": "PX050202130000",
+    "salsa_frequency": "PX050202140000",
+    "whole_grain_bread_frequency": "PX050202150000",
+    "doughnut_frequency": "PX050202160000",
+    "cookie_cake_pie_frequency": "PX050202170000",
+    "pxt50202_cheese_frequency": "PX050202180000"
+  }
+}

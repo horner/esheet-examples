@@ -1,0 +1,31 @@
+{
+  "protocolId": "960401",
+  "title": "Coronavirus Anxiety Scale",
+  "url": "https://www.phenxtoolkit.org/protocols/view/960401",
+  "doi": "https://doi.org/10.82568/phenx_toolkit/960401",
+  "protocolReleaseDate": "2020-10-30",
+  "instrument": "https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX960401.zip",
+  "instrumentSha256": "8b404ab27c29102c3770cfb6c172a9ea2af6d0fd34da2b6f11e347e6428a8a1b",
+  "retrievedOn": "2026-11-28",
+  "originalSource": "Lee, S. A. (2020). Coronavirus Anxiety Scale: A brief mental health screener for COVID-19 related anxiety. Death Studies. https://doi.org/10.1080/07481187.2020.1748481",
+  "originalQuestionnaireUrl": "https://www.phenxtoolkit.org/toolkit_content/PDF/Coronavirus_Anxiety_Scale_CAS.pdf",
+  "originalRights": "Sherman A. Lee placed the Coronavirus Anxiety Scale in the public domain, as stated in the original questionnaire.",
+  "originalRightsUrl": "https://www.phenxtoolkit.org/toolkit_content/PDF/Coronavirus_Anxiety_Scale_CAS.pdf",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseNoticeUrl": "https://www.phenxtoolkit.org/resources/download",
+  "attribution": "The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.",
+  "adaptations": [
+    "Converted the English REDCap instrument to native eSheet fields and omitted its administrative record ID.",
+    "Presented the unranked matrix as individually labeled questions with the same choices in the original row order."
+  ],
+  "loinc": [
+    "96834-7"
+  ],
+  "variableIds": {
+    "px960401_coronavirus_anxiety_scale_experience_dizziness": "PX960401010000",
+    "px960401_coronavirus_anxiety_scale_trouble_sleeping": "PX960401020000",
+    "px960401_coronavirus_anxiety_scale_paralyzed_frozen": "PX960401030000",
+    "px960401_coronavirus_anxiety_scale_lost_interest_eating": "PX960401040000",
+    "px960401_coronavirus_anxiety_scale_nausea": "PX960401050000"
+  }
+}

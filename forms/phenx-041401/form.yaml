@@ -1,0 +1,122 @@
+id: phenx-041401
+title: Rheumatic Fever/Rheumatic Heart Disease
+description: The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health;
+  official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+_sourceData:
+  phenx:
+    protocolId: '041401'
+    title: Rheumatic Fever/Rheumatic Heart Disease
+    url: https://www.phenxtoolkit.org/protocols/view/41401
+    doi: https://doi.org/10.82568/phenx_toolkit/041401
+    protocolReleaseDate: '2009-09-09'
+    instrument: https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX041401.zip
+    instrumentSha256: '856457f3e25ab56355276fb8f79df3c6976ce5c0cb79d5c62caac98a9e5baaa2'
+    retrievedOn: '2026-11-28'
+    originalSource: Centers for Disease Control and Prevention (CDC). National Center for Health Statistics.
+      Health Examination Survey (HES) I–III. Page 39. Questions 62a–62d (source for questions 1–4).
+    originalQuestionnaireUrl: https://www.cdc.gov/nchs/nhanes/
+    originalRights: These Health Examination Survey medical-history questions were published by the U.S.
+      Public Health Service. U.S. government works are public domain in the United States under 17 USC
+      105.
+    originalRightsUrl: https://www.govinfo.gov/link/uscode/17/105
+    license: https://creativecommons.org/licenses/by/4.0/
+    licenseNoticeUrl: https://www.phenxtoolkit.org/resources/download
+    attribution: The Web-based PhenX Toolkit currently receives funding from the National Institutes of
+      Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+    adaptations:
+    - Converted the English REDCap instrument to native eSheet fields and omitted its administrative record
+      ID.
+    - Kept the REDCap option identifiers beginning with UNDEFINED_CODE verbatim. These identifiers distinguish
+      labeled choices within each field.
+    loinc:
+    - '62403-1'
+    hpo:
+    - HP:0001945
+  redcap:
+    administrativeRecord: phenx_rheumatic_fever_rheumatic_heart_disease_record_id
+pages:
+- id: survey
+  fields:
+  - id: PX041401010000
+    fieldType: radio
+    question: Has a doctor ever said you had rheumatic fever (inflammatory rheumatism)?
+    options:
+    - id: UNDEFINED_CODE
+      value: 'Yes'
+    - id: UNDEFINED_CODE_1
+      value: 'No'
+    _sourceData:
+      phenx:
+        variableId: PX041401010000
+        redcapName: have_rheumatic_fever
+        originalQuestion: Has a doctor ever said you had rheumatic fever (inflammatory rheumatism)?
+        sourcePlaceholderCodes:
+        - UNDEFINED_CODE
+        - UNDEFINED_CODE_1
+  - id: PX041401020000
+    fieldType: radio
+    question: Have you had it in the past 12 months?
+    options:
+    - id: UNDEFINED_CODE
+      value: 'Yes'
+    - id: UNDEFINED_CODE_1
+      value: 'No'
+    - id: UNDEFINED_CODE_2
+      value: Don't Know
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX041401010000
+        operator: equals
+        expected: UNDEFINED_CODE
+    _sourceData:
+      phenx:
+        variableId: PX041401020000
+        redcapName: rheumatic_fever_past_12month
+        originalQuestion: Have you had it in the past 12 months?
+        sourcePlaceholderCodes:
+        - UNDEFINED_CODE
+        - UNDEFINED_CODE_1
+        - UNDEFINED_CODE_2
+        branchingLogic: '[have_rheumatic_fever] = ''UNDEFINED_CODE'''
+  - id: PX041401030000
+    fieldType: radio
+    question: Are you taking any pills or medicine for it?
+    options:
+    - id: UNDEFINED_CODE
+      value: 'Yes'
+    - id: UNDEFINED_CODE_1
+      value: 'No'
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX041401010000
+        operator: equals
+        expected: UNDEFINED_CODE
+    _sourceData:
+      phenx:
+        variableId: PX041401030000
+        redcapName: rheumatic_fever_medication
+        originalQuestion: Are you taking any pills or medicine for it?
+        sourcePlaceholderCodes:
+        - UNDEFINED_CODE
+        - UNDEFINED_CODE_1
+        branchingLogic: '[have_rheumatic_fever] = ''UNDEFINED_CODE'''
+  - id: PX041401040000
+    fieldType: text
+    question: What is it?
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX041401030000
+        operator: equals
+        expected: UNDEFINED_CODE
+    _sourceData:
+      phenx:
+        variableId: PX041401040000
+        redcapName: rheumatic_fever_medication_name
+        originalQuestion: What is it?
+        branchingLogic: '[rheumatic_fever_medication] = ''UNDEFINED_CODE'''

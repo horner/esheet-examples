@@ -1,0 +1,84 @@
+id: phenx-230701
+title: Weight Change Goals
+description: The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health;
+  official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+_sourceData:
+  phenx:
+    protocolId: '230701'
+    title: Weight Change Goals
+    url: https://www.phenxtoolkit.org/protocols/view/230701
+    doi: https://doi.org/10.82568/phenx_toolkit/230701
+    protocolReleaseDate: '2015-09-09'
+    instrument: https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX230701.zip
+    instrumentSha256: ff235d4803fa910fe62868c7ee543919bb1125994e81ab2b22fbc91416de50af
+    retrievedOn: '2026-11-28'
+    originalSource: Centers for Disease Control and Prevention. 2015 Youth Risk Behavior Survey. Questions
+      69 and 70.
+    originalQuestionnaireUrl: https://www.cdc.gov/yrbs/questionnaires/
+    originalRights: CDC identifies the English Youth Risk Behavior Survey questionnaires as public domain.
+    originalRightsUrl: https://www.cdc.gov/yrbs/faq/
+    license: https://creativecommons.org/licenses/by/4.0/
+    licenseNoticeUrl: https://www.phenxtoolkit.org/resources/download
+    attribution: The Web-based PhenX Toolkit currently receives funding from the National Institutes of
+      Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+    adaptations:
+    - Converted the English REDCap instrument to native eSheet fields and omitted its administrative record
+      ID.
+    - Kept the REDCap option identifiers beginning with UNDEFINED_CODE verbatim. These identifiers distinguish
+      labeled choices within each field.
+    hpo:
+    - HP:0001824
+    - HP:0004324
+    - HP:0004325
+  redcap:
+    administrativeRecord: phenx_weight_change_goals_record_id
+pages:
+- id: survey
+  fields:
+  - id: PX230701010000
+    fieldType: radio
+    question: Which of the following are you trying to do about your weight?
+    options:
+    - id: UNDEFINED_CODE
+      value: A. Lose weight
+    - id: UNDEFINED_CODE_1
+      value: B. Gain weight
+    - id: UNDEFINED_CODE_2
+      value: C. Stay the same weight
+    - id: UNDEFINED_CODE_3
+      value: D. I am not trying to do anything about my weight
+    _sourceData:
+      phenx:
+        variableId: PX230701010000
+        redcapName: weightchange_goals_tryingtodo_yourweight
+        originalQuestion: Which of the following are you trying to do about your weight?
+        sourcePlaceholderCodes:
+        - UNDEFINED_CODE
+        - UNDEFINED_CODE_1
+        - UNDEFINED_CODE_2
+        - UNDEFINED_CODE_3
+  - id: PX230701020000
+    fieldType: radio
+    question: How do you describe your weight?
+    options:
+    - id: UNDEFINED_CODE
+      value: A. Very underweight
+    - id: UNDEFINED_CODE_1
+      value: B. Slightly underweight
+    - id: UNDEFINED_CODE_2
+      value: C. About the right weight
+    - id: UNDEFINED_CODE_3
+      value: D. Slightly overweight
+    - id: UNDEFINED_CODE_4
+      value: E. Very overweight
+    _sourceData:
+      phenx:
+        variableId: PX230701020000
+        redcapName: weightchange_goals_describe_your_weight
+        originalQuestion: How do you describe your weight?
+        sourcePlaceholderCodes:
+        - UNDEFINED_CODE
+        - UNDEFINED_CODE_1
+        - UNDEFINED_CODE_2
+        - UNDEFINED_CODE_3
+        - UNDEFINED_CODE_4

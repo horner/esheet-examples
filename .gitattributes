@@ -1,2 +1,5 @@
 * text=auto eol=lf
 *.zip binary
+
+# Keep official data dictionary downloads byte-identical to their SHA-256 pins.
+forms/*/source/*.csv -text

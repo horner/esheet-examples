@@ -1,0 +1,725 @@
+id: phenx-540301
+title: Family Risk and Protective Factors
+description: The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health;
+  official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+_sourceData:
+  phenx:
+    protocolId: '540301'
+    title: Family Risk and Protective Factors
+    url: https://www.phenxtoolkit.org/protocols/view/540301
+    doi: https://doi.org/10.82568/phenx_toolkit/540301
+    protocolReleaseDate: '2012-02-24'
+    instrument: https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX540301.zip
+    instrumentSha256: d169e916b01a37c404941ea75d13e1d6816ad49a4007b08e4ac58cd481c08be9
+    retrievedOn: '2026-11-28'
+    originalSource: Arthur, M. W., Briney, J. S., Hawkins, J. D., Abbott, R. D., Brooke-Weiss, B. L.,
+      & Catalano, R. F. (2007). Measuring risk and protection in communities using the Communities That
+      Care Youth Survey. Evaluation and Program Planning, 30 (2), 197-211. Substance Abuse and Mental
+      Health Services Administration. (2004). Communities That Care (CTC) Youth Survey. Substance Abuse
+      and Mental Health Services Administration. (2011). Communities That Care Normative Database (CTC
+      NDB).
+    originalQuestionnaireUrl: https://www.phenxtoolkit.org/protocols/view/540301#tabsource
+    originalRights: The instrument is identified as public domain in the PhenX protocol. The survey developers
+      also describe the Communities That Care Youth Survey as public domain.
+    originalRightsUrl: https://pmc.ncbi.nlm.nih.gov/articles/PMC2851016/
+    license: https://creativecommons.org/licenses/by/4.0/
+    licenseNoticeUrl: https://www.phenxtoolkit.org/resources/download
+    attribution: The Web-based PhenX Toolkit currently receives funding from the National Institutes of
+      Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+    adaptations:
+    - Converted the English REDCap instrument to native eSheet fields and omitted its administrative record
+      ID.
+    hpo:
+    - HP:0030858
+  redcap:
+    administrativeRecord: phenx_family_risk_and_protective_factors_record_id
+pages:
+- id: survey
+  fields:
+  - id: instructions_540301
+    fieldType: display
+    content: "This is not a test, so there are no right or wrong answers; we would like you to work quickly,\
+      \ so that you can finish.\n\n Some of the questions have the following format:\n\nPlease check the\
+      \ answer that best describes how you feel about that sentence.\n\nMark (the BIG) YES! if you think\
+      \ the statement is definitely true for you.\n\nMark (the little) yes if you think the statement\
+      \ is mostly true for you.\n\nMark (the little) no if you think the statement is mostly not true\
+      \ for you.\n\nMark (the BIG) NO! if you think the statement is definitely not true for you.\n\n\
+      This set of questions asks about your family. When answering these questions please think about\
+      \ the people you consider to be your family. For example, parents, stepparents, grandparents, aunts,\
+      \ uncles, etc."
+    _sourceData:
+      phenx:
+        redcapName: instructions_540301
+        originalQuestion: "This is not a test, so there are no right or wrong answers; we would like you\
+          \ to work quickly, so that you can finish.\r\r\n\r\r\n Some of the questions have the following\
+          \ format:\r\r\n\r\r\nPlease check the answer that best describes how you feel about that sentence.\r\
+          \r\n\r\r\nMark (the BIG) YES! if you think the statement is definitely true for you.\r\r\n\r\
+          \r\nMark (the little) yes if you think the statement is mostly true for you.\r\r\n\r\r\nMark\
+          \ (the little) no if you think the statement is mostly not true for you.\r\r\n\r\r\nMark (the\
+          \ BIG) NO! if you think the statement is definitely not true for you.\r\r\n\r\r\nThis set of\
+          \ questions asks about your family. When answering these questions please think about the people\
+          \ you consider to be your family. For example, parents, stepparents, grandparents, aunts, uncles,\
+          \ etc."
+  - id: PX540301010100
+    fieldType: radio
+    question: 'How wrong do your parents feel it would be for you to: drink beer, wine or hard liquor
+      (for example, vodka, whiskey, or gin) regularly (at least once or twice a month)?'
+    options:
+    - id: '1'
+      value: Very wrong
+    - id: '2'
+      value: Wrong
+    - id: '3'
+      value: A little bit wrong
+    - id: '4'
+      value: Not wrong at all
+    _sourceData:
+      phenx:
+        variableId: PX540301010100
+        redcapName: how_wrong_parents_feel_drink
+        originalQuestion: 'How wrong do your parents feel it would be for you to: drink beer, wine or
+          hard liquor (for example, vodka, whiskey, or gin) regularly (at least once or twice a month)?'
+  - id: PX540301010200
+    fieldType: radio
+    question: 'How wrong do your parents feel it would be for you to: smoke cigarettes?'
+    options:
+    - id: '1'
+      value: Very wrong
+    - id: '2'
+      value: Wrong
+    - id: '3'
+      value: A little bit wrong
+    - id: '4'
+      value: Not wrong at all
+    _sourceData:
+      phenx:
+        variableId: PX540301010200
+        redcapName: how_wrong_parents_feel_cigarettes
+        originalQuestion: 'How wrong do your parents feel it would be for you to: smoke cigarettes?'
+  - id: PX540301010300
+    fieldType: radio
+    question: 'How wrong do your parents feel it would be for you to: smoke marijuana?'
+    options:
+    - id: '1'
+      value: Very wrong
+    - id: '2'
+      value: Wrong
+    - id: '3'
+      value: A little bit wrong
+    - id: '4'
+      value: Not wrong at all
+    _sourceData:
+      phenx:
+        variableId: PX540301010300
+        redcapName: how_wrong_parents_feel_marijuana
+        originalQuestion: 'How wrong do your parents feel it would be for you to: smoke marijuana?'
+  - id: PX540301010400
+    fieldType: radio
+    question: 'How wrong do your parents feel it would be for you to: steal something worth more than
+      $5?'
+    options:
+    - id: '1'
+      value: Very wrong
+    - id: '2'
+      value: Wrong
+    - id: '3'
+      value: A little bit wrong
+    - id: '4'
+      value: Not wrong at all
+    _sourceData:
+      phenx:
+        variableId: PX540301010400
+        redcapName: how_wrong_parents_feel_steal
+        originalQuestion: 'How wrong do your parents feel it would be for you to: steal something worth
+          more than $5?'
+  - id: PX540301010500
+    fieldType: radio
+    question: 'How wrong do your parents feel it would be for you to: draw graffiti, or write things or
+      draw pictures on buildings or other property (without the owner''s permission)?'
+    options:
+    - id: '1'
+      value: Very wrong
+    - id: '2'
+      value: Wrong
+    - id: '3'
+      value: A little bit wrong
+    - id: '4'
+      value: Not wrong at all
+    _sourceData:
+      phenx:
+        variableId: PX540301010500
+        redcapName: how_wrong_parents_feel_graffit
+        originalQuestion: 'How wrong do your parents feel it would be for you to: draw graffiti, or write
+          things or draw pictures on buildings or other property (without the owner''s permission)?'
+  - id: PX540301010600
+    fieldType: radio
+    question: 'How wrong do your parents feel it would be for you to: pick a fight with someone?'
+    options:
+    - id: '1'
+      value: Very wrong
+    - id: '2'
+      value: Wrong
+    - id: '3'
+      value: A little bit wrong
+    - id: '4'
+      value: Not wrong at all
+    _sourceData:
+      phenx:
+        variableId: PX540301010600
+        redcapName: how_wrong_parents_feel_fight
+        originalQuestion: 'How wrong do your parents feel it would be for you to: pick a fight with someone?'
+  - id: PX540301020100
+    fieldType: radio
+    question: 'Have any of your brothers or sisters ever: drunk beer, wine or hard liquor (for example,
+      vodka, whiskey, or gin)?'
+    options:
+    - id: '1'
+      value: 'No'
+    - id: '5'
+      value: 'Yes'
+    - id: '0'
+      value: I don't have any brothers or sisters
+    _sourceData:
+      phenx:
+        variableId: PX540301020100
+        redcapName: brothers_sisters_ever_drunk
+        originalQuestion: 'Have any of your brothers or sisters ever: drunk beer, wine or hard liquor
+          (for example, vodka, whiskey, or gin)?'
+  - id: PX540301020200
+    fieldType: radio
+    question: 'Have any of your brothers or sisters ever: smoked marijuana?'
+    options:
+    - id: '1'
+      value: 'No'
+    - id: '5'
+      value: 'Yes'
+    - id: '0'
+      value: I don't have any brothers or sisters
+    _sourceData:
+      phenx:
+        variableId: PX540301020200
+        redcapName: brothers_sisters_ever_smoked_marijuana
+        originalQuestion: 'Have any of your brothers or sisters ever: smoked marijuana?'
+  - id: PX540301020300
+    fieldType: radio
+    question: 'Have any of your brothers or sisters ever: smoked cigarettes?'
+    options:
+    - id: '1'
+      value: 'No'
+    - id: '5'
+      value: 'Yes'
+    - id: '0'
+      value: I don't have any brothers or sisters
+    _sourceData:
+      phenx:
+        variableId: PX540301020300
+        redcapName: brothers_sisters_ever_smoked_cigarettes
+        originalQuestion: 'Have any of your brothers or sisters ever: smoked cigarettes?'
+  - id: PX540301020400
+    fieldType: radio
+    question: 'Have any of your brothers or sisters ever: taken a handgun to school?'
+    options:
+    - id: '1'
+      value: 'No'
+    - id: '5'
+      value: 'Yes'
+    - id: '0'
+      value: I don't have any brothers or sisters
+    _sourceData:
+      phenx:
+        variableId: PX540301020400
+        redcapName: brothers_sisters_taken_handgun_school
+        originalQuestion: 'Have any of your brothers or sisters ever: taken a handgun to school?'
+  - id: PX540301020500
+    fieldType: radio
+    question: 'Have any of your brothers or sisters ever: been suspended or expelled from school?'
+    options:
+    - id: '1'
+      value: 'No'
+    - id: '5'
+      value: 'Yes'
+    - id: '0'
+      value: I don't have any brothers or sisters
+    _sourceData:
+      phenx:
+        variableId: PX540301020500
+        redcapName: brothers_sisters_been_suspended_expelled
+        originalQuestion: 'Have any of your brothers or sisters ever: been suspended or expelled from
+          school?'
+  - id: PX540301030000
+    fieldType: radio
+    question: The rules in my family are clear.
+    options:
+    - id: '4'
+      value: NO!
+    - id: '3'
+      value: 'no'
+    - id: '2'
+      value: 'yes'
+    - id: '1'
+      value: YES!
+    _sourceData:
+      phenx:
+        variableId: PX540301030000
+        redcapName: family_rules_are_clear
+        originalQuestion: The rules in my family are clear.
+  - id: PX540301040000
+    fieldType: radio
+    question: Has anyone in your family ever had a severe alcohol or drug problem?
+    options:
+    - id: '1'
+      value: 'No'
+    - id: '5'
+      value: 'Yes'
+    _sourceData:
+      phenx:
+        variableId: PX540301040000
+        redcapName: family_member_alcohol_drug_problem
+        originalQuestion: Has anyone in your family ever had a severe alcohol or drug problem?
+  - id: PX540301050000
+    fieldType: radio
+    question: People in my family often insult or yell at each other.
+    options:
+    - id: '1'
+      value: NO!
+    - id: '2'
+      value: 'no'
+    - id: '3'
+      value: 'yes'
+    - id: '4'
+      value: YES!
+    _sourceData:
+      phenx:
+        variableId: PX540301050000
+        redcapName: family_often_insult_yell
+        originalQuestion: People in my family often insult or yell at each other.
+  - id: PX540301060000
+    fieldType: radio
+    question: When I am not at home, one of my parents knows where I am and who I am with.
+    options:
+    - id: '4'
+      value: NO!
+    - id: '3'
+      value: 'no'
+    - id: '2'
+      value: 'yes'
+    - id: '1'
+      value: YES!
+    _sourceData:
+      phenx:
+        variableId: PX540301060000
+        redcapName: parents_know_where_i_am
+        originalQuestion: When I am not at home, one of my parents knows where I am and who I am with.
+  - id: PX540301070000
+    fieldType: radio
+    question: We argue about the same things in my family over and over.
+    options:
+    - id: '1'
+      value: NO!
+    - id: '2'
+      value: 'no'
+    - id: '3'
+      value: 'yes'
+    - id: '4'
+      value: YES!
+    _sourceData:
+      phenx:
+        variableId: PX540301070000
+        redcapName: family_argue_same_things
+        originalQuestion: We argue about the same things in my family over and over.
+  - id: PX540301080000
+    fieldType: radio
+    question: If you drank some beer or wine or hard liquor (for example, vodka, whiskey, or gin) without
+      your parents' permission, would you be caught by your parents?
+    options:
+    - id: '4'
+      value: NO!
+    - id: '3'
+      value: 'no'
+    - id: '2'
+      value: 'yes'
+    - id: '1'
+      value: YES!
+    _sourceData:
+      phenx:
+        variableId: PX540301080000
+        redcapName: beer_caught_by_parents
+        originalQuestion: If you drank some beer or wine or hard liquor (for example, vodka, whiskey,
+          or gin) without your parents' permission, would you be caught by your parents?
+  - id: PX540301090000
+    fieldType: radio
+    question: My family has clear rules about alcohol and drug use.
+    options:
+    - id: '4'
+      value: NO!
+    - id: '3'
+      value: 'no'
+    - id: '2'
+      value: 'yes'
+    - id: '1'
+      value: YES!
+    _sourceData:
+      phenx:
+        variableId: PX540301090000
+        redcapName: family_has_rules_alcohol_drug
+        originalQuestion: My family has clear rules about alcohol and drug use.
+  - id: PX540301100000
+    fieldType: radio
+    question: If you carried a handgun without your parents' permission, would you be caught by your parents?
+    options:
+    - id: '4'
+      value: NO!
+    - id: '3'
+      value: 'no'
+    - id: '2'
+      value: 'yes'
+    - id: '1'
+      value: YES!
+    _sourceData:
+      phenx:
+        variableId: PX540301100000
+        redcapName: carried_handgun_caught_by_parents
+        originalQuestion: If you carried a handgun without your parents' permission, would you be caught
+          by your parents?
+  - id: PX540301110000
+    fieldType: radio
+    question: If you skipped school, would you be caught by your parents?
+    options:
+    - id: '4'
+      value: NO!
+    - id: '3'
+      value: 'no'
+    - id: '2'
+      value: 'yes'
+    - id: '1'
+      value: YES!
+    _sourceData:
+      phenx:
+        variableId: PX540301110000
+        redcapName: skipped_school_caught_by_parents
+        originalQuestion: If you skipped school, would you be caught by your parents?
+  - id: PX540301120000
+    fieldType: radio
+    question: My parents notice when I am doing a good job and let me know about it.
+    options:
+    - id: '1'
+      value: Never or almost never
+    - id: '2'
+      value: Sometimes
+    - id: '3'
+      value: Often
+    - id: '4'
+      value: All the Time
+    _sourceData:
+      phenx:
+        variableId: PX540301120000
+        redcapName: parents_notice_good_job
+        originalQuestion: My parents notice when I am doing a good job and let me know about it.
+  - id: PX540301130000
+    fieldType: radio
+    question: Do you feel very close to your mother?
+    options:
+    - id: '1'
+      value: NO!
+    - id: '2'
+      value: 'no'
+    - id: '3'
+      value: 'yes'
+    - id: '4'
+      value: YES!
+    _sourceData:
+      phenx:
+        variableId: PX540301130000
+        redcapName: close_to_your_mother
+        originalQuestion: Do you feel very close to your mother?
+  - id: PX540301140000
+    fieldType: radio
+    question: Do you share your thoughts and feelings with your mother?
+    options:
+    - id: '1'
+      value: NO!
+    - id: '2'
+      value: 'no'
+    - id: '3'
+      value: 'yes'
+    - id: '4'
+      value: YES!
+    _sourceData:
+      phenx:
+        variableId: PX540301140000
+        redcapName: share_thoughts_feelings_with_mother
+        originalQuestion: Do you share your thoughts and feelings with your mother?
+  - id: q15_540301
+    fieldType: radio
+    question: My parents ask me what I think before most family decisions affecting me are made.
+    options:
+    - id: '1'
+      value: NO!
+    - id: '2'
+      value: 'no'
+    - id: '3'
+      value: 'yes'
+    - id: '4'
+      value: YES!
+    _sourceData:
+      phenx:
+        redcapName: q15_540301
+        originalQuestion: My parents ask me what I think before most family decisions affecting me are
+          made.
+  - id: PX540301160000
+    fieldType: radio
+    question: How often do your parents tell you they're proud of you for something you've done?
+    options:
+    - id: '1'
+      value: Never or almost never
+    - id: '2'
+      value: Sometimes
+    - id: '3'
+      value: Often
+    - id: '4'
+      value: All the Time
+    _sourceData:
+      phenx:
+        variableId: PX540301160000
+        redcapName: frequency_parents_proud
+        originalQuestion: How often do your parents tell you they're proud of you for something you've
+          done?
+  - id: PX540301170000
+    fieldType: radio
+    question: Do you share your thoughts and feelings with your father?
+    options:
+    - id: '1'
+      value: NO!
+    - id: '2'
+      value: 'no'
+    - id: '3'
+      value: 'yes'
+    - id: '4'
+      value: YES!
+    _sourceData:
+      phenx:
+        variableId: PX540301170000
+        redcapName: share_thoughts_feelings_with_father
+        originalQuestion: Do you share your thoughts and feelings with your father?
+  - id: PX540301180000
+    fieldType: radio
+    question: Do you enjoy spending time with your mother?
+    options:
+    - id: '1'
+      value: NO!
+    - id: '2'
+      value: 'no'
+    - id: '3'
+      value: 'yes'
+    - id: '4'
+      value: YES!
+    _sourceData:
+      phenx:
+        variableId: PX540301180000
+        redcapName: enjoy_spending_time_with_mother
+        originalQuestion: Do you enjoy spending time with your mother?
+  - id: PX540301190000
+    fieldType: radio
+    question: Do you enjoy spending time with your father?
+    options:
+    - id: '1'
+      value: NO!
+    - id: '2'
+      value: 'no'
+    - id: '3'
+      value: 'yes'
+    - id: '4'
+      value: YES!
+    _sourceData:
+      phenx:
+        variableId: PX540301190000
+        redcapName: enjoy_spending_time_with_father
+        originalQuestion: Do you enjoy spending time with your father?
+  - id: PX540301200000
+    fieldType: radio
+    question: If I had a personal problem, I could ask my mom or dad for help.
+    options:
+    - id: '1'
+      value: NO!
+    - id: '2'
+      value: 'no'
+    - id: '3'
+      value: 'yes'
+    - id: '4'
+      value: YES!
+    _sourceData:
+      phenx:
+        variableId: PX540301200000
+        redcapName: ask_mom_dad_for_help
+        originalQuestion: If I had a personal problem, I could ask my mom or dad for help.
+  - id: PX540301210000
+    fieldType: radio
+    question: Do you feel very close to your father?
+    options:
+    - id: '1'
+      value: NO!
+    - id: '2'
+      value: 'no'
+    - id: '3'
+      value: 'yes'
+    - id: '4'
+      value: YES!
+    _sourceData:
+      phenx:
+        variableId: PX540301210000
+        redcapName: feel_very_close_to_father
+        originalQuestion: Do you feel very close to your father?
+  - id: PX540301220000
+    fieldType: radio
+    question: My parents give me lots of chances to do fun things with them.
+    options:
+    - id: '1'
+      value: NO!
+    - id: '2'
+      value: 'no'
+    - id: '3'
+      value: 'yes'
+    - id: '4'
+      value: YES!
+    _sourceData:
+      phenx:
+        variableId: PX540301220000
+        redcapName: chances_for_fun_with_parents
+        originalQuestion: My parents give me lots of chances to do fun things with them.
+  - id: PX540301230000
+    fieldType: radio
+    question: My parents ask if I've gotten my homework done.
+    options:
+    - id: '4'
+      value: NO!
+    - id: '3'
+      value: 'no'
+    - id: '2'
+      value: 'yes'
+    - id: '1'
+      value: YES!
+    _sourceData:
+      phenx:
+        variableId: PX540301230000
+        redcapName: parents_ask_homework_done
+        originalQuestion: My parents ask if I've gotten my homework done.
+  - id: PX540301240000
+    fieldType: radio
+    question: People in my family have serious arguments.
+    options:
+    - id: '1'
+      value: NO!
+    - id: '2'
+      value: 'no'
+    - id: '3'
+      value: 'yes'
+    - id: '4'
+      value: YES!
+    _sourceData:
+      phenx:
+        variableId: PX540301240000
+        redcapName: family_serious_arguments
+        originalQuestion: People in my family have serious arguments.
+  - id: PX540301250000
+    fieldType: radio
+    question: Would your parents know if you did not come home on time?
+    options:
+    - id: '4'
+      value: NO!
+    - id: '3'
+      value: 'no'
+    - id: '2'
+      value: 'yes'
+    - id: '1'
+      value: YES!
+    _sourceData:
+      phenx:
+        variableId: PX540301250000
+        redcapName: parents_know_not_home_time
+        originalQuestion: Would your parents know if you did not come home on time?
+  - id: PX540301260100
+    fieldType: radio
+    question: About how many adults (over 21) have you known personally who in the past year have used
+      marijuana, crack, cocaine, or other drugs?
+    options:
+    - id: '1'
+      value: None
+    - id: '2'
+      value: One adult
+    - id: '3'
+      value: Two adults
+    - id: '4'
+      value: Three or four adults
+    - id: '5'
+      value: Five or more adults
+    _sourceData:
+      phenx:
+        variableId: PX540301260100
+        redcapName: adults_who_used_drugs
+        originalQuestion: About how many adults (over 21) have you known personally who in the past year
+          have used marijuana, crack, cocaine, or other drugs?
+  - id: PX540301260200
+    fieldType: radio
+    question: About how many adults (over 21) have you known personally who in the past year have sold
+      or dealt drugs?
+    options:
+    - id: '1'
+      value: None
+    - id: '2'
+      value: One adult
+    - id: '3'
+      value: Two adults
+    - id: '4'
+      value: Three or four adults
+    - id: '5'
+      value: Five or more adults
+    _sourceData:
+      phenx:
+        variableId: PX540301260200
+        redcapName: adults_who_sold_dealt_drugs
+        originalQuestion: About how many adults (over 21) have you known personally who in the past year
+          have sold or dealt drugs?
+  - id: PX540301260300
+    fieldType: radio
+    question: About how many adults (over 21) have you known personally who in the past year have done
+      other things that could get them in trouble with the police like stealing, selling stolen goods,
+      mugging or assaulting others, etc.
+    options:
+    - id: '1'
+      value: None
+    - id: '2'
+      value: One adult
+    - id: '3'
+      value: Two adults
+    - id: '4'
+      value: Three or four adults
+    - id: '5'
+      value: Five or more adults
+    _sourceData:
+      phenx:
+        variableId: PX540301260300
+        redcapName: adults_who_done_other_things
+        originalQuestion: About how many adults (over 21) have you known personally who in the past year
+          have done other things that could get them in trouble with the police like stealing, selling
+          stolen goods, mugging or assaulting others, etc.
+  - id: PX540301260400
+    fieldType: radio
+    question: About how many adults (over 21) have you known personally who in the past year have gotten
+      drunk or high?
+    options:
+    - id: '1'
+      value: None
+    - id: '2'
+      value: One adult
+    - id: '3'
+      value: Two adults
+    - id: '4'
+      value: Three or four adults
+    - id: '5'
+      value: Five or more adults
+    _sourceData:
+      phenx:
+        variableId: PX540301260400
+        redcapName: adults_gotten_drunk_or_high
+        originalQuestion: About how many adults (over 21) have you known personally who in the past year
+          have gotten drunk or high?

@@ -1,28 +1,52 @@
-# eSheet examples
+# PhenX examples for the eSheet builder
 
-Download a form’s `form.yaml` and use **Import** in an empty eSheet builder. The file is a native form definition and can also be served by an application that embeds the eSheet renderer. Open the form’s notice for its source, permitted uses, attribution, and adaptations.
+Browse the PhenX Toolkit catalog, open a prebuilt form in the eSheet builder, try its questions in Preview, or export an edited copy. This repository holds native eSheet YAML, the source instruments used to build it, and a dated catalog snapshot. The builder reads these files directly on your computer.
 
-| Form | What it collects | Source and terms |
-| --- | --- | --- |
-| [Self-Reported General Health Status](forms/phenx-770101/form.yaml) | One optional radio question from the 2014 National Health Interview Survey. Preserves seven answer codes, including separate responses for refused and unknown. | [PhenX 770101](https://www.phenxtoolkit.org/protocols/view/770101) · [Notice](forms/phenx-770101/NOTICE.md) · [Pinned source](forms/phenx-770101/source.json) |
+## Open the builder
 
-## Rebuild and check
-
-Use Node.js 22 or later, the pnpm version in `package.json`, and [uv](https://docs.astral.sh/uv/). From the repository root:
+Use Node.js 22.12 or later and the pnpm version pinned in `package.json`. Start the gallery from the repository root.
 
 ```sh
 pnpm install --frozen-lockfile
+pnpm builder
+```
+
+Open the local address printed by Vite. **Ready forms** lists examples you can edit. **All protocols** searches the full catalog by title, topic, source or PhenX ID. Reviewed forms can also be found by their published LOINC or HPO identifiers when available. A catalog entry without a local form links to the official protocol and explains its current status.
+
+| Try in Preview | What to look for |
+| --- | --- |
+| [Oral Mucosal Lesions](http://127.0.0.1:42397/?protocol=081001&view=preview) | Answer Yes to the first question to see the follow-up. Change it to No to hide it. |
+| [Food Insecurity](http://127.0.0.1:42397/?protocol=270301&view=preview) | Try the USDA six-item household interview. The meal-size question controls the frequency follow-up. |
+| [Rheumatic Fever/Rheumatic Heart Disease](http://127.0.0.1:42397/?protocol=041401&view=preview) | Follow the medication history branch of this cardiovascular questionnaire. |
+| [Coronavirus Anxiety Scale](http://127.0.0.1:42397/?protocol=960401&view=preview) | See how five matrix rows become individual frequency questions under their shared two-week prompt. |
+| [Auditory Perception and Noise Exposure](http://127.0.0.1:42397/?protocol=250201&view=preview) | Explore a longer interview on hearing and environmental noise exposure. |
+
+Switch to **Build** to edit, then **Export** to keep a copy. Gallery edits last for the current browser session in that tab until the page reloads. For an existing builder, import the desired protocol's `forms/phenx-<id>/form.yaml` directly.
+
+## What the repository distributes
+
+- [The catalog](catalog/phenx.json) records each protocol's six-digit ID, title, official URL, listed domain or collection, source name, Toolkit availability and listed REDCap download. A local form path means that its YAML is included. The release and input hashes are in the [snapshot manifest](catalog/sources/release.json).
+- Each [form folder](forms/) includes its native YAML, pinned input, source citation and notice. Most use an official REDCap ZIP. Where the ZIP is empty, the reviewed [infertility interview](forms/phenx-100204/) and [contraception questionnaire](forms/phenx-100304/) use the official data dictionary CSV. Their manifests record how to regenerate these downloads and which questions accept multiple answers. Form metadata carries the PhenX ID, input hash, original rights, adaptations and terminology references available for that example. A field records its REDCap or data dictionary variable name and a published PhenX variable ID when identified. LOINC and HPO entries are identifiers as cross-referenced by PhenX. Clinical scoring and decision support are outside the scope of these examples.
+- The Toolkit database and supporting documentation use CC BY 4.0. Original instrument owners can impose additional terms. Each published example has a source-specific notice. See the [Toolkit downloads and credit](https://www.phenxtoolkit.org/resources/download), [license](https://creativecommons.org/licenses/by/4.0/) and [instrument rights references](catalog/rights.json).
+- The [conversion review list](catalog/build-status.json) describes specific upstream or mapping problems found during review. Other entries can await instrument rights review or lack an electronic source in the official ZIP index. A link to the original record remains available in every case.
+
+> The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+
+## Rebuild and check
+
+Install [uv](https://docs.astral.sh/uv/) and Python 3.10 or later. With the dependencies installed and cached, you can rebuild and check the collection offline.
+
+```sh
 uv run --script scripts/build.py
+python3 scripts/catalog.py
 pnpm check
 ```
 
-The build reads the checked-in REDCap ZIP and checks its SHA-256 before writing YAML. After dependencies are installed and cached, the build and checks can run offline. `pnpm check` compares the generated bytes with the checked-in file and validates the form against the pinned eSheet core, including a native YAML round trip and the stored radio answers.
+The generator checks each source package's SHA-256 and produces a deterministic YAML file. The tests check conversion behavior, load every form with the pinned eSheet core, and exercise editing, YAML export and reopen, and coded responses. To focus on one form, add `--only 081001` to the generator command.
 
-## Review a source update
+## Add or refresh a protocol
 
-1. Run `uv run --script scripts/build.py --verify-upstream` to check the official download against the recorded digest. This reads the live source without replacing any files.
-2. If the upstream file changed, review its rights, CSV rows, wording, choice codes, required flags, and skip logic before changing the pin. Update the saved input, provenance, and notices together. An unsupported field or rule needs a deliberate mapping.
-3. Rebuild, inspect the YAML diff, and run `pnpm check`. In an empty builder, import the YAML, preview the options, edit the title, export YAML, and reopen it. Check both refusal and unknown.
-4. Publish revisions at distinct Git tags or commits. Link consumers to the exact revision they tested so an upstream refresh does not change forms already in use.
-
-The conversion helpers and per-form content are separate. Consult each form’s notice before reusing or adapting it.
+1. Find the record under **All protocols**. Open the official protocol and read the original instrument's terms. Record the source, reuse terms, and required credits. Include any source-specific conditions with the published copy.
+2. Download the official instrument. Inspect the original questions, options, variable IDs, skip patterns and supporting materials. Record the input with its hash in a new `forms/phenx-<id>/` folder. Use [the oral-health source manifest](forms/phenx-081001/source.json) and [its notice](forms/phenx-081001/NOTICE.md) as examples.
+3. Build the form, then refresh the catalog and run the checks above. Open it in Preview, take both sides of a branch, and compare it with the original. Check any repeated prompts, units, refused and unknown codes. Record wording or layout changes in the notice and manifest. If the package relies on an attachment, roster or unsupported validation, record the specific issue in the conversion review list.
+4. For an update, run `python3 scripts/catalog.py --verify-upstream` to compare the catalog sources, and `uv run --script scripts/build.py --verify-upstream --only 081001` to compare a pinned package. Use `python3 scripts/catalog.py --refresh` to update the normalized metadata, then review the diff. Review changed instruments and their terms before replacing pins. Link downstream users to the commit or tag they tested.

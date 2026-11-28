@@ -1,0 +1,123 @@
+id: phenx-630201
+title: PTSD Screener - DSM-IV
+description: The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health;
+  official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+_sourceData:
+  phenx:
+    protocolId: '630201'
+    title: PTSD Screener - DSM-IV
+    url: https://www.phenxtoolkit.org/protocols/view/630201
+    doi: https://doi.org/10.82568/phenx_toolkit/630201
+    protocolReleaseDate: '2014-11-21'
+    instrument: https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX630201.zip
+    instrumentSha256: '3be662fd602404b867d53f4eff7a4f4cf3c6283ccef6af59b97d32316abfcae4'
+    retrievedOn: '2026-11-28'
+    originalSource: 'Prins, A., Ouimette, P., Kimerling, R., Cameron, R. P., Hugelshofer, D. S., Shaw-Hegwer,
+      J., Thrailkill, A., Gusman, F. D., & Sheikh, J. I. (2003). The primary care PTSD screen (PC-PTSD):
+      Development and operating characteristics. Primary Care Psychiatry, 9, 9-14. The Primary Care-PTSD
+      Screen (PC-PTSD-IV) for The Diagnostic and Statistical Manual of Mental Disorders, Fourth Edition
+      (DSM-IV) is available from the National Center for PTSD at www.ptsd.va.gov .'
+    originalQuestionnaireUrl: https://www.ptsd.va.gov/professional/assessment/documents/PC-PTSD-Screen-DSM4.pdf
+    originalRights: The U.S. Department of Veterans Affairs National Center for PTSD identifies the Primary
+      Care PTSD Screen as public domain. The department names qualified health professionals and researchers
+      as the intended users.
+    originalRightsUrl: https://www.ptsd.va.gov/professional/assessment/screens/pc-ptsd.asp
+    license: https://creativecommons.org/licenses/by/4.0/
+    licenseNoticeUrl: https://www.phenxtoolkit.org/resources/download
+    attribution: The Web-based PhenX Toolkit currently receives funding from the National Institutes of
+      Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+    adaptations:
+    - Converted the English REDCap instrument to native eSheet fields and omitted its administrative record
+      ID.
+    usageNote: The VA identifies this as the historical four-item DSM-IV primary care screen for adults.
+      The last display field reproduces the source scoring explanation. The form collects the four individual
+      responses.
+    usageNoteUrl: https://www.ptsd.va.gov/professional/assessment/documents/PC-PTSD-Screen-DSM4.pdf
+  redcap:
+    administrativeRecord: phenx_ptsd_screener_dsmiv_record_id
+pages:
+- id: survey
+  fields:
+  - id: title_630201
+    fieldType: display
+    content: Primary Care-PTSD Screen (PC-PTSD-IV) for The Diagnostic and Statistical Manual of Mental
+      Disorders, Fourth Edition (DSM-IV)
+    _sourceData:
+      phenx:
+        redcapName: title_630201
+        originalQuestion: Primary Care-PTSD Screen (PC-PTSD-IV) for The Diagnostic and Statistical Manual
+          of Mental Disorders, Fourth Edition (DSM-IV)
+  - id: PX630201010000
+    fieldType: radio
+    question: 'In your life, have you ever had any experience that was so frightening, horrible, or upsetting
+      that, in the past month, you: Have had nightmares about it or thought about it when you did not
+      want to?'
+    options:
+    - id: '1'
+      value: 'Yes'
+    - id: '2'
+      value: 'No'
+    _sourceData:
+      phenx:
+        variableId: PX630201010000
+        redcapName: ptsd_experience_upsetting_nightmares
+        originalQuestion: 'In your life, have you ever had any experience that was so frightening, horrible,
+          or upsetting that, in the past month, you: Have had nightmares about it or thought about it
+          when you did not want to?'
+  - id: PX630201020000
+    fieldType: radio
+    question: 'In your life, have you ever had any experience that was so frightening, horrible, or upsetting
+      that, in the past month, you: Tried hard not to think about it or went out of your way to avoid
+      situations that reminded you of it?'
+    options:
+    - id: '1'
+      value: 'Yes'
+    - id: '2'
+      value: 'No'
+    _sourceData:
+      phenx:
+        variableId: PX630201020000
+        redcapName: ptsd_experience_upsetting_avoid
+        originalQuestion: 'In your life, have you ever had any experience that was so frightening, horrible,
+          or upsetting that, in the past month, you: Tried hard not to think about it or went out of your
+          way to avoid situations that reminded you of it?'
+  - id: PX630201030000
+    fieldType: radio
+    question: 'In your life, have you ever had any experience that was so frightening, horrible, or upsetting
+      that, in the past month, you: Were constantly on guard, watchful, or easily startled?'
+    options:
+    - id: '1'
+      value: 'Yes'
+    - id: '2'
+      value: 'No'
+    _sourceData:
+      phenx:
+        variableId: PX630201030000
+        redcapName: ptsd_experience_upsetting_onguard
+        originalQuestion: 'In your life, have you ever had any experience that was so frightening, horrible,
+          or upsetting that, in the past month, you: Were constantly on guard, watchful, or easily startled?'
+  - id: PX630201040000
+    fieldType: radio
+    question: 'In your life, have you ever had any experience that was so frightening, horrible, or upsetting
+      that, in the past month, you: Felt numb or detached from others, activities, or your surroundings?'
+    options:
+    - id: '1'
+      value: 'Yes'
+    - id: '2'
+      value: 'No'
+    _sourceData:
+      phenx:
+        variableId: PX630201040000
+        redcapName: ptsd_experience_upsetting_numb
+        originalQuestion: 'In your life, have you ever had any experience that was so frightening, horrible,
+          or upsetting that, in the past month, you: Felt numb or detached from others, activities, or
+          your surroundings?'
+  - id: scoring_630201
+    fieldType: display
+    content: The results of the PC-PTSD should be considered "positive" if a patient answers "yes" to
+      any three items."
+    _sourceData:
+      phenx:
+        redcapName: scoring_630201
+        originalQuestion: The results of the PC-PTSD should be considered "positive" if a patient answers
+          "yes" to any three items."

@@ -2,138 +2,184 @@
 # requires-python = ">=3.10"
 # dependencies = ["PyYAML==6.0.3"]
 # ///
-"""Build the reviewed PhenX 770101 example from its pinned REDCap instrument."""
+"""Build native eSheet YAML from locally pinned, rights-reviewed PhenX questionnaire packages."""
 
 import argparse
 import csv
 import hashlib
-import io
 import json
-from pathlib import Path
+import re
 import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from urllib.request import urlopen
-from zipfile import BadZipFile, ZipFile
+from zipfile import BadZipFile
 
+import phenx_dd
 import yaml
+from redcap import MAX_FILE_BYTES, Unsupported, convert, read_rows
+
+FORMS = Path(__file__).resolve().parents[1] / "forms"
+SOURCE_KEYS = (
+    "title",
+    "url",
+    "doi",
+    "originalSource",
+    "originalRights",
+    "originalRightsUrl",
+    "license",
+    "attribution",
+)
 
 
-FORM_DIR = Path(__file__).resolve().parents[1] / "forms" / "phenx-770101"
-SOURCE_ZIP = FORM_DIR / "source" / "PX770101.zip"
-OUTPUT = FORM_DIR / "form.yaml"
-CHOICES = "Choices, Calculations, OR Slider Labels"
-FORM_NAME = "px770101_phenx_selfreported_general_health_status"
-PROTOCOL = "770101"
-VARIABLE = "PX770101010000"
-SELF_PROXY = "[fill: your/ALIAS's]"
-HEADERS = {
-    "Variable / Field Name", "Form Name", "Section Header", "Field Type", "Field Label",
-    CHOICES, "Field Note", "Text Validation Type OR Show Slider Number",
-    "Text Validation Min", "Text Validation Max", "Identifier?",
-    "Branching Logic (Show field only if...)", "Required Field?", "Custom Alignment",
-    "Question Number (surveys only)", "Matrix Group Name", "Matrix Ranking?", "Field Annotation",
-}
+class Stale(ValueError):
+    """The committed artifact disagrees with the current inputs."""
 
 
-def check_digest(data, source, name):
-    actual = hashlib.sha256(data).hexdigest()
-    expected = source["instrumentSha256"]
-    if actual != expected:
-        raise ValueError(f"{name}: expected SHA-256 {expected}, got {actual}. Review the source before updating the pin.")
+class FormDumper(yaml.SafeDumper):
+    """Quote numeric-looking source strings for YAML 1.1 and 1.2 readers."""
 
 
-def read_question(archive):
-    with ZipFile(io.BytesIO(archive)) as package:
-        if sorted(package.namelist()) != ["AuthorID.txt", "InstrumentID.txt", "instrument.csv"]:
-            raise ValueError("Unexpected ZIP members. Review the new instrument layout.")
-        text = package.read("instrument.csv").decode("utf-8-sig")
-    reader = csv.DictReader(io.StringIO(text, newline=""), strict=True)
-    if set(reader.fieldnames or []) != HEADERS or len(reader.fieldnames) != len(HEADERS):
-        raise ValueError("instrument.csv: unexpected column names or duplicate headers.")
-    rows = list(reader)
-    if len(rows) != 2:
-        raise ValueError(f"instrument.csv: expected the record ID and one question, got {len(rows)} rows.")
+def represent_string(dumper, value):
+    style = "'" if re.match(r"^[+-]?(?:[0-9]|\.[0-9])", value) else None
+    return dumper.represent_scalar("tag:yaml.org,2002:str", value, style=style)
 
-    # Only these columns contribute to the selected question. New nonempty
-    # metadata (including skip logic, annotations or validation) needs review.
-    used = {"Variable / Field Name", "Form Name", "Field Type", "Field Label", CHOICES, "Field Note"}
-    for line, row in enumerate(rows, start=2):
-        if None in row or None in row.values():
-            raise ValueError(f"instrument.csv row {line}: unexpected number of columns.")
-        unsupported = sorted(k for k, value in row.items() if value and k not in used)
-        if unsupported:
-            raise ValueError(f"instrument.csv row {line}: unsupported metadata: {', '.join(unsupported)}.")
-        if row["Form Name"] != FORM_NAME:
-            raise ValueError(f"instrument.csv row {line}: unexpected REDCap form name.")
-    record_id, question = rows
-    expected_admin = {
-        "Variable / Field Name": "phenx_selfreported_general_health_status_record_id",
-        "Field Type": "text", "Field Label": "Record ID", "Field Note": "PX" + PROTOCOL, CHOICES: "",
-    }
-    if any(record_id[k] != v for k, v in expected_admin.items()):
-        raise ValueError("instrument.csv row 2: cannot identify the expected administrative record ID.")
-    if (question["Field Type"], question["Variable / Field Name"], question["Field Note"]) != (
-        "radio", "selfreported_health_status_assessment", VARIABLE,
+
+FormDumper.add_representer(str, represent_string)
+
+
+def load_source(directory):
+    source = json.loads((directory / "source.json").read_text(encoding="utf-8"))
+    if not isinstance(source, dict):
+        raise TypeError("source.json must be an object")
+    pid = directory.name.removeprefix("phenx-")
+    if not re.fullmatch(r"[0-9]{6}", pid) or source.get("protocolId") != pid:
+        raise ValueError(
+            "source.json protocolId must match its six-digit directory suffix"
+        )
+    if any(
+        not isinstance(source.get(k), str) or not source[k].strip() for k in SOURCE_KEYS
     ):
-        raise ValueError("instrument.csv row 3: unsupported field type or unexpected variable identifier.")
-    return question
+        raise ValueError(
+            "source.json is missing protocol, attribution or original rights evidence"
+        )
+    if not isinstance(source.get("adaptations"), list) or not all(
+        isinstance(x, str) and x.strip() for x in source["adaptations"]
+    ):
+        raise ValueError(
+            "source.json adaptations must be a list of change descriptions"
+        )
+    if not re.fullmatch(r"[a-f0-9]{64}", str(source.get("instrumentSha256", ""))):
+        raise ValueError("missing or invalid instrument SHA-256")
+    source_format = source.get("sourceFormat", "redcap-zip")
+    if source_format == "redcap-zip":
+        expected_url = (
+            f"https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX{pid}.zip"
+        )
+    elif source_format == phenx_dd.FORMAT:
+        expected_url = phenx_dd.DOWNLOAD
+        if source.get("url") != phenx_dd.HOST + "/protocols/view/" + str(int(pid)):
+            raise ValueError("unexpected data dictionary protocol URL")
+    else:
+        raise Unsupported(f"unknown source format: {source_format}")
+    if source.get("instrument") != expected_url:
+        raise ValueError(
+            "instrument URL must match the official download for its format"
+        )
+    return source
 
 
-def map_question(row):
-    original = row["Field Label"]
-    if original.count(SELF_PROXY) != 1:
-        raise ValueError("instrument.csv row 3: expected the reviewed self/proxy wording.")
-    options = []
-    for choice in row[CHOICES].split("|"):
-        code, _, label = choice.partition(",")
-        if not code.strip() or not label.strip():
-            raise ValueError("instrument.csv row 3: each answer must have a code and label.")
-        options.append({"id": code.strip(), "value": label.strip()})
-    if [o["id"] for o in options] != ["1", "2", "3", "4", "5", "7", "9"]:
-        raise ValueError("instrument.csv row 3: unexpected answer codes or order for this question.")
-    return {
-        "id": row["Field Note"], "fieldType": "radio", "question": original.replace(SELF_PROXY, "your"),
-        "options": options,
-        "_sourceData": {"phenx": {
-            "variableId": row["Field Note"], "redcapName": row["Variable / Field Name"],
-            "originalQuestion": original,
-        }},
-    }
+def check_digest(data, source):
+    actual = hashlib.sha256(data).hexdigest()
+    if actual != source["instrumentSha256"]:
+        raise ValueError(f"source digest differs from pin: {actual}")
+
+
+def build_one(directory, *, check=False, verify_upstream=False):
+    source = load_source(directory)
+    pid = source["protocolId"]
+    is_dictionary = source.get("sourceFormat") == phenx_dd.FORMAT
+    filename = phenx_dd.filename(pid) if is_dictionary else f"PX{pid}.zip"
+    package = directory / "source" / filename
+    if package.stat().st_size > MAX_FILE_BYTES:
+        raise Unsupported("oversized source file")
+    raw = package.read_bytes()
+    check_digest(raw, source)
+    if verify_upstream:
+        if is_dictionary:
+            check_digest(phenx_dd.download(pid), source)
+        else:
+            with urlopen(source["instrument"], timeout=30) as response:
+                check_digest(response.read(MAX_FILE_BYTES + 1), source)
+        return "verified upstream"
+    form = (
+        phenx_dd.convert(source, raw)
+        if is_dictionary
+        else convert(source, read_rows(raw))
+    )
+    output = yaml.dump(
+        form, Dumper=FormDumper, sort_keys=False, allow_unicode=True, width=100
+    ).encode("utf-8")
+    target = directory / "form.yaml"
+    if check:
+        if not target.is_file() or target.read_bytes() != output:
+            raise Stale("form.yaml is missing or stale; rebuild and review the diff")
+        return "matches pinned source"
+    with TemporaryDirectory(dir=directory) as temp:
+        staged = Path(temp) / "form.yaml"
+        staged.write_bytes(output)
+        staged.replace(target)
+    return "generated"
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--only",
+        action="append",
+        metavar="ID",
+        help="build just this six-digit ID (repeatable)",
+    )
     modes = parser.add_mutually_exclusive_group()
-    modes.add_argument("--check", action="store_true", help="compare form.yaml to an offline build")
-    modes.add_argument("--verify-upstream", action="store_true", help="compare official ZIP to pin without writing files")
+    modes.add_argument(
+        "--check", action="store_true", help="check every output without changing it"
+    )
+    modes.add_argument(
+        "--verify-upstream",
+        action="store_true",
+        help="verify official instrument files against local pins without writing",
+    )
     args = parser.parse_args()
-    source = json.loads((FORM_DIR / "source.json").read_text(encoding="utf-8"))
-    if source["protocolId"] != PROTOCOL:
-        raise ValueError("source.json: this converter is for protocol 770101.")
-    archive = SOURCE_ZIP.read_bytes()
-    check_digest(archive, source, str(SOURCE_ZIP))
-    if args.verify_upstream:
-        with urlopen(source["instrument"], timeout=30) as response:
-            check_digest(response.read(), source, source["instrument"])
-        print("The official ZIP matches the pinned copy.")
-        return
-
-    form = {
-        "id": "phenx-" + PROTOCOL, "title": source["title"], "description": source["attribution"],
-        "_sourceData": {"phenx": source},
-        "pages": [{"id": "survey", "fields": [map_question(read_question(archive))]}],
-    }
-    output = yaml.safe_dump(form, sort_keys=False, allow_unicode=True, width=100).encode("utf-8")
-    if args.check:
-        if not OUTPUT.is_file() or OUTPUT.read_bytes() != output:
-            raise ValueError("form.yaml is missing or stale. Run uv run --script scripts/build.py and review the diff.")
-        print("form.yaml matches the pinned source.")
-    else:
-        OUTPUT.write_bytes(output)
-        print(f"Generated {OUTPUT.relative_to(FORM_DIR.parent.parent)}")
+    if args.only and any(not re.fullmatch(r"[0-9]{6}", pid) for pid in args.only):
+        parser.error("--only takes a six-digit PhenX protocol ID")
+    targets = (
+        [FORMS / ("phenx-" + pid) for pid in sorted(set(args.only))]
+        if args.only
+        else sorted(d for d in FORMS.glob("phenx-*") if d.is_dir())
+    )
+    if not targets:
+        parser.error("no local PhenX packages found")
+    failed = 0
+    for directory in targets:
+        try:
+            result = build_one(
+                directory, check=args.check, verify_upstream=args.verify_upstream
+            )
+        except (ValueError, KeyError, TypeError, OSError, csv.Error, BadZipFile) as exc:
+            category = (
+                "unsupported"
+                if isinstance(exc, Unsupported)
+                else "stale"
+                if isinstance(exc, Stale)
+                else "invalid"
+            )
+            print(f"{directory.name}: {category}: {exc}", file=sys.stderr)
+            failed += 1
+        else:
+            print(f"{directory.name}: {result}")
+    print(f"{len(targets) - failed} of {len(targets)} package(s) passed.")
+    return int(failed > 0)
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except (ValueError, OSError, KeyError, csv.Error, BadZipFile) as exc:
-        sys.exit(f"Build failed: {exc}")
+    sys.exit(main())

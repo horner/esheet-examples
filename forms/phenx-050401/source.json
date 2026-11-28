@@ -1,0 +1,30 @@
+{
+  "protocolId": "050401",
+  "title": "Dairy Food Intake (Daily Servings)",
+  "url": "https://www.phenxtoolkit.org/protocols/view/50401",
+  "doi": "https://doi.org/10.82568/phenx_toolkit/050401",
+  "protocolReleaseDate": "2009-10-30",
+  "instrument": "https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX050401.zip",
+  "instrumentSha256": "467d589034be3d1bfaebd70a766628559c91967787dba34cecd363d9dd621781",
+  "retrievedOn": "2026-11-28",
+  "originalSource": "Centers for Disease Control and Prevention, National Center for Health Statistics. (2005). National Health Interview Survey (NHIS): Diet and nutrition questionnaire. Questions NAC.020_00.00 (question 1) and NAC.138_00.00 (question 2). National Cancer Institute. (2005). Five-factor screener: National Health Interview Survey (NHIS) diet and nutrition. NAC.010-NAC.138.",
+  "originalQuestionnaireUrl": "https://epi.grants.cancer.gov/diet/screeners/NHIS2005.pdf",
+  "originalRights": "CDC/NCHS identifies the National Health Interview Survey questionnaires as public domain and asks users to cite NCHS.",
+  "originalRightsUrl": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHIS/2020/srvydesc-508.pdf#page=5",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseNoticeUrl": "https://www.phenxtoolkit.org/resources/download",
+  "attribution": "The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.",
+  "adaptations": [
+    "Converted the English REDCap instrument to native eSheet fields and omitted its administrative record ID."
+  ],
+  "loinc": [
+    "62281-1"
+  ],
+  "hpo": [
+    "HP:0004364"
+  ],
+  "variableIds": {
+    "pxt50401_milk_frequency": "PX050401010000",
+    "pxt50401_cheese_frequency": "PX050401020000"
+  }
+}

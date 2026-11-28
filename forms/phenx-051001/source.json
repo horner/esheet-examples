@@ -1,0 +1,32 @@
+{
+  "protocolId": "051001",
+  "title": "Sugar Intake (Added)",
+  "url": "https://www.phenxtoolkit.org/protocols/view/51001",
+  "doi": "https://doi.org/10.82568/phenx_toolkit/051001",
+  "protocolReleaseDate": "2009-10-30",
+  "instrument": "https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX051001.zip",
+  "instrumentSha256": "5d4ddc89293890ae6c89f5d877d357ff5eadde77dc2d46343212d9a844ee28b9",
+  "retrievedOn": "2026-11-28",
+  "originalSource": "Centers for Disease Control and Prevention, National Center for Health Statistics. National Health Interview Survey (NHIS) 2005. Diet and Nutrition Questionnaire, questions NAC.030_00.00 (question 1), NAC.060_00.00 (question 2), NAC.136_00.00 (question 3), and NAC.137_00.00 (question 4). National Cancer Institute, Five-Factor Screener 2005. National Health Interview Survey (NHIS) Diet and Nutrition, NAC.010-NAC.138.",
+  "originalQuestionnaireUrl": "https://epi.grants.cancer.gov/diet/screeners/NHIS2005.pdf",
+  "originalRights": "CDC/NCHS identifies the National Health Interview Survey questionnaires as public domain and asks users to cite NCHS.",
+  "originalRightsUrl": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHIS/2020/srvydesc-508.pdf#page=5",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseNoticeUrl": "https://www.phenxtoolkit.org/resources/download",
+  "attribution": "The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.",
+  "adaptations": [
+    "Converted the English REDCap instrument to native eSheet fields and omitted its administrative record ID."
+  ],
+  "loinc": [
+    "62286-0"
+  ],
+  "hpo": [
+    "HP:0011014"
+  ],
+  "variableIds": {
+    "pxt51001_soda_frequency": "PX051001010000",
+    "pxt51001_fruit_flavored_drink_frequency": "PX051001020000",
+    "pxt51001_doughnut_frequency": "PX051001030000",
+    "pxt51001_cookie_cake_pie_frequency": "PX051001040000"
+  }
+}

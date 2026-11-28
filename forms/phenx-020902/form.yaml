@@ -1,0 +1,308 @@
+id: phenx-020902
+title: Maximum Adult Height
+description: The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health;
+  official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+_sourceData:
+  phenx:
+    protocolId: '020902'
+    title: Maximum Adult Height
+    url: https://www.phenxtoolkit.org/protocols/view/20902
+    doi: https://doi.org/10.82568/phenx_toolkit/020902
+    protocolReleaseDate: '2024-09-16'
+    instrument: https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX020902.zip
+    instrumentSha256: f84dc2200f9db7011612e81249783e15987cbc83906a5f99680e131f2085c984
+    retrievedOn: '2026-11-28'
+    originalSource: 'Centers for Disease Control and Prevention, National Center for Health Statistics.
+      National Health and Nutritional Examination Survey (NHANES) 2019-2020. Weight History - WHQ (Questions
+      #010 and #130). Hyattsville, MD: U.S. Department of Health and Human Services, Centers for Disease
+      Control and Prevention.'
+    originalQuestionnaireUrl: https://wwwn.cdc.gov/nchs/data/nhanes/public/2019/questionnaires/WHQ_K.pdf
+    originalRights: CDC permits reuse of agency material unless protected by a separate copyright. These
+      two self-reported height questions come from the CDC/NCHS 2019–2020 NHANES weight history questionnaire.
+    originalRightsUrl: https://www.cdc.gov/other/agencymaterials.html
+    license: https://creativecommons.org/licenses/by/4.0/
+    licenseNoticeUrl: https://www.phenxtoolkit.org/resources/download
+    attribution: The Web-based PhenX Toolkit currently receives funding from the National Institutes of
+      Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+    adaptations:
+    - Converted the English REDCap instrument to native eSheet fields and omitted its administrative record
+      ID.
+    usageNote: PhenX specifies adults aged 25 years or older. The REDCap export records numerical responses
+      and refusal or unknown choices separately. It supplies the unit-selection branches but omits the
+      numeric range checks described in the NHANES interview.
+    usageNoteUrl: https://www.phenxtoolkit.org/protocols/view/20902
+  redcap:
+    administrativeRecord: maximum_adult_height_without_shoes_record_id
+pages:
+- id: survey
+  fields:
+  - id: PX020902010000
+    fieldType: radio
+    question: How tall {are you/is SP*} without shoes?
+    options:
+    - id: '1'
+      value: ENTER HEIGHT IN FEET AND INCHES
+    - id: '2'
+      value: ENTER HEIGHT IN CENTIMETERS
+    - id: '7'
+      value: REFUSED
+    - id: '9'
+      value: DON'T KNOW
+    _sourceData:
+      phenx:
+        variableId: PX020902010000
+        redcapName: maximum_adult_height_without_shoes
+        originalQuestion: How tall {are you/is SP*} without shoes?
+  - id: PX020902010100
+    fieldType: text
+    question: ENTER NUMBER OF FEET
+    inputType: number
+    validators:
+    - type: number
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX020902010000
+        operator: equals
+        expected: '1'
+    _sourceData:
+      phenx:
+        variableId: PX020902010100
+        redcapName: maximum_adult_height_without_shoes_feet_none
+        originalQuestion: ENTER NUMBER OF FEET
+        branchingLogic: '[maximum_adult_height_without_shoes] = ''1'''
+  - id: PX020902010101
+    fieldType: radio
+    question: ENTER NUMBER OF FEET
+    options:
+    - id: '777'
+      value: REFUSED
+    - id: '999'
+      value: DON'T KNOW
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX020902010000
+        operator: equals
+        expected: '1'
+    _sourceData:
+      phenx:
+        variableId: PX020902010101
+        redcapName: maximum_adult_height_without_shoes_feet_none_refused
+        originalQuestion: ENTER NUMBER OF FEET
+        branchingLogic: '[maximum_adult_height_without_shoes] = ''1'''
+  - id: PX020902010200
+    fieldType: text
+    question: ENTER NUMBER OF INCHES
+    inputType: number
+    validators:
+    - type: number
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX020902010000
+        operator: equals
+        expected: '1'
+    _sourceData:
+      phenx:
+        variableId: PX020902010200
+        redcapName: maximum_adult_height_without_shoes_inches_none
+        originalQuestion: ENTER NUMBER OF INCHES
+        branchingLogic: '[maximum_adult_height_without_shoes] = ''1'''
+  - id: PX020902010201
+    fieldType: radio
+    question: ENTER NUMBER OF INCHES
+    options:
+    - id: '999'
+      value: DON'T KNOW
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX020902010000
+        operator: equals
+        expected: '1'
+    _sourceData:
+      phenx:
+        variableId: PX020902010201
+        redcapName: maximum_adult_height_without_shoes_inches
+        originalQuestion: ENTER NUMBER OF INCHES
+        branchingLogic: '[maximum_adult_height_without_shoes] = ''1'''
+  - id: PX020902010300
+    fieldType: text
+    question: ENTER NUMBER OF CENTIMETERS
+    inputType: number
+    validators:
+    - type: number
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX020902010000
+        operator: equals
+        expected: '2'
+    _sourceData:
+      phenx:
+        variableId: PX020902010300
+        redcapName: maximum_adult_height_without_shoes_centimeters_none
+        originalQuestion: ENTER NUMBER OF CENTIMETERS
+        branchingLogic: '[maximum_adult_height_without_shoes] = ''2'''
+  - id: PX020902010301
+    fieldType: radio
+    question: ENTER NUMBER OF CENTIMETERS
+    options:
+    - id: '7'
+      value: REFUSED
+    - id: '999'
+      value: DON'T KNOW
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX020902010000
+        operator: equals
+        expected: '2'
+    _sourceData:
+      phenx:
+        variableId: PX020902010301
+        redcapName: maximum_adult_height_without_shoes_centimeters
+        originalQuestion: ENTER NUMBER OF CENTIMETERS
+        branchingLogic: '[maximum_adult_height_without_shoes] = ''2'''
+  - id: PX020902020000
+    fieldType: radio
+    question: How tall {were you/was SP*} at age 25? [If you don't know {your/his/her} exact height, please
+      make your best guess.]
+    options:
+    - id: '1'
+      value: ENTER HEIGHT IN FEET AND INCHES
+    - id: '2'
+      value: ENTER HEIGHT IN CENTIMETERS
+    - id: '7'
+      value: REFUSED
+    - id: '9'
+      value: DON'T KNOW
+    _sourceData:
+      phenx:
+        variableId: PX020902020000
+        redcapName: maximum_adult_height_at_25
+        originalQuestion: How tall {were you/was SP*} at age 25? [If you don't know {your/his/her} exact
+          height, please make your best guess.]
+  - id: PX020902020100
+    fieldType: text
+    question: ENTER NUMBER OF FEET
+    inputType: number
+    validators:
+    - type: number
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX020902020000
+        operator: equals
+        expected: '1'
+    _sourceData:
+      phenx:
+        variableId: PX020902020100
+        redcapName: maximum_adult_height_at_25_feet
+        originalQuestion: ENTER NUMBER OF FEET
+        branchingLogic: '[maximum_adult_height_at_25] = ''1'''
+  - id: PX020902020101
+    fieldType: radio
+    question: ENTER NUMBER OF FEET
+    options:
+    - id: '777'
+      value: REFUSED
+    - id: '999'
+      value: DON'T KNOW
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX020902020000
+        operator: equals
+        expected: '1'
+    _sourceData:
+      phenx:
+        variableId: PX020902020101
+        redcapName: maximum_adult_height_at_25_feet_none
+        originalQuestion: ENTER NUMBER OF FEET
+        branchingLogic: '[maximum_adult_height_at_25] = ''1'''
+  - id: PX020902020200
+    fieldType: text
+    question: ENTER NUMBER OF INCHES
+    inputType: number
+    validators:
+    - type: number
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX020902020000
+        operator: equals
+        expected: '1'
+    _sourceData:
+      phenx:
+        variableId: PX020902020200
+        redcapName: maximum_adult_height_at_25_inches
+        originalQuestion: ENTER NUMBER OF INCHES
+        branchingLogic: '[maximum_adult_height_at_25] = ''1'''
+  - id: PX020902020201
+    fieldType: radio
+    question: ENTER NUMBER OF INCHES
+    options:
+    - id: '999'
+      value: DON'T KNOW
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX020902020000
+        operator: equals
+        expected: '1'
+    _sourceData:
+      phenx:
+        variableId: PX020902020201
+        redcapName: maximum_adult_height_at_25_inches_none
+        originalQuestion: ENTER NUMBER OF INCHES
+        branchingLogic: '[maximum_adult_height_at_25] = ''1'''
+  - id: PX020902020300
+    fieldType: text
+    question: ENTER NUMBER OF CENTIMETERS
+    inputType: number
+    validators:
+    - type: number
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX020902020000
+        operator: equals
+        expected: '2'
+    _sourceData:
+      phenx:
+        variableId: PX020902020300
+        redcapName: maximum_adult_height_at_25_centimeters
+        originalQuestion: ENTER NUMBER OF CENTIMETERS
+        branchingLogic: '[maximum_adult_height_at_25] = ''2'''
+  - id: PX020902020301
+    fieldType: radio
+    question: ENTER NUMBER OF CENTIMETERS
+    options:
+    - id: '999'
+      value: DON'T KNOW
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX020902020000
+        operator: equals
+        expected: '2'
+    _sourceData:
+      phenx:
+        variableId: PX020902020301
+        redcapName: maximum_adult_height_at_25_centimeters_none
+        originalQuestion: ENTER NUMBER OF CENTIMETERS
+        branchingLogic: '[maximum_adult_height_at_25] = ''2'''

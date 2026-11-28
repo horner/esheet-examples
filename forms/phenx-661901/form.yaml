@@ -1,0 +1,294 @@
+id: phenx-661901
+title: Physical Activity
+description: The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health;
+  official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+_sourceData:
+  phenx:
+    protocolId: '661901'
+    title: Physical Activity
+    url: https://www.phenxtoolkit.org/protocols/view/661901
+    doi: https://doi.org/10.82568/phenx_toolkit/661901
+    protocolReleaseDate: '2017-01-17'
+    instrument: https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX661901.zip
+    instrumentSha256: '9a40cce364b54dc231e1e49c23f01748594e0301463c9fc255ec45bfc265e4af'
+    retrievedOn: '2026-11-28'
+    originalSource: Craig, C. L., Marshall, A. L., Sjöström, M., Bauman, A. E., Booth, M. L., Ainsworth,
+      B. E., Pratt, M., Ekelund, U., Yngve, A., Sallis, J. F., & Oja, P. (2003). Medicine & Science in
+      Sports & Exercise, 35 (8), 1381-1395.
+    originalQuestionnaireUrl: https://sites.google.com/view/ipaq/download
+    originalRights: The International Physical Activity Questionnaire research committee licenses IPAQ
+      under CC BY 4.0, including adaptation.
+    originalRightsUrl: https://sites.google.com/view/ipaq/faq
+    license: https://creativecommons.org/licenses/by/4.0/
+    licenseNoticeUrl: https://www.phenxtoolkit.org/resources/download
+    attribution: The Web-based PhenX Toolkit currently receives funding from the National Institutes of
+      Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+    adaptations:
+    - Converted the English REDCap instrument to native eSheet fields and omitted its administrative record
+      ID.
+    - Kept the REDCap option identifiers beginning with UNDEFINED_CODE verbatim. These identifiers distinguish
+      labeled choices within each field.
+    - Added the source variable’s unit or response type to repeated time questions so the hours and minutes
+      inputs can be distinguished.
+    hpo:
+    - HP:0003710
+    - HP:0008967
+    - HP:0030973
+    questionEdits:
+      physical_activity_questionnaire_vigorous_hours:
+        from: How much time did you usually spend doing vigorous physical activities on one of those days?
+        to: How much time did you usually spend doing vigorous physical activities on one of those days?
+          (Hours)
+      physical_activity_questionnaire_vigorous_minutes:
+        from: How much time did you usually spend doing vigorous physical activities on one of those days?
+        to: How much time did you usually spend doing vigorous physical activities on one of those days?
+          (Minutes)
+      physical_activity_questionnaire_vigorous_other:
+        from: How much time did you usually spend doing vigorous physical activities on one of those days?
+        to: How much time did you usually spend doing vigorous physical activities on one of those days?
+          (Other response)
+      physical_activity_questionnaire_moderate_hours:
+        from: How much time did you usually spend doing moderate physical activities on one of those days?
+        to: How much time did you usually spend doing moderate physical activities on one of those days?
+          (Hours)
+      physical_activity_questionnaire_moderate_minutes:
+        from: How much time did you usually spend doing moderate physical activities on one of those days?
+        to: How much time did you usually spend doing moderate physical activities on one of those days?
+          (Minutes)
+      physical_activity_questionnaire_moderate_other:
+        from: How much time did you usually spend doing moderate physical activities on one of those days?
+        to: How much time did you usually spend doing moderate physical activities on one of those days?
+          (Other response)
+      physical_activity_questionnaire_walking_hours:
+        from: How much time did you usually spend walking on one of those days?
+        to: How much time did you usually spend walking on one of those days? (Hours)
+      physical_activity_questionnaire_walking_minutes:
+        from: How much time did you usually spend walking on one of those days?
+        to: How much time did you usually spend walking on one of those days? (Minutes)
+      physical_activity_questionnaire_walking_other:
+        from: How much time did you usually spend walking on one of those days?
+        to: How much time did you usually spend walking on one of those days? (Other response)
+      physical_activity_questionnaire_sitting_hours:
+        from: The last question is about the time you spent sitting on weekdays during the last 7 days.
+          Include time spent at work, at home, while doing course work and during leisure time. This may
+          include time spent sitting at a desk, visiting friends, reading, or sitting or lying down to
+          watch television.    During the last 7 days, how much time did you spend sitting on a week day?
+        to: The last question is about the time you spent sitting on weekdays during the last 7 days.
+          Include time spent at work, at home, while doing course work and during leisure time. This may
+          include time spent sitting at a desk, visiting friends, reading, or sitting or lying down to
+          watch television.    During the last 7 days, how much time did you spend sitting on a week day?
+          (Hours)
+      physical_activity_questionnaire_sitting_minutes:
+        from: The last question is about the time you spent sitting on weekdays during the last 7 days.
+          Include time spent at work, at home, while doing course work and during leisure time. This may
+          include time spent sitting at a desk, visiting friends, reading, or sitting or lying down to
+          watch television.    During the last 7 days, how much time did you spend sitting on a week day?
+        to: The last question is about the time you spent sitting on weekdays during the last 7 days.
+          Include time spent at work, at home, while doing course work and during leisure time. This may
+          include time spent sitting at a desk, visiting friends, reading, or sitting or lying down to
+          watch television.    During the last 7 days, how much time did you spend sitting on a week day?
+          (Minutes)
+      physical_activity_questionnaire_sitting_other:
+        from: The last question is about the time you spent sitting on weekdays during the last 7 days.
+          Include time spent at work, at home, while doing course work and during leisure time. This may
+          include time spent sitting at a desk, visiting friends, reading, or sitting or lying down to
+          watch television.    During the last 7 days, how much time did you spend sitting on a week day?
+        to: The last question is about the time you spent sitting on weekdays during the last 7 days.
+          Include time spent at work, at home, while doing course work and during leisure time. This may
+          include time spent sitting at a desk, visiting friends, reading, or sitting or lying down to
+          watch television.    During the last 7 days, how much time did you spend sitting on a week day?
+          (Other response)
+  redcap:
+    administrativeRecord: phenx_physical_activity_record_id
+pages:
+- id: survey
+  fields:
+  - id: PX661901010000
+    fieldType: text
+    question: During the last 7 days, on how many days did you do vigorous physical activities like heavy
+      lifting, digging, aerobics, or fast bicycling?
+    _sourceData:
+      phenx:
+        variableId: PX661901010000
+        redcapName: physical_activity_questionnaire_vigorous
+        originalQuestion: During the last 7 days, on how many days did you do vigorous physical activities
+          like heavy lifting, digging, aerobics, or fast bicycling?
+  - id: PX661901020100
+    fieldType: text
+    question: How much time did you usually spend doing vigorous physical activities on one of those days?
+      (Hours)
+    _sourceData:
+      phenx:
+        variableId: PX661901020100
+        redcapName: physical_activity_questionnaire_vigorous_hours
+        originalQuestion: How much time did you usually spend doing vigorous physical activities on one
+          of those days?
+  - id: PX661901020200
+    fieldType: text
+    question: How much time did you usually spend doing vigorous physical activities on one of those days?
+      (Minutes)
+    _sourceData:
+      phenx:
+        variableId: PX661901020200
+        redcapName: physical_activity_questionnaire_vigorous_minutes
+        originalQuestion: How much time did you usually spend doing vigorous physical activities on one
+          of those days?
+  - id: PX661901020300
+    fieldType: check
+    question: How much time did you usually spend doing vigorous physical activities on one of those days?
+      (Other response)
+    options:
+    - id: UNDEFINED_CODE
+      value: Don't know/Not sure
+    _sourceData:
+      phenx:
+        variableId: PX661901020300
+        redcapName: physical_activity_questionnaire_vigorous_other
+        originalQuestion: How much time did you usually spend doing vigorous physical activities on one
+          of those days?
+        sourcePlaceholderCodes:
+        - UNDEFINED_CODE
+  - id: PX661901030000
+    fieldType: text
+    question: Think about all the moderate activities that you did in the last 7 days. Moderate activities
+      refer to activities that take moderate physical effort and make you breathe somewhat harder than
+      normal. Think only about those physical activities that you did for at least 10 minutes at a time.
+      During the last 7 days, on how many days did you do moderate physical activities like carrying light
+      loads, bicycling at a regular pace, or doubles tennis? Do not include walking.
+    _sourceData:
+      phenx:
+        variableId: PX661901030000
+        redcapName: physical_activity_questionnaire_moderate
+        originalQuestion: Think about all the moderate activities that you did in the last 7 days. Moderate
+          activities refer to activities that take moderate physical effort and make you breathe somewhat
+          harder than normal. Think only about those physical activities that you did for at least 10
+          minutes at a time. During the last 7 days, on how many days did you do moderate physical activities
+          like carrying light loads, bicycling at a regular pace, or doubles tennis? Do not include walking.
+  - id: PX661901040100
+    fieldType: text
+    question: How much time did you usually spend doing moderate physical activities on one of those days?
+      (Hours)
+    _sourceData:
+      phenx:
+        variableId: PX661901040100
+        redcapName: physical_activity_questionnaire_moderate_hours
+        originalQuestion: How much time did you usually spend doing moderate physical activities on one
+          of those days?
+  - id: PX661901040200
+    fieldType: text
+    question: How much time did you usually spend doing moderate physical activities on one of those days?
+      (Minutes)
+    _sourceData:
+      phenx:
+        variableId: PX661901040200
+        redcapName: physical_activity_questionnaire_moderate_minutes
+        originalQuestion: How much time did you usually spend doing moderate physical activities on one
+          of those days?
+  - id: PX661901040300
+    fieldType: check
+    question: How much time did you usually spend doing moderate physical activities on one of those days?
+      (Other response)
+    options:
+    - id: UNDEFINED_CODE
+      value: Don't know/Not sure
+    _sourceData:
+      phenx:
+        variableId: PX661901040300
+        redcapName: physical_activity_questionnaire_moderate_other
+        originalQuestion: How much time did you usually spend doing moderate physical activities on one
+          of those days?
+        sourcePlaceholderCodes:
+        - UNDEFINED_CODE
+  - id: PX661901050000
+    fieldType: text
+    question: Think about the time you spent walking in the last 7 days. This includes at work and at
+      home, walking to travel from place to place, and any other walking that you have done solely for
+      recreation, sport, exercise, or leisure. During the last 7 days, on how many days did you walk for
+      at least 10 minutes at a time?
+    _sourceData:
+      phenx:
+        variableId: PX661901050000
+        redcapName: physical_activity_questionnaire_walking
+        originalQuestion: Think about the time you spent walking in the last 7 days. This includes at
+          work and at home, walking to travel from place to place, and any other walking that you have
+          done solely for recreation, sport, exercise, or leisure. During the last 7 days, on how many
+          days did you walk for at least 10 minutes at a time?
+  - id: PX661901060100
+    fieldType: text
+    question: How much time did you usually spend walking on one of those days? (Hours)
+    _sourceData:
+      phenx:
+        variableId: PX661901060100
+        redcapName: physical_activity_questionnaire_walking_hours
+        originalQuestion: How much time did you usually spend walking on one of those days?
+  - id: PX661901060200
+    fieldType: text
+    question: How much time did you usually spend walking on one of those days? (Minutes)
+    _sourceData:
+      phenx:
+        variableId: PX661901060200
+        redcapName: physical_activity_questionnaire_walking_minutes
+        originalQuestion: How much time did you usually spend walking on one of those days?
+  - id: PX661901060300
+    fieldType: check
+    question: How much time did you usually spend walking on one of those days? (Other response)
+    options:
+    - id: UNDEFINED_CODE
+      value: Don't know/Not sure
+    _sourceData:
+      phenx:
+        variableId: PX661901060300
+        redcapName: physical_activity_questionnaire_walking_other
+        originalQuestion: How much time did you usually spend walking on one of those days?
+        sourcePlaceholderCodes:
+        - UNDEFINED_CODE
+  - id: PX661901070100
+    fieldType: text
+    question: The last question is about the time you spent sitting on weekdays during the last 7 days.
+      Include time spent at work, at home, while doing course work and during leisure time. This may include
+      time spent sitting at a desk, visiting friends, reading, or sitting or lying down to watch television.    During
+      the last 7 days, how much time did you spend sitting on a week day? (Hours)
+    _sourceData:
+      phenx:
+        variableId: PX661901070100
+        redcapName: physical_activity_questionnaire_sitting_hours
+        originalQuestion: The last question is about the time you spent sitting on weekdays during the
+          last 7 days. Include time spent at work, at home, while doing course work and during leisure
+          time. This may include time spent sitting at a desk, visiting friends, reading, or sitting or
+          lying down to watch television.    During the last 7 days, how much time did you spend sitting
+          on a week day?
+  - id: PX661901070200
+    fieldType: text
+    question: The last question is about the time you spent sitting on weekdays during the last 7 days.
+      Include time spent at work, at home, while doing course work and during leisure time. This may include
+      time spent sitting at a desk, visiting friends, reading, or sitting or lying down to watch television.    During
+      the last 7 days, how much time did you spend sitting on a week day? (Minutes)
+    _sourceData:
+      phenx:
+        variableId: PX661901070200
+        redcapName: physical_activity_questionnaire_sitting_minutes
+        originalQuestion: The last question is about the time you spent sitting on weekdays during the
+          last 7 days. Include time spent at work, at home, while doing course work and during leisure
+          time. This may include time spent sitting at a desk, visiting friends, reading, or sitting or
+          lying down to watch television.    During the last 7 days, how much time did you spend sitting
+          on a week day?
+  - id: PX661901070300
+    fieldType: check
+    question: The last question is about the time you spent sitting on weekdays during the last 7 days.
+      Include time spent at work, at home, while doing course work and during leisure time. This may include
+      time spent sitting at a desk, visiting friends, reading, or sitting or lying down to watch television.    During
+      the last 7 days, how much time did you spend sitting on a week day? (Other response)
+    options:
+    - id: UNDEFINED_CODE
+      value: Don't know/Not sure
+    _sourceData:
+      phenx:
+        variableId: PX661901070300
+        redcapName: physical_activity_questionnaire_sitting_other
+        originalQuestion: The last question is about the time you spent sitting on weekdays during the
+          last 7 days. Include time spent at work, at home, while doing course work and during leisure
+          time. This may include time spent sitting at a desk, visiting friends, reading, or sitting or
+          lying down to watch television.    During the last 7 days, how much time did you spend sitting
+          on a week day?
+        sourcePlaceholderCodes:
+        - UNDEFINED_CODE

@@ -1,0 +1,20 @@
+{
+  "protocolId": "010903",
+  "title": "Current Marital Status",
+  "url": "https://www.phenxtoolkit.org/protocols/view/10903",
+  "doi": "https://doi.org/10.82568/phenx_toolkit/010903",
+  "protocolReleaseDate": "2019-06-04",
+  "instrument": "https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX010903.zip",
+  "instrumentSha256": "e8e1ab7b95fb0ab664b81695ffda18a38ef856cece8460fedf835f3fa982092f",
+  "retrievedOn": "2026-11-28",
+  "originalSource": "Behavioral Risk Factor Surveillance System (BRFSS) 2018 Core Section 8: Demographics Question C08.06.",
+  "originalQuestionnaireUrl": "https://www.cdc.gov/brfss/questionnaires/",
+  "originalRights": "CDC addresses reproduction of BRFSS questionnaire items in FAQ 14 and requests acknowledgement of the survey as the original source.",
+  "originalRightsUrl": "https://www.cdc.gov/brfss/about/brfss_faq.htm",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseNoticeUrl": "https://www.phenxtoolkit.org/resources/download",
+  "attribution": "The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.",
+  "adaptations": [
+    "Converted the English REDCap instrument to native eSheet fields and omitted its administrative record ID."
+  ]
+}

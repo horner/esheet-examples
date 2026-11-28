@@ -1,0 +1,2988 @@
+id: phenx-231201
+title: Dietary Intake
+description: The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health;
+  official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+_sourceData:
+  phenx:
+    protocolId: '231201'
+    title: Dietary Intake
+    url: https://www.phenxtoolkit.org/protocols/view/231201
+    doi: https://doi.org/10.82568/phenx_toolkit/231201
+    protocolReleaseDate: '2015-11-30'
+    instrument: https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX231201.zip
+    instrumentSha256: '96d9780c91f75edbaf7000424ae401950b650265e3237e7235e2b8dd5d512e15'
+    retrievedOn: '2026-11-28'
+    originalSource: 'Centers for Disease Control and Prevention (CDC), National Center for Health Statistics
+      (NCHS). (2009-2010). National Health and Nutrition Examination Survey Questionnaire (NHANES). Hyattsville,
+      MD: U.S. Department of Health and Human Services, Centers for Disease Control and Prevention Question
+      numbers: DTQ.010-DTQ.265.'
+    originalQuestionnaireUrl: https://wwwn.cdc.gov/nchs/nhanes/
+    originalRights: NCHS identifies federal agency materials as generally in the public domain and provides
+      a citation for NHANES survey questions. This example uses the CDC/NCHS items identified in the protocol
+      source.
+    originalRightsUrl: https://wwwn.cdc.gov/Nchs/Nhanes/Nhanescitation.Aspx
+    license: https://creativecommons.org/licenses/by/4.0/
+    licenseNoticeUrl: https://www.phenxtoolkit.org/resources/download
+    attribution: The Web-based PhenX Toolkit currently receives funding from the National Institutes of
+      Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+    adaptations:
+    - Converted the English REDCap instrument to native eSheet fields and omitted its administrative record
+      ID.
+    hpo:
+    - HP:0001513
+    variableIds:
+      dietary_intake_cereal: PX231201010100
+      dietary_intake_cereal_encoded: PX231201010300
+      dietary_intake_milk: PX231201050100
+      dietary_intake_milk_encoded: PX231201050300
+      dietary_intake_soda: PX231201070100
+      dietary_intake_soda_encoded: PX231201070300
+      dietary_intake_fruit: PX231201150100
+      dietary_intake_fruit_encoded: PX231201150300
+      dietary_intake_beans: PX231201230100
+      dietary_intake_beans_encoded: PX231201230300
+      dietary_intake_salsa: PX231201290100
+      dietary_intake_salsa_encoded: PX231201290300
+      dietary_intake_pizza: PX231201310100
+      dietary_intake_pizza_encoded: PX231201310300
+      dietary_intake_cheese: PX231201350100
+      dietary_intake_cheese_encoded: PX231201350300
+      dietary_intake_chocolate: PX231201430100
+      dietary_intake_chocolate_encoded: PX231201430300
+      dietary_intake_doughnuts: PX231201450100
+      dietary_intake_doughnuts_encoded: PX231201450300
+      dietary_intake_popcorn: PX231201510100
+      dietary_intake_popcorn_encoded: PX231201510300
+  redcap:
+    administrativeRecord: phenx_dietary_intake_updated_record_id
+pages:
+- id: survey
+  fields:
+  - id: PX231201010100
+    fieldType: text
+    question: '1. During the past month, how often did {you/SP} eat hot or cold cereals? You can tell
+      me per day, per week or per month.'
+    inputType: number
+    validators:
+    - type: number
+    - type: numberBetween
+      params:
+      - 0.0
+      - 1.7976931348623157e+308
+      message: Enter a number greater than or equal to 0.
+    _sourceData:
+      phenx:
+        variableId: PX231201010100
+        variableIdSource: source.json variableIds
+        redcapName: dietary_intake_cereal
+        originalQuestion: '1. During the past month, how often did {you/SP} eat hot or cold cereals? You
+          can tell me per day, per week or per month.'
+        fieldNote: PX231201
+  - id: PX231201010300
+    fieldType: radio
+    question: During the past month, how often did {you/SP} eat hot or cold cereals? You can tell me per
+      day, per week or per month.
+    options:
+    - id: '0'
+      value: Never
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    _sourceData:
+      phenx:
+        variableId: PX231201010300
+        variableIdSource: source.json variableIds
+        redcapName: dietary_intake_cereal_encoded
+        originalQuestion: During the past month, how often did {you/SP} eat hot or cold cereals? You can
+          tell me per day, per week or per month.
+        fieldNote: PX231201
+  - id: dietary_intake_cereal_unit
+    fieldType: radio
+    question: Is that in days, weeks, or months?
+    options:
+    - id: '1'
+      value: Days
+    - id: '2'
+      value: Weeks
+    - id: '3'
+      value: Months
+    - id: '7'
+      value: Refused
+    - id: '9'
+      value: Don't know
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_cereal_unit
+        originalQuestion: Is that in days, weeks, or months?
+        fieldNote: PX231201
+  - id: dietary_intake_cereal_confirmation
+    fieldType: radio
+    question: '2. You said (DISPLAY NUMBER FROM Q1) times per (DISPLAY UNIT FROM Q1). Is that correct?'
+    options:
+    - id: '1'
+      value: 'Yes'
+    - id: '2'
+      value: No (Return to Q1)
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX231201010100
+        operator: greaterThan
+        expected: '1'
+      - targetId: dietary_intake_cereal_unit
+        operator: equals
+        expected: '1'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX231201010100
+        operator: greaterThan
+        expected: '14'
+      - targetId: dietary_intake_cereal_unit
+        operator: equals
+        expected: '2'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX231201010100
+        operator: greaterThan
+        expected: '60'
+      - targetId: dietary_intake_cereal_unit
+        operator: equals
+        expected: '3'
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_cereal_confirmation
+        originalQuestion: '2. You said (DISPLAY NUMBER FROM Q1) times per (DISPLAY UNIT FROM Q1). Is that
+          correct?'
+        branchingLogic: ([dietary_intake_cereal]>1 AND [dietary_intake_cereal_unit]=1) OR ([dietary_intake_cereal]>14
+          AND [dietary_intake_cereal_unit]=2) OR ([dietary_intake_cereal]>60 AND [dietary_intake_cereal_unit]=3)
+        fieldNote: PX231201
+  - id: dietary_intake_usual_cereal
+    fieldType: text
+    question: '3. During the past month, what kinds of cereal did {you/SP} usually eat?'
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_usual_cereal
+        originalQuestion: '3. During the past month, what kinds of cereal did {you/SP} usually eat?'
+        fieldNote: PX231201
+  - id: dietary_intake_other_cereal
+    fieldType: radio
+    question: '4. IS THERE ANOTHER CEREAL SP USUALLY EATS? OR ASK IF NECESSARY (Is there another cereal
+      {you/SP} usually eat(s)?)'
+    options:
+    - id: '1'
+      value: Yes (Return to Q3)
+    - id: '2'
+      value: 'No'
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_other_cereal
+        originalQuestion: '4. IS THERE ANOTHER CEREAL SP USUALLY EATS? OR ASK IF NECESSARY (Is there another
+          cereal {you/SP} usually eat(s)?)'
+        fieldNote: PX231201
+  - id: PX231201050100
+    fieldType: text
+    question: '5. (During the past month), how often did {you/SP} have milk {either to drink or on cereal}?
+      Do not include soy milk or small amounts of milk in coffee or tea. (You can tell me per day, per
+      week or per month.)
+
+
+      INTERVIEWER INSTRUCTION:
+
+      INCLUDE: SKIM, NO-FAT, LOW-FAT, WHOLE MILK, BUTTERMILK, AND LACTOSE-FREE MILK. ALSO INCLUDE CHOCOLATE
+      OR OTHER FLAVORED MILKS.
+
+      DO NOT INCLUDE: CREAM.'
+    inputType: number
+    validators:
+    - type: number
+    - type: numberBetween
+      params:
+      - 0.0
+      - 1.7976931348623157e+308
+      message: Enter a number greater than or equal to 0.
+    _sourceData:
+      phenx:
+        variableId: PX231201050100
+        variableIdSource: source.json variableIds
+        redcapName: dietary_intake_milk
+        originalQuestion: "5. (During the past month), how often did {you/SP} have milk {either to drink\
+          \ or on cereal}? Do not include soy milk or small amounts of milk in coffee or tea. (You can\
+          \ tell me per day, per week or per month.)\r\r\n\r\r\nINTERVIEWER INSTRUCTION:\r\r\nINCLUDE:\
+          \ SKIM, NO-FAT, LOW-FAT, WHOLE MILK, BUTTERMILK, AND LACTOSE-FREE MILK. ALSO INCLUDE CHOCOLATE\
+          \ OR OTHER FLAVORED MILKS.\r\r\nDO NOT INCLUDE: CREAM."
+        fieldNote: PX231201
+  - id: PX231201050300
+    fieldType: radio
+    question: '(During the past month), how often did {you/SP} have milk {either to drink or on cereal}?
+      Do not include soy milk or small amounts of milk in coffee or tea. (You can tell me per day, per
+      week or per month.)
+
+
+      INTERVIEWER INSTRUCTION:
+
+      INCLUDE: SKIM, NO-FAT, LOW-FAT, WHOLE MILK, BUTTERMILK, AND LACTOSE-FREE MILK. ALSO INCLUDE CHOCOLATE
+      OR OTHER FLAVORED MILKS.
+
+      DO NOT INCLUDE: CREAM.'
+    options:
+    - id: '0'
+      value: Never
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    _sourceData:
+      phenx:
+        variableId: PX231201050300
+        variableIdSource: source.json variableIds
+        redcapName: dietary_intake_milk_encoded
+        originalQuestion: "(During the past month), how often did {you/SP} have milk {either to drink\
+          \ or on cereal}? Do not include soy milk or small amounts of milk in coffee or tea. (You can\
+          \ tell me per day, per week or per month.)\r\r\n\r\r\nINTERVIEWER INSTRUCTION:\r\r\nINCLUDE:\
+          \ SKIM, NO-FAT, LOW-FAT, WHOLE MILK, BUTTERMILK, AND LACTOSE-FREE MILK. ALSO INCLUDE CHOCOLATE\
+          \ OR OTHER FLAVORED MILKS.\r\r\nDO NOT INCLUDE: CREAM."
+        fieldNote: PX231201
+  - id: dietary_intake_milk_unit
+    fieldType: radio
+    question: Is that in days, weeks, or months?
+    options:
+    - id: '1'
+      value: Days
+    - id: '2'
+      value: Weeks
+    - id: '3'
+      value: Months
+    - id: '7'
+      value: Refused
+    - id: '9'
+      value: Don't know
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_milk_unit
+        originalQuestion: Is that in days, weeks, or months?
+        fieldNote: PX231201
+  - id: dietary_intake_milk_confirmation
+    fieldType: radio
+    question: '6. You said (DISPLAY NUMBER FROM Q5) times per (DISPLAY UNIT FROM Q5). Is that correct?'
+    options:
+    - id: '1'
+      value: 'Yes'
+    - id: '2'
+      value: No (Return to Q5)
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX231201050100
+        operator: greaterThan
+        expected: '14'
+      - targetId: dietary_intake_milk_unit
+        operator: equals
+        expected: '2'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX231201050100
+        operator: greaterThan
+        expected: '60'
+      - targetId: dietary_intake_milk_unit
+        operator: equals
+        expected: '3'
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_milk_confirmation
+        originalQuestion: '6. You said (DISPLAY NUMBER FROM Q5) times per (DISPLAY UNIT FROM Q5). Is that
+          correct?'
+        branchingLogic: ([dietary_intake_milk]>14 AND [dietary_intake_milk_unit]=2) OR ([dietary_intake_milk]>60
+          AND [dietary_intake_milk_unit]=3)
+        fieldNote: PX231201
+  - id: PX231201070100
+    fieldType: text
+    question: "7.\tDuring the past month, how often did {you/SP} drink regular soda or pop that contains\
+      \ sugar? Do not include diet soda. You can tell me per day, per week or per month.\n\nINTERVIEWER\
+      \ INSTRUCTION:\nINCLUDE: MANZANITA AND PEÑAFIEL SODAS.\nDO NOT INCLUDE: DIET OR SUGAR-FREE FRUIT\
+      \ DRINKS. DO NOT INCLUDE JUICES OR TEA IN CANS."
+    inputType: number
+    validators:
+    - type: number
+    - type: numberBetween
+      params:
+      - 0.0
+      - 1.7976931348623157e+308
+      message: Enter a number greater than or equal to 0.
+    _sourceData:
+      phenx:
+        variableId: PX231201070100
+        variableIdSource: source.json variableIds
+        redcapName: dietary_intake_soda
+        originalQuestion: "7.\tDuring the past month, how often did {you/SP} drink regular soda or pop\
+          \ that contains sugar? Do not include diet soda. You can tell me per day, per week or per month.\r\
+          \r\n\r\r\nINTERVIEWER INSTRUCTION:\r\r\nINCLUDE: MANZANITA AND PEÑAFIEL SODAS.\r\r\nDO NOT INCLUDE:\
+          \ DIET OR SUGAR-FREE FRUIT DRINKS. DO NOT INCLUDE JUICES OR TEA IN CANS."
+        fieldNote: PX231201
+  - id: PX231201070300
+    fieldType: radio
+    question: 'During the past month, how often did {you/SP} drink regular soda or pop that contains sugar?
+      Do not include diet soda. You can tell me per day, per week or per month.
+
+
+      INTERVIEWER INSTRUCTION:
+
+      INCLUDE: MANZANITA AND PEÑAFIEL SODAS.
+
+      DO NOT INCLUDE: DIET OR SUGAR-FREE FRUIT DRINKS. DO NOT INCLUDE JUICES OR TEA IN CANS.'
+    options:
+    - id: '0'
+      value: Never
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    _sourceData:
+      phenx:
+        variableId: PX231201070300
+        variableIdSource: source.json variableIds
+        redcapName: dietary_intake_soda_encoded
+        originalQuestion: "During the past month, how often did {you/SP} drink regular soda or pop that\
+          \ contains sugar? Do not include diet soda. You can tell me per day, per week or per month.\r\
+          \r\n\r\r\nINTERVIEWER INSTRUCTION:\r\r\nINCLUDE: MANZANITA AND PEÑAFIEL SODAS.\r\r\nDO NOT INCLUDE:\
+          \ DIET OR SUGAR-FREE FRUIT DRINKS. DO NOT INCLUDE JUICES OR TEA IN CANS."
+        fieldNote: PX231201
+  - id: dietary_intake_soda_unit
+    fieldType: radio
+    question: Is that in days, weeks, or months?
+    options:
+    - id: '1'
+      value: Days
+    - id: '2'
+      value: Weeks
+    - id: '3'
+      value: Months
+    - id: '7'
+      value: Refused
+    - id: '9'
+      value: Don't know
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_soda_unit
+        originalQuestion: Is that in days, weeks, or months?
+        fieldNote: PX231201
+  - id: dietary_intake_soda_confirmation
+    fieldType: radio
+    question: '8. You said (DISPLAY NUMBER FROM Q7) times per (DISPLAY UNIT FROM Q7). Is that correct?'
+    options:
+    - id: '1'
+      value: 'Yes'
+    - id: '2'
+      value: No (Return to Q7)
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX231201070100
+        operator: greaterThan
+        expected: '2'
+      - targetId: dietary_intake_soda_unit
+        operator: equals
+        expected: '1'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX231201070100
+        operator: greaterThan
+        expected: '14'
+      - targetId: dietary_intake_soda_unit
+        operator: equals
+        expected: '2'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX231201070100
+        operator: greaterThan
+        expected: '60'
+      - targetId: dietary_intake_soda_unit
+        operator: equals
+        expected: '3'
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_soda_confirmation
+        originalQuestion: '8. You said (DISPLAY NUMBER FROM Q7) times per (DISPLAY UNIT FROM Q7). Is that
+          correct?'
+        branchingLogic: ([dietary_intake_soda]>2 AND [dietary_intake_soda_unit]=1) OR ([dietary_intake_soda]>14
+          AND [dietary_intake_soda_unit]=2) OR ([dietary_intake_soda]>60 AND [dietary_intake_soda_unit]=3)
+        fieldNote: PX231201
+  - id: dietary_intake_juice
+    fieldType: text
+    question: "9.\t(During the past month), how often did {you/SP} drink 100% pure fruit juice such as\
+      \ orange, mango, apple, grape and pineapple juices? Do not include fruit-flavored drinks with added\
+      \ sugar or fruit juice you made at home and added sugar to. (You can tell me per day, per week or\
+      \ per month.)\n\nINTERVIEWER INSTRUCTION:\nINCLUDE: ONLY 100% PURE JUICES.\nDO NOT INCLUDE: FRUIT-FLAVORED\
+      \ DRINKS WITH ADDED SUGAR, LIKE CRANBERRY COCKTAIL, HI-C, LEMONADE, KOOL-AID, GATORADE, TAMPICO,\
+      \ AND SUNNY DELIGHT."
+    inputType: number
+    validators:
+    - type: number
+    - type: numberBetween
+      params:
+      - 0.0
+      - 1.7976931348623157e+308
+      message: Enter a number greater than or equal to 0.
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_juice
+        originalQuestion: "9.\t(During the past month), how often did {you/SP} drink 100% pure fruit juice\
+          \ such as orange, mango, apple, grape and pineapple juices? Do not include fruit-flavored drinks\
+          \ with added sugar or fruit juice you made at home and added sugar to. (You can tell me per\
+          \ day, per week or per month.)\r\r\n\r\r\nINTERVIEWER INSTRUCTION:\r\r\nINCLUDE: ONLY 100% PURE\
+          \ JUICES.\r\r\nDO NOT INCLUDE: FRUIT-FLAVORED DRINKS WITH ADDED SUGAR, LIKE CRANBERRY COCKTAIL,\
+          \ HI-C, LEMONADE, KOOL-AID, GATORADE, TAMPICO, AND SUNNY DELIGHT."
+        fieldNote: PX231201
+  - id: dietary_intake_juice_encoded
+    fieldType: radio
+    question: '(During the past month), how often did {you/SP} drink 100% pure fruit juice such as orange,
+      mango, apple, grape and pineapple juices? Do not include fruit-flavored drinks with added sugar
+      or fruit juice you made at home and added sugar to. (You can tell me per day, per week or per month.)
+
+
+      INTERVIEWER INSTRUCTION:
+
+      INCLUDE: ONLY 100% PURE JUICES.
+
+      DO NOT INCLUDE: FRUIT-FLAVORED DRINKS WITH ADDED SUGAR, LIKE CRANBERRY COCKTAIL, HI-C, LEMONADE,
+      KOOL-AID, GATORADE, TAMPICO, AND SUNNY DELIGHT.'
+    options:
+    - id: '0'
+      value: Never
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_juice_encoded
+        originalQuestion: "(During the past month), how often did {you/SP} drink 100% pure fruit juice\
+          \ such as orange, mango, apple, grape and pineapple juices? Do not include fruit-flavored drinks\
+          \ with added sugar or fruit juice you made at home and added sugar to. (You can tell me per\
+          \ day, per week or per month.)\r\r\n\r\r\nINTERVIEWER INSTRUCTION:\r\r\nINCLUDE: ONLY 100% PURE\
+          \ JUICES.\r\r\nDO NOT INCLUDE: FRUIT-FLAVORED DRINKS WITH ADDED SUGAR, LIKE CRANBERRY COCKTAIL,\
+          \ HI-C, LEMONADE, KOOL-AID, GATORADE, TAMPICO, AND SUNNY DELIGHT."
+        fieldNote: PX231201
+  - id: dietary_intake_juice_unit
+    fieldType: radio
+    question: Is that in days, weeks, or months?
+    options:
+    - id: '1'
+      value: Days
+    - id: '2'
+      value: Weeks
+    - id: '3'
+      value: Months
+    - id: '7'
+      value: Refused
+    - id: '9'
+      value: Don't know
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_juice_unit
+        originalQuestion: Is that in days, weeks, or months?
+        fieldNote: PX231201
+  - id: dietary_intake_juice_confirmation
+    fieldType: radio
+    question: '10. You said (DISPLAY NUMBER FROM Q9) times per (DISPLAY UNIT FROM Q9). Is that correct?'
+    options:
+    - id: '1'
+      value: 'Yes'
+    - id: '2'
+      value: No (Return to Q9)
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_juice
+        operator: greaterThan
+        expected: '1'
+      - targetId: dietary_intake_juice_unit
+        operator: equals
+        expected: '1'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_juice
+        operator: greaterThan
+        expected: '14'
+      - targetId: dietary_intake_juice_unit
+        operator: equals
+        expected: '2'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_juice
+        operator: greaterThan
+        expected: '60'
+      - targetId: dietary_intake_juice_unit
+        operator: equals
+        expected: '3'
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_juice_confirmation
+        originalQuestion: '10. You said (DISPLAY NUMBER FROM Q9) times per (DISPLAY UNIT FROM Q9). Is
+          that correct?'
+        branchingLogic: ([dietary_intake_juice]>1 AND [dietary_intake_juice_unit]=1) OR ([dietary_intake_juice]>14
+          AND [dietary_intake_juice_unit]=2) OR ([dietary_intake_juice]>60 AND [dietary_intake_juice_unit]=3)
+        fieldNote: PX231201
+  - id: dietary_intake_coffeesugar
+    fieldType: text
+    question: "11.\t(During the past month), how often did {you/SP} drink coffee or tea that had sugar\
+      \ or honey added to it? Include coffee and tea you sweetened yourself and presweetened tea and coffee\
+      \ drinks such as Arizona Iced Tea and Frappuccino. Do not include artificially sweetened coffee\
+      \ or diet tea. (You can tell me per day, per week or per month.)"
+    inputType: number
+    validators:
+    - type: number
+    - type: numberBetween
+      params:
+      - 0.0
+      - 1.7976931348623157e+308
+      message: Enter a number greater than or equal to 0.
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_coffeesugar
+        originalQuestion: "11.\t(During the past month), how often did {you/SP} drink coffee or tea that\
+          \ had sugar or honey added to it? Include coffee and tea you sweetened yourself and presweetened\
+          \ tea and coffee drinks such as Arizona Iced Tea and Frappuccino. Do not include artificially\
+          \ sweetened coffee or diet tea. (You can tell me per day, per week or per month.)"
+        fieldNote: PX231201
+  - id: dietary_intake_coffeesugar_encoded
+    fieldType: radio
+    question: (During the past month), how often did {you/SP} drink coffee or tea that had sugar or honey
+      added to it? Include coffee and tea you sweetened yourself and presweetened tea and coffee drinks
+      such as Arizona Iced Tea and Frappuccino. Do not include artificially sweetened coffee or diet tea.
+      (You can tell me per day, per week or per month.)
+    options:
+    - id: '0'
+      value: Never
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_coffeesugar_encoded
+        originalQuestion: (During the past month), how often did {you/SP} drink coffee or tea that had
+          sugar or honey added to it? Include coffee and tea you sweetened yourself and presweetened tea
+          and coffee drinks such as Arizona Iced Tea and Frappuccino. Do not include artificially sweetened
+          coffee or diet tea. (You can tell me per day, per week or per month.)
+        fieldNote: PX231201
+  - id: dietary_intake_coffeesugar_unit
+    fieldType: radio
+    question: Is that in days, weeks, or months?
+    options:
+    - id: '1'
+      value: Days
+    - id: '2'
+      value: Weeks
+    - id: '3'
+      value: Months
+    - id: '7'
+      value: Refused
+    - id: '9'
+      value: Don't know
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_coffeesugar_unit
+        originalQuestion: Is that in days, weeks, or months?
+        fieldNote: PX231201
+  - id: dietary_intake_coffeesugar_confirmation
+    fieldType: radio
+    question: '12. You said (DISPLAY NUMBER FROM Q11) times per (DISPLAY UNIT FROM Q11). Is that correct?'
+    options:
+    - id: '1'
+      value: 'Yes'
+    - id: '2'
+      value: No (Return to Q11)
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_coffeesugar
+        operator: greaterThan
+        expected: '1'
+      - targetId: dietary_intake_coffeesugar_unit
+        operator: equals
+        expected: '1'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_coffeesugar
+        operator: greaterThan
+        expected: '14'
+      - targetId: dietary_intake_coffeesugar_unit
+        operator: equals
+        expected: '2'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_coffeesugar
+        operator: greaterThan
+        expected: '60'
+      - targetId: dietary_intake_coffeesugar_unit
+        operator: equals
+        expected: '3'
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_coffeesugar_confirmation
+        originalQuestion: '12. You said (DISPLAY NUMBER FROM Q11) times per (DISPLAY UNIT FROM Q11). Is
+          that correct?'
+        branchingLogic: ([dietary_intake_coffeesugar]>1 AND [dietary_intake_coffeesugar_unit]=1) OR ([dietary_intake_coffeesugar]>14
+          AND [dietary_intake_coffeesugar_unit]=2) OR ([dietary_intake_coffeesugar]>60 AND [dietary_intake_coffeesugar_unit]=3)
+        fieldNote: PX231201
+  - id: dietary_intake_fruitdrink
+    fieldType: text
+    question: "13.\t(During the past month), how often did {you/SP} drink sweetened fruit drinks, sports\
+      \ or energy drinks, such as Kool-aid, lemonade, Hi-C, cranberry drink, Gatorade, Red Bull or Vitamin\
+      \ Water? Include fruit juices you made at home and added sugar to. Do not include diet drinks or\
+      \ artificially sweetened drinks. (You can tell me per day, per week or per month.)\n\nINTERVIEWER\
+      \ INSTRUCTION:\nINCLUDE: DRINKS WITH ADDED SUGAR, TAMPICO, SUNNY DELIGHT, AND TWISTER.\nDO NOT INCLUDE:\
+      \ 100% FRUIT JUICES OR SODA, YOGURT DRINKS, CARBONATED WATER OR FRUIT-FLAVORED TEAS."
+    inputType: number
+    validators:
+    - type: number
+    - type: numberBetween
+      params:
+      - 0.0
+      - 1.7976931348623157e+308
+      message: Enter a number greater than or equal to 0.
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_fruitdrink
+        originalQuestion: "13.\t(During the past month), how often did {you/SP} drink sweetened fruit\
+          \ drinks, sports or energy drinks, such as Kool-aid, lemonade, Hi-C, cranberry drink, Gatorade,\
+          \ Red Bull or Vitamin Water? Include fruit juices you made at home and added sugar to. Do not\
+          \ include diet drinks or artificially sweetened drinks. (You can tell me per day, per week or\
+          \ per month.)\r\r\n\r\r\nINTERVIEWER INSTRUCTION:\r\r\nINCLUDE: DRINKS WITH ADDED SUGAR, TAMPICO,\
+          \ SUNNY DELIGHT, AND TWISTER.\r\r\nDO NOT INCLUDE: 100% FRUIT JUICES OR SODA, YOGURT DRINKS,\
+          \ CARBONATED WATER OR FRUIT-FLAVORED TEAS."
+        fieldNote: PX231201
+  - id: dietary_intake_fruitdrink_encoded
+    fieldType: radio
+    question: '(During the past month), how often did {you/SP} drink sweetened fruit drinks, sports or
+      energy drinks, such as Kool-aid, lemonade, Hi-C, cranberry drink, Gatorade, Red Bull or Vitamin
+      Water? Include fruit juices you made at home and added sugar to. Do not include diet drinks or artificially
+      sweetened drinks. (You can tell me per day, per week or per month.)
+
+
+      INTERVIEWER INSTRUCTION:
+
+      INCLUDE: DRINKS WITH ADDED SUGAR, TAMPICO, SUNNY DELIGHT, AND TWISTER.
+
+      DO NOT INCLUDE: 100% FRUIT JUICES OR SODA, YOGURT DRINKS, CARBONATED WATER OR FRUIT-FLAVORED TEAS.'
+    options:
+    - id: '0'
+      value: Never
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_fruitdrink_encoded
+        originalQuestion: "(During the past month), how often did {you/SP} drink sweetened fruit drinks,\
+          \ sports or energy drinks, such as Kool-aid, lemonade, Hi-C, cranberry drink, Gatorade, Red\
+          \ Bull or Vitamin Water? Include fruit juices you made at home and added sugar to. Do not include\
+          \ diet drinks or artificially sweetened drinks. (You can tell me per day, per week or per month.)\r\
+          \r\n\r\r\nINTERVIEWER INSTRUCTION:\r\r\nINCLUDE: DRINKS WITH ADDED SUGAR, TAMPICO, SUNNY DELIGHT,\
+          \ AND TWISTER.\r\r\nDO NOT INCLUDE: 100% FRUIT JUICES OR SODA, YOGURT DRINKS, CARBONATED WATER\
+          \ OR FRUIT-FLAVORED TEAS."
+        fieldNote: PX231201
+  - id: dietary_intake_fruitdrink_unit
+    fieldType: radio
+    question: Is that in days, weeks, or months?
+    options:
+    - id: '1'
+      value: Days
+    - id: '2'
+      value: Weeks
+    - id: '3'
+      value: Months
+    - id: '7'
+      value: Refused
+    - id: '9'
+      value: Don't know
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_fruitdrink_unit
+        originalQuestion: Is that in days, weeks, or months?
+        fieldNote: PX231201
+  - id: dietary_intake_fruitdrink_confirmation
+    fieldType: radio
+    question: '14. You said (DISPLAY NUMBER FROM Q13) times per (DISPLAY UNIT FROM Q13). Is that correct?'
+    options:
+    - id: '1'
+      value: 'Yes'
+    - id: '2'
+      value: No (Return to Q13)
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_fruitdrink
+        operator: greaterThan
+        expected: '1'
+      - targetId: dietary_intake_fruitdrink_unit
+        operator: equals
+        expected: '1'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_fruitdrink
+        operator: greaterThan
+        expected: '14'
+      - targetId: dietary_intake_fruitdrink_unit
+        operator: equals
+        expected: '2'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_fruitdrink
+        operator: greaterThan
+        expected: '60'
+      - targetId: dietary_intake_fruitdrink_unit
+        operator: equals
+        expected: '3'
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_fruitdrink_confirmation
+        originalQuestion: '14. You said (DISPLAY NUMBER FROM Q13) times per (DISPLAY UNIT FROM Q13). Is
+          that correct?'
+        branchingLogic: ([dietary_intake_fruitdrink]>1 AND [dietary_intake_fruitdrink_unit]=1) OR ([dietary_intake_fruitdrink]>14
+          AND [dietary_intake_fruitdrink_unit]=2) OR ([dietary_intake_fruitdrink]>60 AND [dietary_intake_fruitdrink_unit]=3)
+        fieldNote: PX231201
+  - id: PX231201150100
+    fieldType: text
+    question: "15.\t(During the past month), how often did {you/SP} eat fruit? Include fresh, frozen or\
+      \ canned fruit. Do not include juices. (You can tell me per day, per week or per month.)\n\nINTERVIEWER\
+      \ INSTRUCTIONS:\nDO NOT INCLUDE: DRIED FRUITS."
+    inputType: number
+    validators:
+    - type: number
+    - type: numberBetween
+      params:
+      - 0.0
+      - 1.7976931348623157e+308
+      message: Enter a number greater than or equal to 0.
+    _sourceData:
+      phenx:
+        variableId: PX231201150100
+        variableIdSource: source.json variableIds
+        redcapName: dietary_intake_fruit
+        originalQuestion: "15.\t(During the past month), how often did {you/SP} eat fruit? Include fresh,\
+          \ frozen or canned fruit. Do not include juices. (You can tell me per day, per week or per month.)\r\
+          \r\n\r\r\nINTERVIEWER INSTRUCTIONS:\r\r\nDO NOT INCLUDE: DRIED FRUITS."
+        fieldNote: PX231201
+  - id: PX231201150300
+    fieldType: radio
+    question: '(During the past month), how often did {you/SP} eat fruit? Include fresh, frozen or canned
+      fruit. Do not include juices. (You can tell me per day, per week or per month.)
+
+
+      INTERVIEWER INSTRUCTIONS:
+
+      DO NOT INCLUDE: DRIED FRUITS.'
+    options:
+    - id: '0'
+      value: Never
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    _sourceData:
+      phenx:
+        variableId: PX231201150300
+        variableIdSource: source.json variableIds
+        redcapName: dietary_intake_fruit_encoded
+        originalQuestion: "(During the past month), how often did {you/SP} eat fruit? Include fresh, frozen\
+          \ or canned fruit. Do not include juices. (You can tell me per day, per week or per month.)\r\
+          \r\n\r\r\nINTERVIEWER INSTRUCTIONS:\r\r\nDO NOT INCLUDE: DRIED FRUITS."
+        fieldNote: PX231201
+  - id: dietary_intake_fruit_unit
+    fieldType: radio
+    question: Is that in days, weeks, or months?
+    options:
+    - id: '1'
+      value: Days
+    - id: '2'
+      value: Weeks
+    - id: '3'
+      value: Months
+    - id: '7'
+      value: Refused
+    - id: '9'
+      value: Don't know
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_fruit_unit
+        originalQuestion: Is that in days, weeks, or months?
+        fieldNote: PX231201
+  - id: dietary_intake_fruit_confirmation
+    fieldType: radio
+    question: '16. You said (DISPLAY NUMBER FROM Q15) times per (DISPLAY UNIT FROM Q15). Is that correct?'
+    options:
+    - id: '1'
+      value: 'Yes'
+    - id: '2'
+      value: No (Return to Q15)
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX231201150100
+        operator: greaterThan
+        expected: '1'
+      - targetId: dietary_intake_fruit_unit
+        operator: equals
+        expected: '1'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX231201150100
+        operator: greaterThan
+        expected: '14'
+      - targetId: dietary_intake_fruit_unit
+        operator: equals
+        expected: '2'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX231201150100
+        operator: greaterThan
+        expected: '60'
+      - targetId: dietary_intake_fruit_unit
+        operator: equals
+        expected: '3'
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_fruit_confirmation
+        originalQuestion: '16. You said (DISPLAY NUMBER FROM Q15) times per (DISPLAY UNIT FROM Q15). Is
+          that correct?'
+        branchingLogic: ([dietary_intake_fruit]>1 AND [dietary_intake_fruit_unit]=1) OR ([dietary_intake_fruit]>14
+          AND [dietary_intake_fruit_unit]=2) OR ([dietary_intake_fruit]>60 AND [dietary_intake_fruit_unit]=3)
+        fieldNote: PX231201
+  - id: dietary_intake_salad
+    fieldType: text
+    question: "17.\t(During the past month), how often did {you/SP} eat a green leafy or lettuce salad,\
+      \ with or without other vegetables? (You can tell me per day, per week or per month.)\n\nINTERVIEWER\
+      \ INSTRUCTIONS:\nINCLUDE: SPINACH SALADS."
+    inputType: number
+    validators:
+    - type: number
+    - type: numberBetween
+      params:
+      - 0.0
+      - 1.7976931348623157e+308
+      message: Enter a number greater than or equal to 0.
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_salad
+        originalQuestion: "17.\t(During the past month), how often did {you/SP} eat a green leafy or lettuce\
+          \ salad, with or without other vegetables? (You can tell me per day, per week or per month.)\r\
+          \r\n\r\r\nINTERVIEWER INSTRUCTIONS:\r\r\nINCLUDE: SPINACH SALADS."
+        fieldNote: PX231201
+  - id: dietary_intake_salad_encoded
+    fieldType: radio
+    question: '(During the past month), how often did {you/SP} eat a green leafy or lettuce salad, with
+      or without other vegetables? (You can tell me per day, per week or per month.)
+
+
+      INTERVIEWER INSTRUCTIONS:
+
+      INCLUDE: SPINACH SALADS.'
+    options:
+    - id: '0'
+      value: Never
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_salad_encoded
+        originalQuestion: "(During the past month), how often did {you/SP} eat a green leafy or lettuce\
+          \ salad, with or without other vegetables? (You can tell me per day, per week or per month.)\r\
+          \r\n\r\r\nINTERVIEWER INSTRUCTIONS:\r\r\nINCLUDE: SPINACH SALADS."
+        fieldNote: PX231201
+  - id: dietary_intake_salad_unit
+    fieldType: radio
+    question: Is that in days, weeks, or months?
+    options:
+    - id: '1'
+      value: Days
+    - id: '2'
+      value: Weeks
+    - id: '3'
+      value: Months
+    - id: '7'
+      value: Refused
+    - id: '9'
+      value: Don't know
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_salad_unit
+        originalQuestion: Is that in days, weeks, or months?
+        fieldNote: PX231201
+  - id: dietary_intake_salad_confirmation
+    fieldType: radio
+    question: '18. You said (DISPLAY NUMBER FROM Q17) times per (DISPLAY UNIT FROM Q17). Is that correct?'
+    options:
+    - id: '1'
+      value: 'Yes'
+    - id: '2'
+      value: No (Return to Q17)
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_salad
+        operator: greaterThan
+        expected: '1'
+      - targetId: dietary_intake_salad_unit
+        operator: equals
+        expected: '1'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_salad
+        operator: greaterThan
+        expected: '14'
+      - targetId: dietary_intake_salad_unit
+        operator: equals
+        expected: '2'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_salad
+        operator: greaterThan
+        expected: '60'
+      - targetId: dietary_intake_salad_unit
+        operator: equals
+        expected: '3'
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_salad_confirmation
+        originalQuestion: '18. You said (DISPLAY NUMBER FROM Q17) times per (DISPLAY UNIT FROM Q17). Is
+          that correct?'
+        branchingLogic: ([dietary_intake_salad]>1 AND [dietary_intake_salad_unit]=1) OR ([dietary_intake_salad]>14
+          AND [dietary_intake_salad_unit]=2) OR ([dietary_intake_salad]>60 AND [dietary_intake_salad_unit]=3)
+        fieldNote: PX231201
+  - id: dietary_intake_potato
+    fieldType: text
+    question: "19.\t(During the past month), how often did {you/SP} eat any kind of fried potatoes, including\
+      \ french fries, home fries, or hash brown potatoes? (You can tell me per day, per week or per month.)\n\
+      \nINTERVIEWER INSTRUCTIONS:\nDO NOT INCLUDE: POTATO CHIPS."
+    inputType: number
+    validators:
+    - type: number
+    - type: numberBetween
+      params:
+      - 0.0
+      - 1.7976931348623157e+308
+      message: Enter a number greater than or equal to 0.
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_potato
+        originalQuestion: "19.\t(During the past month), how often did {you/SP} eat any kind of fried\
+          \ potatoes, including french fries, home fries, or hash brown potatoes? (You can tell me per\
+          \ day, per week or per month.)\r\r\n\r\r\nINTERVIEWER INSTRUCTIONS:\r\r\nDO NOT INCLUDE: POTATO\
+          \ CHIPS."
+        fieldNote: PX231201
+  - id: dietary_intake_potato_encoded
+    fieldType: radio
+    question: '(During the past month), how often did {you/SP} eat any kind of fried potatoes, including
+      french fries, home fries, or hash brown potatoes? (You can tell me per day, per week or per month.)
+
+
+      INTERVIEWER INSTRUCTIONS:
+
+      DO NOT INCLUDE: POTATO CHIPS.'
+    options:
+    - id: '0'
+      value: Never
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_potato_encoded
+        originalQuestion: "(During the past month), how often did {you/SP} eat any kind of fried potatoes,\
+          \ including french fries, home fries, or hash brown potatoes? (You can tell me per day, per\
+          \ week or per month.)\r\r\n\r\r\nINTERVIEWER INSTRUCTIONS:\r\r\nDO NOT INCLUDE: POTATO CHIPS."
+        fieldNote: PX231201
+  - id: dietary_intake_potato_unit
+    fieldType: radio
+    question: Is that in days, weeks, or months?
+    options:
+    - id: '1'
+      value: Days
+    - id: '2'
+      value: Weeks
+    - id: '3'
+      value: Months
+    - id: '7'
+      value: Refused
+    - id: '9'
+      value: Don't know
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_potato_unit
+        originalQuestion: Is that in days, weeks, or months?
+        fieldNote: PX231201
+  - id: dietary_intake_potato_confirmation
+    fieldType: radio
+    question: '20. You said (DISPLAY NUMBER FROM Q19) times per (DISPLAY UNIT FROM Q19). Is that correct?'
+    options:
+    - id: '1'
+      value: 'Yes'
+    - id: '2'
+      value: No (Return to Q19)
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_potato
+        operator: greaterThan
+        expected: '1'
+      - targetId: dietary_intake_potato_unit
+        operator: equals
+        expected: '1'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_potato
+        operator: greaterThan
+        expected: '14'
+      - targetId: dietary_intake_potato_unit
+        operator: equals
+        expected: '2'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_potato
+        operator: greaterThan
+        expected: '60'
+      - targetId: dietary_intake_potato_unit
+        operator: equals
+        expected: '3'
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_potato_confirmation
+        originalQuestion: '20. You said (DISPLAY NUMBER FROM Q19) times per (DISPLAY UNIT FROM Q19). Is
+          that correct?'
+        branchingLogic: ([dietary_intake_potato]>1 AND [dietary_intake_potato_unit]=1) OR ([dietary_intake_potato]>14
+          AND [dietary_intake_potato_unit]=2) OR ([dietary_intake_potato]>60 AND [dietary_intake_potato_unit]=3)
+        fieldNote: PX231201
+  - id: dietary_intake_otherpotato
+    fieldType: text
+    question: "21.\t(During the past month), how often did {you/SP} eat any other kind of potatoes, such\
+      \ as baked, boiled, mashed potatoes, sweet potatoes, or potato salad? (You can tell me per day,\
+      \ per week or per month.)\n\nINTERVIEWER INSTRUCTIONS:\nINCLUDE: ALL TYPES OF POTATOES EXCEPT FRIED.\
+      \ INCLUDE POTATOES AU GRATIN, SCALLOPED POTATOES."
+    inputType: number
+    validators:
+    - type: number
+    - type: numberBetween
+      params:
+      - 0.0
+      - 1.7976931348623157e+308
+      message: Enter a number greater than or equal to 0.
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_otherpotato
+        originalQuestion: "21.\t(During the past month), how often did {you/SP} eat any other kind of\
+          \ potatoes, such as baked, boiled, mashed potatoes, sweet potatoes, or potato salad? (You can\
+          \ tell me per day, per week or per month.)\r\r\n\r\r\nINTERVIEWER INSTRUCTIONS:\r\r\nINCLUDE:\
+          \ ALL TYPES OF POTATOES EXCEPT FRIED. INCLUDE POTATOES AU GRATIN, SCALLOPED POTATOES."
+        fieldNote: PX231201
+  - id: dietary_intake_otherpotato_encoded
+    fieldType: radio
+    question: '(During the past month), how often did {you/SP} eat any other kind of potatoes, such as
+      baked, boiled, mashed potatoes, sweet potatoes, or potato salad? (You can tell me per day, per week
+      or per month.)
+
+
+      INTERVIEWER INSTRUCTIONS:
+
+      INCLUDE: ALL TYPES OF POTATOES EXCEPT FRIED. INCLUDE POTATOES AU GRATIN, SCALLOPED POTATOES.'
+    options:
+    - id: '0'
+      value: Never
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_otherpotato_encoded
+        originalQuestion: "(During the past month), how often did {you/SP} eat any other kind of potatoes,\
+          \ such as baked, boiled, mashed potatoes, sweet potatoes, or potato salad? (You can tell me\
+          \ per day, per week or per month.)\r\r\n\r\r\nINTERVIEWER INSTRUCTIONS:\r\r\nINCLUDE: ALL TYPES\
+          \ OF POTATOES EXCEPT FRIED. INCLUDE POTATOES AU GRATIN, SCALLOPED POTATOES."
+        fieldNote: PX231201
+  - id: dietary_intake_otherpotato_unit
+    fieldType: radio
+    question: Is that in days, weeks, or months?
+    options:
+    - id: '1'
+      value: Days
+    - id: '2'
+      value: Weeks
+    - id: '3'
+      value: Months
+    - id: '7'
+      value: Refused
+    - id: '9'
+      value: Don't know
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_otherpotato_unit
+        originalQuestion: Is that in days, weeks, or months?
+        fieldNote: PX231201
+  - id: dietary_intake_otherpotato_confirmation
+    fieldType: radio
+    question: '22. You said (DISPLAY NUMBER FROM Q21) times per (DISPLAY UNIT FROM Q21). Is that correct?'
+    options:
+    - id: '1'
+      value: 'Yes'
+    - id: '2'
+      value: No (Return to Q21)
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_otherpotato
+        operator: greaterThan
+        expected: '1'
+      - targetId: dietary_intake_otherpotato_unit
+        operator: equals
+        expected: '1'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_otherpotato
+        operator: greaterThan
+        expected: '14'
+      - targetId: dietary_intake_otherpotato_unit
+        operator: equals
+        expected: '2'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_otherpotato
+        operator: greaterThan
+        expected: '60'
+      - targetId: dietary_intake_otherpotato_unit
+        operator: equals
+        expected: '3'
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_otherpotato_confirmation
+        originalQuestion: '22. You said (DISPLAY NUMBER FROM Q21) times per (DISPLAY UNIT FROM Q21). Is
+          that correct?'
+        branchingLogic: ([dietary_intake_otherpotato]>1 AND [dietary_intake_otherpotato_unit]=1) OR ([dietary_intake_otherpotato]>14
+          AND [dietary_intake_otherpotato_unit]=2) OR ([dietary_intake_otherpotato]>60 AND [dietary_intake_otherpotato_unit]=3)
+        fieldNote: PX231201
+  - id: PX231201230100
+    fieldType: text
+    question: "23.\t(During the past month), how often did {you/SP} eat refried beans, baked beans, beans\
+      \ in soup, pork and beans or any other type of cooked dried beans? Do not include green beans. (You\
+      \ can tell me per day, per week or per month.)\n\nINTERVIEWER INSTRUCTIONS:\nINCLUDE: SOYBEANS,\
+      \ KIDNEY, PINTO, GARBANZO, LENTILS, BLACK, BLACK-EYED PEAS, COW PEAS, AND LIMA BEANS."
+    inputType: number
+    validators:
+    - type: number
+    - type: numberBetween
+      params:
+      - 0.0
+      - 1.7976931348623157e+308
+      message: Enter a number greater than or equal to 0.
+    _sourceData:
+      phenx:
+        variableId: PX231201230100
+        variableIdSource: source.json variableIds
+        redcapName: dietary_intake_beans
+        originalQuestion: "23.\t(During the past month), how often did {you/SP} eat refried beans, baked\
+          \ beans, beans in soup, pork and beans or any other type of cooked dried beans? Do not include\
+          \ green beans. (You can tell me per day, per week or per month.)\r\r\n\r\r\nINTERVIEWER INSTRUCTIONS:\r\
+          \r\nINCLUDE: SOYBEANS, KIDNEY, PINTO, GARBANZO, LENTILS, BLACK, BLACK-EYED PEAS, COW PEAS, AND\
+          \ LIMA BEANS."
+        fieldNote: PX231201
+  - id: PX231201230300
+    fieldType: radio
+    question: '(During the past month), how often did {you/SP} eat refried beans, baked beans, beans in
+      soup, pork and beans or any other type of cooked dried beans? Do not include green beans. (You can
+      tell me per day, per week or per month.)
+
+
+      INTERVIEWER INSTRUCTIONS:
+
+      INCLUDE: SOYBEANS, KIDNEY, PINTO, GARBANZO, LENTILS, BLACK, BLACK-EYED PEAS, COW PEAS, AND LIMA
+      BEANS.'
+    options:
+    - id: '0'
+      value: Never
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    _sourceData:
+      phenx:
+        variableId: PX231201230300
+        variableIdSource: source.json variableIds
+        redcapName: dietary_intake_beans_encoded
+        originalQuestion: "(During the past month), how often did {you/SP} eat refried beans, baked beans,\
+          \ beans in soup, pork and beans or any other type of cooked dried beans? Do not include green\
+          \ beans. (You can tell me per day, per week or per month.)\r\r\n\r\r\nINTERVIEWER INSTRUCTIONS:\r\
+          \r\nINCLUDE: SOYBEANS, KIDNEY, PINTO, GARBANZO, LENTILS, BLACK, BLACK-EYED PEAS, COW PEAS, AND\
+          \ LIMA BEANS."
+        fieldNote: PX231201
+  - id: dietary_intake_beans_unit
+    fieldType: radio
+    question: Is that in days, weeks, or months?
+    options:
+    - id: '1'
+      value: Days
+    - id: '2'
+      value: Weeks
+    - id: '3'
+      value: Months
+    - id: '7'
+      value: Refused
+    - id: '9'
+      value: Don't know
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_beans_unit
+        originalQuestion: Is that in days, weeks, or months?
+        fieldNote: PX231201
+  - id: dietary_intake_beans_confirmation
+    fieldType: radio
+    question: '24. You said (DISPLAY NUMBER FROM Q23) times per (DISPLAY UNIT FROM Q23). Is that correct?'
+    options:
+    - id: '1'
+      value: 'Yes'
+    - id: '2'
+      value: No (Return to Q23)
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX231201230100
+        operator: greaterThan
+        expected: '1'
+      - targetId: dietary_intake_beans_unit
+        operator: equals
+        expected: '1'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX231201230100
+        operator: greaterThan
+        expected: '14'
+      - targetId: dietary_intake_beans_unit
+        operator: equals
+        expected: '2'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX231201230100
+        operator: greaterThan
+        expected: '60'
+      - targetId: dietary_intake_beans_unit
+        operator: equals
+        expected: '3'
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_beans_confirmation
+        originalQuestion: '24. You said (DISPLAY NUMBER FROM Q23) times per (DISPLAY UNIT FROM Q23). Is
+          that correct?'
+        branchingLogic: ([dietary_intake_beans]>1 AND [dietary_intake_beans_unit]=1) OR ([dietary_intake_beans]>14
+          AND [dietary_intake_beans_unit]=2) OR ([dietary_intake_beans]>60 AND [dietary_intake_beans_unit]=3)
+        fieldNote: PX231201
+  - id: dietary_intake_grains
+    fieldType: text
+    question: "25.\t(During the past month), how often did {you/SP} eat brown rice or other cooked whole\
+      \ grains, such as bulgur, cracked wheat, or millet? Do not include white rice. (You can tell me\
+      \ per day, per week or per month.)\n\nHELP SCREEN: Brown rice is a type of whole grain. It is brown\
+      \ in color and takes longer to cook than white rice. It contains almost all of the rice grain and\
+      \ is not as processed as white rice. Compared to white rice it also contains more fiber and more\
+      \ of some vitamins and minerals that are lost during the processing of rice."
+    inputType: number
+    validators:
+    - type: number
+    - type: numberBetween
+      params:
+      - 0.0
+      - 1.7976931348623157e+308
+      message: Enter a number greater than or equal to 0.
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_grains
+        originalQuestion: "25.\t(During the past month), how often did {you/SP} eat brown rice or other\
+          \ cooked whole grains, such as bulgur, cracked wheat, or millet? Do not include white rice.\
+          \ (You can tell me per day, per week or per month.)\r\r\n\r\r\nHELP SCREEN: Brown rice is a\
+          \ type of whole grain. It is brown in color and takes longer to cook than white rice. It contains\
+          \ almost all of the rice grain and is not as processed as white rice. Compared to white rice\
+          \ it also contains more fiber and more of some vitamins and minerals that are lost during the\
+          \ processing of rice."
+        fieldNote: PX231201
+  - id: dietary_intake_grains_encoded
+    fieldType: radio
+    question: '(During the past month), how often did {you/SP} eat brown rice or other cooked whole grains,
+      such as bulgur, cracked wheat, or millet? Do not include white rice. (You can tell me per day, per
+      week or per month.)
+
+
+      HELP SCREEN: Brown rice is a type of whole grain. It is brown in color and takes longer to cook
+      than white rice. It contains almost all of the rice grain and is not as processed as white rice.
+      Compared to white rice it also contains more fiber and more of some vitamins and minerals that are
+      lost during the processing of rice.'
+    options:
+    - id: '0'
+      value: Never
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_grains_encoded
+        originalQuestion: "(During the past month), how often did {you/SP} eat brown rice or other cooked\
+          \ whole grains, such as bulgur, cracked wheat, or millet? Do not include white rice. (You can\
+          \ tell me per day, per week or per month.)\r\r\n\r\r\nHELP SCREEN: Brown rice is a type of whole\
+          \ grain. It is brown in color and takes longer to cook than white rice. It contains almost all\
+          \ of the rice grain and is not as processed as white rice. Compared to white rice it also contains\
+          \ more fiber and more of some vitamins and minerals that are lost during the processing of rice."
+        fieldNote: PX231201
+  - id: dietary_intake_grains_unit
+    fieldType: radio
+    question: Is that in days, weeks, or months?
+    options:
+    - id: '1'
+      value: Days
+    - id: '2'
+      value: Weeks
+    - id: '3'
+      value: Months
+    - id: '7'
+      value: Refused
+    - id: '9'
+      value: Don't know
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_grains_unit
+        originalQuestion: Is that in days, weeks, or months?
+        fieldNote: PX231201
+  - id: dietary_intake_grains_confirmation
+    fieldType: radio
+    question: '26. You said (DISPLAY NUMBER FROM Q25) times per (DISPLAY UNIT FROM Q25). Is that correct?'
+    options:
+    - id: '1'
+      value: 'Yes'
+    - id: '2'
+      value: No (Return to Q25)
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_grains
+        operator: greaterThan
+        expected: '1'
+      - targetId: dietary_intake_grains_unit
+        operator: equals
+        expected: '1'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_grains
+        operator: greaterThan
+        expected: '14'
+      - targetId: dietary_intake_grains_unit
+        operator: equals
+        expected: '2'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_grains
+        operator: greaterThan
+        expected: '60'
+      - targetId: dietary_intake_grains_unit
+        operator: equals
+        expected: '3'
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_grains_confirmation
+        originalQuestion: '26. You said (DISPLAY NUMBER FROM Q25) times per (DISPLAY UNIT FROM Q25). Is
+          that correct?'
+        branchingLogic: ([dietary_intake_grains]>1 AND [dietary_intake_grains_unit]=1) OR ([dietary_intake_grains]>14
+          AND [dietary_intake_grains_unit]=2) OR ([dietary_intake_grains]>60 AND [dietary_intake_grains_unit]=3)
+        fieldNote: PX231201
+  - id: dietary_intake_othervegetables
+    fieldType: text
+    question: "27.\t(During the past month), not including what you just told me about (lettuce salads,\
+      \ potatoes, cooked dried beans), how often did {you/SP} eat other vegetables? (You can tell me per\
+      \ day, per week or per month.)\n\nINTERVIEWER INSTRUCTIONS:\nDO NOT INCLUDE: RICE\nEXAMPLES OF OTHER\
+      \ VEGETABLES INCLUDE: TOMATOES, GREEN BEANS, CARROTS, CORN, CABBAGE, BEAN SPROUTS, COLLARD GREENS,\
+      \ AND BROCCOLI. INCLUDE ANY FORM OF THE VEGETABLE (RAW, COOKED, CANNED, OR FROZEN)."
+    inputType: number
+    validators:
+    - type: number
+    - type: numberBetween
+      params:
+      - 0.0
+      - 1.7976931348623157e+308
+      message: Enter a number greater than or equal to 0.
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_othervegetables
+        originalQuestion: "27.\t(During the past month), not including what you just told me about (lettuce\
+          \ salads, potatoes, cooked dried beans), how often did {you/SP} eat other vegetables? (You can\
+          \ tell me per day, per week or per month.)\r\r\n\r\r\nINTERVIEWER INSTRUCTIONS:\r\r\nDO NOT\
+          \ INCLUDE: RICE\r\r\nEXAMPLES OF OTHER VEGETABLES INCLUDE: TOMATOES, GREEN BEANS, CARROTS, CORN,\
+          \ CABBAGE, BEAN SPROUTS, COLLARD GREENS, AND BROCCOLI. INCLUDE ANY FORM OF THE VEGETABLE (RAW,\
+          \ COOKED, CANNED, OR FROZEN)."
+        fieldNote: PX231201
+  - id: dietary_intake_othervegetables_encoded
+    fieldType: radio
+    question: '(During the past month), not including what you just told me about (lettuce salads, potatoes,
+      cooked dried beans), how often did {you/SP} eat other vegetables? (You can tell me per day, per
+      week or per month.)
+
+
+      INTERVIEWER INSTRUCTIONS:
+
+      DO NOT INCLUDE: RICE
+
+      EXAMPLES OF OTHER VEGETABLES INCLUDE: TOMATOES, GREEN BEANS, CARROTS, CORN, CABBAGE, BEAN SPROUTS,
+      COLLARD GREENS, AND BROCCOLI. INCLUDE ANY FORM OF THE VEGETABLE (RAW, COOKED, CANNED, OR FROZEN).'
+    options:
+    - id: '0'
+      value: Never
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_othervegetables_encoded
+        originalQuestion: "(During the past month), not including what you just told me about (lettuce\
+          \ salads, potatoes, cooked dried beans), how often did {you/SP} eat other vegetables? (You can\
+          \ tell me per day, per week or per month.)\r\r\n\r\r\nINTERVIEWER INSTRUCTIONS:\r\r\nDO NOT\
+          \ INCLUDE: RICE\r\r\nEXAMPLES OF OTHER VEGETABLES INCLUDE: TOMATOES, GREEN BEANS, CARROTS, CORN,\
+          \ CABBAGE, BEAN SPROUTS, COLLARD GREENS, AND BROCCOLI. INCLUDE ANY FORM OF THE VEGETABLE (RAW,\
+          \ COOKED, CANNED, OR FROZEN)."
+        fieldNote: PX231201
+  - id: dietary_intake_othervegetables_unit
+    fieldType: radio
+    question: Is that in days, weeks, or months?
+    options:
+    - id: '1'
+      value: Days
+    - id: '2'
+      value: Weeks
+    - id: '3'
+      value: Months
+    - id: '7'
+      value: Refused
+    - id: '9'
+      value: Don't know
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_othervegetables_unit
+        originalQuestion: Is that in days, weeks, or months?
+        fieldNote: PX231201
+  - id: dietary_intake_othervegetables_confirmation
+    fieldType: radio
+    question: '28. You said (DISPLAY NUMBER FROM Q27) times per (DISPLAY UNIT FROM Q27). Is that correct?'
+    options:
+    - id: '1'
+      value: 'Yes'
+    - id: '2'
+      value: No (Return to Q27)
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_othervegetables
+        operator: greaterThan
+        expected: '1'
+      - targetId: dietary_intake_othervegetables_unit
+        operator: equals
+        expected: '1'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_othervegetables
+        operator: greaterThan
+        expected: '14'
+      - targetId: dietary_intake_othervegetables_unit
+        operator: equals
+        expected: '2'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_othervegetables
+        operator: greaterThan
+        expected: '60'
+      - targetId: dietary_intake_othervegetables_unit
+        operator: equals
+        expected: '3'
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_othervegetables_confirmation
+        originalQuestion: '28. You said (DISPLAY NUMBER FROM Q27) times per (DISPLAY UNIT FROM Q27). Is
+          that correct?'
+        branchingLogic: ([dietary_intake_othervegetables]>1 AND [dietary_intake_othervegetables_unit]=1)
+          OR ([dietary_intake_othervegetables]>14 AND [dietary_intake_othervegetables_unit]=2) OR ([dietary_intake_othervegetables]>60
+          AND [dietary_intake_othervegetables_unit]=3)
+        fieldNote: PX231201
+  - id: PX231201290100
+    fieldType: text
+    question: "29.\t(During the past month), how often did {you/SP} have Mexican-type salsa made with\
+      \ tomato? (You can tell me per day, per week or per month.)\n\nINTERVIEWER INSTRUCTIONS:\nINCLUDE:\
+      \ ALL TOMATO-BASED SALSAS."
+    inputType: number
+    validators:
+    - type: number
+    - type: numberBetween
+      params:
+      - 0.0
+      - 1.7976931348623157e+308
+      message: Enter a number greater than or equal to 0.
+    _sourceData:
+      phenx:
+        variableId: PX231201290100
+        variableIdSource: source.json variableIds
+        redcapName: dietary_intake_salsa
+        originalQuestion: "29.\t(During the past month), how often did {you/SP} have Mexican-type salsa\
+          \ made with tomato? (You can tell me per day, per week or per month.)\r\r\n\r\r\nINTERVIEWER\
+          \ INSTRUCTIONS:\r\r\nINCLUDE: ALL TOMATO-BASED SALSAS."
+        fieldNote: PX231201
+  - id: PX231201290300
+    fieldType: radio
+    question: '(During the past month), how often did {you/SP} have Mexican-type salsa made with tomato?
+      (You can tell me per day, per week or per month.)
+
+
+      INTERVIEWER INSTRUCTIONS:
+
+      INCLUDE: ALL TOMATO-BASED SALSAS.'
+    options:
+    - id: '0'
+      value: Never
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    _sourceData:
+      phenx:
+        variableId: PX231201290300
+        variableIdSource: source.json variableIds
+        redcapName: dietary_intake_salsa_encoded
+        originalQuestion: "(During the past month), how often did {you/SP} have Mexican-type salsa made\
+          \ with tomato? (You can tell me per day, per week or per month.)\r\r\n\r\r\nINTERVIEWER INSTRUCTIONS:\r\
+          \r\nINCLUDE: ALL TOMATO-BASED SALSAS."
+        fieldNote: PX231201
+  - id: dietary_intake_salsa_unit
+    fieldType: radio
+    question: Is that in days, weeks, or months?
+    options:
+    - id: '1'
+      value: Days
+    - id: '2'
+      value: Weeks
+    - id: '3'
+      value: Months
+    - id: '7'
+      value: Refused
+    - id: '9'
+      value: Don't know
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_salsa_unit
+        originalQuestion: Is that in days, weeks, or months?
+        fieldNote: PX231201
+  - id: dietary_intake_salsa_confirmation
+    fieldType: radio
+    question: '30. You said (DISPLAY NUMBER FROM Q29) times per (DISPLAY UNIT FROM Q29). Is that correct?'
+    options:
+    - id: '1'
+      value: 'Yes'
+    - id: '2'
+      value: No (Return to Q29)
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX231201290100
+        operator: greaterThan
+        expected: '1'
+      - targetId: dietary_intake_salsa_unit
+        operator: equals
+        expected: '1'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX231201290100
+        operator: greaterThan
+        expected: '14'
+      - targetId: dietary_intake_salsa_unit
+        operator: equals
+        expected: '2'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX231201290100
+        operator: greaterThan
+        expected: '60'
+      - targetId: dietary_intake_salsa_unit
+        operator: equals
+        expected: '3'
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_salsa_confirmation
+        originalQuestion: '30. You said (DISPLAY NUMBER FROM Q29) times per (DISPLAY UNIT FROM Q29). Is
+          that correct?'
+        branchingLogic: ([dietary_intake_salsa]>1 AND [dietary_intake_salsa_unit]=1) OR ([dietary_intake_salsa]>14
+          AND [dietary_intake_salsa_unit]=2) OR ([dietary_intake_salsa]>60 AND [dietary_intake_salsa_unit]=3)
+        fieldNote: PX231201
+  - id: PX231201310100
+    fieldType: text
+    question: "31.\tDuring the past month, how often did {you/SP} eat pizza? Include frozen pizza, fast\
+      \ food pizza, and homemade pizza. You can tell me per day, per week or per month."
+    inputType: number
+    validators:
+    - type: number
+    - type: numberBetween
+      params:
+      - 0.0
+      - 1.7976931348623157e+308
+      message: Enter a number greater than or equal to 0.
+    _sourceData:
+      phenx:
+        variableId: PX231201310100
+        variableIdSource: source.json variableIds
+        redcapName: dietary_intake_pizza
+        originalQuestion: "31.\tDuring the past month, how often did {you/SP} eat pizza? Include frozen\
+          \ pizza, fast food pizza, and homemade pizza. You can tell me per day, per week or per month."
+        fieldNote: PX231201
+  - id: PX231201310300
+    fieldType: radio
+    question: During the past month, how often did {you/SP} eat pizza? Include frozen pizza, fast food
+      pizza, and homemade pizza. You can tell me per day, per week or per month.
+    options:
+    - id: '0'
+      value: Never
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    _sourceData:
+      phenx:
+        variableId: PX231201310300
+        variableIdSource: source.json variableIds
+        redcapName: dietary_intake_pizza_encoded
+        originalQuestion: During the past month, how often did {you/SP} eat pizza? Include frozen pizza,
+          fast food pizza, and homemade pizza. You can tell me per day, per week or per month.
+        fieldNote: PX231201
+  - id: dietary_intake_pizza_unit
+    fieldType: radio
+    question: Is that in days, weeks, or months?
+    options:
+    - id: '1'
+      value: Days
+    - id: '2'
+      value: Weeks
+    - id: '3'
+      value: Months
+    - id: '7'
+      value: Refused
+    - id: '9'
+      value: Don't know
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_pizza_unit
+        originalQuestion: Is that in days, weeks, or months?
+        fieldNote: PX231201
+  - id: dietary_intake_pizza_confirmation
+    fieldType: radio
+    question: '32. You said (DISPLAY NUMBER FROM Q31) times per (DISPLAY UNIT FROM Q31). Is that correct?'
+    options:
+    - id: '1'
+      value: 'Yes'
+    - id: '2'
+      value: No (Return to Q31)
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX231201310100
+        operator: greaterThan
+        expected: '1'
+      - targetId: dietary_intake_pizza_unit
+        operator: equals
+        expected: '1'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX231201310100
+        operator: greaterThan
+        expected: '14'
+      - targetId: dietary_intake_pizza_unit
+        operator: equals
+        expected: '2'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX231201310100
+        operator: greaterThan
+        expected: '60'
+      - targetId: dietary_intake_pizza_unit
+        operator: equals
+        expected: '3'
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_pizza_confirmation
+        originalQuestion: '32. You said (DISPLAY NUMBER FROM Q31) times per (DISPLAY UNIT FROM Q31). Is
+          that correct?'
+        branchingLogic: ([dietary_intake_pizza]>1 AND [dietary_intake_pizza_unit]=1) OR ([dietary_intake_pizza]>14
+          AND [dietary_intake_pizza_unit]=2) OR ([dietary_intake_pizza]>60 AND [dietary_intake_pizza_unit]=3)
+        fieldNote: PX231201
+  - id: dietary_intake_tomatosauce
+    fieldType: text
+    question: "33.\t(During the past month), how often did {you/SP} have tomato sauces such as with spaghetti\
+      \ or noodles or mixed into foods such as lasagna? {Please do not count tomato sauce on pizza.} (You\
+      \ can tell me per day, per week or per month.)"
+    inputType: number
+    validators:
+    - type: number
+    - type: numberBetween
+      params:
+      - 0.0
+      - 1.7976931348623157e+308
+      message: Enter a number greater than or equal to 0.
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_tomatosauce
+        originalQuestion: "33.\t(During the past month), how often did {you/SP} have tomato sauces such\
+          \ as with spaghetti or noodles or mixed into foods such as lasagna? {Please do not count tomato\
+          \ sauce on pizza.} (You can tell me per day, per week or per month.)"
+        fieldNote: PX231201
+  - id: dietary_intake_tomatosauce_encoded
+    fieldType: radio
+    question: (During the past month), how often did {you/SP} have tomato sauces such as with spaghetti
+      or noodles or mixed into foods such as lasagna? {Please do not count tomato sauce on pizza.} (You
+      can tell me per day, per week or per month.)
+    options:
+    - id: '0'
+      value: Never
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_tomatosauce_encoded
+        originalQuestion: (During the past month), how often did {you/SP} have tomato sauces such as with
+          spaghetti or noodles or mixed into foods such as lasagna? {Please do not count tomato sauce
+          on pizza.} (You can tell me per day, per week or per month.)
+        fieldNote: PX231201
+  - id: dietary_intake_tomatosauce_unit
+    fieldType: radio
+    question: Is that in days, weeks, or months?
+    options:
+    - id: '1'
+      value: Days
+    - id: '2'
+      value: Weeks
+    - id: '3'
+      value: Months
+    - id: '7'
+      value: Refused
+    - id: '9'
+      value: Don't know
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_tomatosauce_unit
+        originalQuestion: Is that in days, weeks, or months?
+        fieldNote: PX231201
+  - id: dietary_intake_tomatosauce_confirmation
+    fieldType: radio
+    question: '34. You said (DISPLAY NUMBER FROM Q33) times per (DISPLAY UNIT FROM Q33). Is that correct?'
+    options:
+    - id: '1'
+      value: 'Yes'
+    - id: '2'
+      value: No (Return to Q33)
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_tomatosauce
+        operator: greaterThan
+        expected: '1'
+      - targetId: dietary_intake_tomatosauce_unit
+        operator: equals
+        expected: '1'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_tomatosauce
+        operator: greaterThan
+        expected: '14'
+      - targetId: dietary_intake_tomatosauce_unit
+        operator: equals
+        expected: '2'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_tomatosauce
+        operator: greaterThan
+        expected: '60'
+      - targetId: dietary_intake_tomatosauce_unit
+        operator: equals
+        expected: '3'
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_tomatosauce_confirmation
+        originalQuestion: '34. You said (DISPLAY NUMBER FROM Q33) times per (DISPLAY UNIT FROM Q33). Is
+          that correct?'
+        branchingLogic: ([dietary_intake_tomatosauce]>1 AND [dietary_intake_tomatosauce_unit]=1) OR ([dietary_intake_tomatosauce]>14
+          AND [dietary_intake_tomatosauce_unit]=2) OR ([dietary_intake_tomatosauce]>60 AND [dietary_intake_tomatosauce_unit]=3)
+        fieldNote: PX231201
+  - id: PX231201350100
+    fieldType: text
+    question: "35.\t(During the past month), how often did {you/SP} eat any kind of cheese? Include cheese\
+      \ as a snack, cheese on burgers, sandwiches, and cheese in foods such as lasagna, quesadillas, or\
+      \ casseroles. {Please do not count cheese on pizza.} (You can tell me per day, per week or per month.)\n\
+      \nINTERVIEWER INSTRUCTIONS:\nINCLUDE: MACARONI AND CHEESE, ENCHILADAS.\nDO NOT INCLUDE: CREAM CHEESE\
+      \ OR CHEESES MADE FROM NON-DAIRY FOODS, SUCH AS SOY OR RICE, OR CHEESE ON PIZZA."
+    inputType: number
+    validators:
+    - type: number
+    - type: numberBetween
+      params:
+      - 0.0
+      - 1.7976931348623157e+308
+      message: Enter a number greater than or equal to 0.
+    _sourceData:
+      phenx:
+        variableId: PX231201350100
+        variableIdSource: source.json variableIds
+        redcapName: dietary_intake_cheese
+        originalQuestion: "35.\t(During the past month), how often did {you/SP} eat any kind of cheese?\
+          \ Include cheese as a snack, cheese on burgers, sandwiches, and cheese in foods such as lasagna,\
+          \ quesadillas, or casseroles. {Please do not count cheese on pizza.} (You can tell me per day,\
+          \ per week or per month.)\r\r\n\r\r\nINTERVIEWER INSTRUCTIONS:\r\r\nINCLUDE: MACARONI AND CHEESE,\
+          \ ENCHILADAS.\r\r\nDO NOT INCLUDE: CREAM CHEESE OR CHEESES MADE FROM NON-DAIRY FOODS, SUCH AS\
+          \ SOY OR RICE, OR CHEESE ON PIZZA."
+        fieldNote: PX231201
+  - id: PX231201350300
+    fieldType: radio
+    question: '(During the past month), how often did {you/SP} eat any kind of cheese? Include cheese
+      as a snack, cheese on burgers, sandwiches, and cheese in foods such as lasagna, quesadillas, or
+      casseroles. {Please do not count cheese on pizza.} (You can tell me per day, per week or per month.)
+
+
+      INTERVIEWER INSTRUCTIONS:
+
+      INCLUDE: MACARONI AND CHEESE, ENCHILADAS.
+
+      DO NOT INCLUDE: CREAM CHEESE OR CHEESES MADE FROM NON-DAIRY FOODS, SUCH AS SOY OR RICE, OR CHEESE
+      ON PIZZA.'
+    options:
+    - id: '0'
+      value: Never
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    _sourceData:
+      phenx:
+        variableId: PX231201350300
+        variableIdSource: source.json variableIds
+        redcapName: dietary_intake_cheese_encoded
+        originalQuestion: "(During the past month), how often did {you/SP} eat any kind of cheese? Include\
+          \ cheese as a snack, cheese on burgers, sandwiches, and cheese in foods such as lasagna, quesadillas,\
+          \ or casseroles. {Please do not count cheese on pizza.} (You can tell me per day, per week or\
+          \ per month.)\r\r\n\r\r\nINTERVIEWER INSTRUCTIONS:\r\r\nINCLUDE: MACARONI AND CHEESE, ENCHILADAS.\r\
+          \r\nDO NOT INCLUDE: CREAM CHEESE OR CHEESES MADE FROM NON-DAIRY FOODS, SUCH AS SOY OR RICE,\
+          \ OR CHEESE ON PIZZA."
+        fieldNote: PX231201
+  - id: dietary_intake_cheese_unit
+    fieldType: radio
+    question: Is that in days, weeks, or months?
+    options:
+    - id: '1'
+      value: Days
+    - id: '2'
+      value: Weeks
+    - id: '3'
+      value: Months
+    - id: '7'
+      value: Refused
+    - id: '9'
+      value: Don't know
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_cheese_unit
+        originalQuestion: Is that in days, weeks, or months?
+        fieldNote: PX231201
+  - id: dietary_intake_cheese_confirmation
+    fieldType: radio
+    question: '36. You said (DISPLAY NUMBER FROM Q35) times per (DISPLAY UNIT FROM Q35). Is that correct?'
+    options:
+    - id: '1'
+      value: 'Yes'
+    - id: '2'
+      value: No (Return to Q35)
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX231201350100
+        operator: greaterThan
+        expected: '1'
+      - targetId: dietary_intake_cheese_unit
+        operator: equals
+        expected: '1'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX231201350100
+        operator: greaterThan
+        expected: '14'
+      - targetId: dietary_intake_cheese_unit
+        operator: equals
+        expected: '2'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX231201350100
+        operator: greaterThan
+        expected: '60'
+      - targetId: dietary_intake_cheese_unit
+        operator: equals
+        expected: '3'
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_cheese_confirmation
+        originalQuestion: '36. You said (DISPLAY NUMBER FROM Q35) times per (DISPLAY UNIT FROM Q35). Is
+          that correct?'
+        branchingLogic: ([dietary_intake_cheese]>1 AND [dietary_intake_cheese_unit]=1) OR ([dietary_intake_cheese]>14
+          AND [dietary_intake_cheese_unit]=2) OR ([dietary_intake_cheese]>60 AND [dietary_intake_cheese_unit]=3)
+        fieldNote: PX231201
+  - id: dietary_intake_redmeat
+    fieldType: text
+    question: "37.\tDuring the past month, how often did {you/SP} eat red meat, such as beef, pork, ham,\
+      \ or sausage? Do not include chicken, turkey or seafood. (You can tell me per day, per week or per\
+      \ month.)"
+    inputType: number
+    validators:
+    - type: number
+    - type: numberBetween
+      params:
+      - 0.0
+      - 1.7976931348623157e+308
+      message: Enter a number greater than or equal to 0.
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_redmeat
+        originalQuestion: "37.\tDuring the past month, how often did {you/SP} eat red meat, such as beef,\
+          \ pork, ham, or sausage? Do not include chicken, turkey or seafood. (You can tell me per day,\
+          \ per week or per month.)"
+        fieldNote: PX231201
+  - id: dietary_intake_redmeat_encoded
+    fieldType: radio
+    question: During the past month, how often did {you/SP} eat red meat, such as beef, pork, ham, or
+      sausage? Do not include chicken, turkey or seafood. (You can tell me per day, per week or per month.)
+    options:
+    - id: '0'
+      value: Never
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_redmeat_encoded
+        originalQuestion: During the past month, how often did {you/SP} eat red meat, such as beef, pork,
+          ham, or sausage? Do not include chicken, turkey or seafood. (You can tell me per day, per week
+          or per month.)
+        fieldNote: PX231201
+  - id: dietary_intake_redmeat_unit
+    fieldType: radio
+    question: Is that in days, weeks, or months?
+    options:
+    - id: '1'
+      value: Days
+    - id: '2'
+      value: Weeks
+    - id: '3'
+      value: Months
+    - id: '7'
+      value: Refused
+    - id: '9'
+      value: Don't know
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_redmeat_unit
+        originalQuestion: Is that in days, weeks, or months?
+        fieldNote: PX231201
+  - id: dietary_intake_redmeat_confirmation
+    fieldType: radio
+    question: '38. You said (DISPLAY NUMBER FROM Q37) times per (DISPLAY UNIT FROM Q37). Is that correct?'
+    options:
+    - id: '1'
+      value: 'Yes'
+    - id: '2'
+      value: No (Return to Q37)
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_redmeat
+        operator: greaterThan
+        expected: '1'
+      - targetId: dietary_intake_redmeat_unit
+        operator: equals
+        expected: '1'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_redmeat
+        operator: greaterThan
+        expected: '14'
+      - targetId: dietary_intake_redmeat_unit
+        operator: equals
+        expected: '2'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_redmeat
+        operator: greaterThan
+        expected: '60'
+      - targetId: dietary_intake_redmeat_unit
+        operator: equals
+        expected: '3'
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_redmeat_confirmation
+        originalQuestion: '38. You said (DISPLAY NUMBER FROM Q37) times per (DISPLAY UNIT FROM Q37). Is
+          that correct?'
+        branchingLogic: ([dietary_intake_redmeat]>1 AND [dietary_intake_redmeat_unit]=1) OR ([dietary_intake_redmeat]>14
+          AND [dietary_intake_redmeat_unit]=2) OR ([dietary_intake_redmeat]>60 AND [dietary_intake_redmeat_unit]=3)
+        fieldNote: PX231201
+  - id: dietary_intake_processedmeat
+    fieldType: text
+    question: '39. (During the past month), how often did {you/SP} eat processed meat, such as bacon,
+      lunch meats, or hot dogs? (You can tell me per day, per week or per month.)
+
+
+      INTERVIEWER INSTRUCTIONS:
+
+      INCLUDE: PROCESSED POULTRY AND RED MEAT.
+
+      DO NOT INCLUDE: CANNED TUNA FISH OR CHICKEN NUGGETS.
+
+
+      HELP SCREEN:
+
+      PROCESSED MEAT: Meats (usually red meats, but not always) preserved by smoking, curing, or salting,
+      or by the addition of preservatives. Examples include: ham, bacon, pastrami, salami, sausages, bratwursts,
+      frankfurters, hot dogs, or spam.'
+    inputType: number
+    validators:
+    - type: number
+    - type: numberBetween
+      params:
+      - 0.0
+      - 1.7976931348623157e+308
+      message: Enter a number greater than or equal to 0.
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_processedmeat
+        originalQuestion: "39. (During the past month), how often did {you/SP} eat processed meat, such\
+          \ as bacon, lunch meats, or hot dogs? (You can tell me per day, per week or per month.)\r\r\n\
+          \r\r\nINTERVIEWER INSTRUCTIONS:\r\r\nINCLUDE: PROCESSED POULTRY AND RED MEAT.\r\r\nDO NOT INCLUDE:\
+          \ CANNED TUNA FISH OR CHICKEN NUGGETS.\r\r\n\r\r\nHELP SCREEN:\r\r\nPROCESSED MEAT: Meats (usually\
+          \ red meats, but not always) preserved by smoking, curing, or salting, or by the addition of\
+          \ preservatives. Examples include: ham, bacon, pastrami, salami, sausages, bratwursts, frankfurters,\
+          \ hot dogs, or spam."
+        fieldNote: PX231201
+  - id: dietary_intake_processedmeat_encoded
+    fieldType: radio
+    question: '(During the past month), how often did {you/SP} eat processed meat, such as bacon, lunch
+      meats, or hot dogs? (You can tell me per day, per week or per month.)
+
+
+      INTERVIEWER INSTRUCTIONS:
+
+      INCLUDE: PROCESSED POULTRY AND RED MEAT.
+
+      DO NOT INCLUDE: CANNED TUNA FISH OR CHICKEN NUGGETS.
+
+
+      HELP SCREEN:
+
+      PROCESSED MEAT: Meats (usually red meats, but not always) preserved by smoking, curing, or salting,
+      or by the addition of preservatives. Examples include: ham, bacon, pastrami, salami, sausages, bratwursts,
+      frankfurters, hot dogs, or spam.'
+    options:
+    - id: '0'
+      value: Never
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_processedmeat_encoded
+        originalQuestion: "(During the past month), how often did {you/SP} eat processed meat, such as\
+          \ bacon, lunch meats, or hot dogs? (You can tell me per day, per week or per month.)\r\r\n\r\
+          \r\nINTERVIEWER INSTRUCTIONS:\r\r\nINCLUDE: PROCESSED POULTRY AND RED MEAT.\r\r\nDO NOT INCLUDE:\
+          \ CANNED TUNA FISH OR CHICKEN NUGGETS.\r\r\n\r\r\nHELP SCREEN:\r\r\nPROCESSED MEAT: Meats (usually\
+          \ red meats, but not always) preserved by smoking, curing, or salting, or by the addition of\
+          \ preservatives. Examples include: ham, bacon, pastrami, salami, sausages, bratwursts, frankfurters,\
+          \ hot dogs, or spam."
+        fieldNote: PX231201
+  - id: dietary_intake_processedmeat_unit
+    fieldType: radio
+    question: Is that in days, weeks, or months?
+    options:
+    - id: '1'
+      value: Days
+    - id: '2'
+      value: Weeks
+    - id: '3'
+      value: Months
+    - id: '7'
+      value: Refused
+    - id: '9'
+      value: Don't know
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_processedmeat_unit
+        originalQuestion: Is that in days, weeks, or months?
+        fieldNote: PX231201
+  - id: dietary_intake_processedmeat_confirmation
+    fieldType: radio
+    question: '40. You said (DISPLAY NUMBER FROM Q39) times per (DISPLAY UNIT FROM Q39). Is that correct?'
+    options:
+    - id: '1'
+      value: 'Yes'
+    - id: '2'
+      value: No (Return to Q39)
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_processedmeat
+        operator: greaterThan
+        expected: '1'
+      - targetId: dietary_intake_processedmeat_unit
+        operator: equals
+        expected: '1'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_processedmeat
+        operator: greaterThan
+        expected: '14'
+      - targetId: dietary_intake_processedmeat_unit
+        operator: equals
+        expected: '2'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_processedmeat
+        operator: greaterThan
+        expected: '60'
+      - targetId: dietary_intake_processedmeat_unit
+        operator: equals
+        expected: '3'
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_processedmeat_confirmation
+        originalQuestion: '40. You said (DISPLAY NUMBER FROM Q39) times per (DISPLAY UNIT FROM Q39). Is
+          that correct?'
+        branchingLogic: ([dietary_intake_processedmeat]>1 AND [dietary_intake_processedmeat_unit]=1) OR
+          ([dietary_intake_processedmeat]>14 AND [dietary_intake_processedmeat_unit]=2) OR ([dietary_intake_processedmeat]>60
+          AND [dietary_intake_processedmeat_unit]=3)
+        fieldNote: PX231201
+  - id: dietary_intake_grainbread
+    fieldType: text
+    question: "41.\t(During the past month), how often did {you/SP} eat whole grain bread including toast,\
+      \ rolls and in sandwiches? Whole grain breads include whole wheat, rye, oatmeal and pumpernickel.\
+      \ Do not include white bread. (You can tell me per day, per week or per month.)\n\nINTERVIEWER INSTRUCTIONS:\n\
+      INCLUDE: CRACKED WHEAT, MULTI-GRAIN, BRAN BREADS, WHOLE GRAIN WHITE BREAD."
+    inputType: number
+    validators:
+    - type: number
+    - type: numberBetween
+      params:
+      - 0.0
+      - 1.7976931348623157e+308
+      message: Enter a number greater than or equal to 0.
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_grainbread
+        originalQuestion: "41.\t(During the past month), how often did {you/SP} eat whole grain bread\
+          \ including toast, rolls and in sandwiches? Whole grain breads include whole wheat, rye, oatmeal\
+          \ and pumpernickel. Do not include white bread. (You can tell me per day, per week or per month.)\r\
+          \r\n\r\r\nINTERVIEWER INSTRUCTIONS:\r\r\nINCLUDE: CRACKED WHEAT, MULTI-GRAIN, BRAN BREADS, WHOLE\
+          \ GRAIN WHITE BREAD."
+        fieldNote: PX231201
+  - id: dietary_intake_grainbread_encoded
+    fieldType: radio
+    question: '(During the past month), how often did {you/SP} eat whole grain bread including toast,
+      rolls and in sandwiches? Whole grain breads include whole wheat, rye, oatmeal and pumpernickel.
+      Do not include white bread. (You can tell me per day, per week or per month.)
+
+
+      INTERVIEWER INSTRUCTIONS:
+
+      INCLUDE: CRACKED WHEAT, MULTI-GRAIN, BRAN BREADS, WHOLE GRAIN WHITE BREAD.'
+    options:
+    - id: '0'
+      value: Never
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_grainbread_encoded
+        originalQuestion: "(During the past month), how often did {you/SP} eat whole grain bread including\
+          \ toast, rolls and in sandwiches? Whole grain breads include whole wheat, rye, oatmeal and pumpernickel.\
+          \ Do not include white bread. (You can tell me per day, per week or per month.)\r\r\n\r\r\n\
+          INTERVIEWER INSTRUCTIONS:\r\r\nINCLUDE: CRACKED WHEAT, MULTI-GRAIN, BRAN BREADS, WHOLE GRAIN\
+          \ WHITE BREAD."
+        fieldNote: PX231201
+  - id: dietary_intake_grainbread_unit
+    fieldType: radio
+    question: Is that in days, weeks, or months?
+    options:
+    - id: '1'
+      value: Days
+    - id: '2'
+      value: Weeks
+    - id: '3'
+      value: Months
+    - id: '7'
+      value: Refused
+    - id: '9'
+      value: Don't know
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_grainbread_unit
+        originalQuestion: Is that in days, weeks, or months?
+        fieldNote: PX231201
+  - id: dietary_intake_grainbread_confirmation
+    fieldType: radio
+    question: '42. You said (DISPLAY NUMBER FROM Q41) times per (DISPLAY UNIT FROM Q41). Is that correct?'
+    options:
+    - id: '1'
+      value: 'Yes'
+    - id: '2'
+      value: No (Return to Q41)
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_grainbread
+        operator: greaterThan
+        expected: '1'
+      - targetId: dietary_intake_grainbread_unit
+        operator: equals
+        expected: '1'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_grainbread
+        operator: greaterThan
+        expected: '14'
+      - targetId: dietary_intake_grainbread_unit
+        operator: equals
+        expected: '2'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_grainbread
+        operator: greaterThan
+        expected: '60'
+      - targetId: dietary_intake_grainbread_unit
+        operator: equals
+        expected: '3'
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_grainbread_confirmation
+        originalQuestion: '42. You said (DISPLAY NUMBER FROM Q41) times per (DISPLAY UNIT FROM Q41). Is
+          that correct?'
+        branchingLogic: ([dietary_intake_grainbread]>1 AND [dietary_intake_grainbread_unit]=1) OR ([dietary_intake_grainbread]>14
+          AND [dietary_intake_grainbread_unit]=2) OR ([dietary_intake_grainbread]>60 AND [dietary_intake_grainbread_unit]=3)
+        fieldNote: PX231201
+  - id: PX231201430100
+    fieldType: text
+    question: "43.\tDuring the past month, how often did {you/SP} eat chocolate or any other types of\
+      \ candy? Do not include sugar-free candy. You can tell me per day, per week or per month."
+    inputType: number
+    validators:
+    - type: number
+    - type: numberBetween
+      params:
+      - 0.0
+      - 1.7976931348623157e+308
+      message: Enter a number greater than or equal to 0.
+    _sourceData:
+      phenx:
+        variableId: PX231201430100
+        variableIdSource: source.json variableIds
+        redcapName: dietary_intake_chocolate
+        originalQuestion: "43.\tDuring the past month, how often did {you/SP} eat chocolate or any other\
+          \ types of candy? Do not include sugar-free candy. You can tell me per day, per week or per\
+          \ month."
+        fieldNote: PX231201
+  - id: PX231201430300
+    fieldType: radio
+    question: During the past month, how often did {you/SP} eat chocolate or any other types of candy?
+      Do not include sugar-free candy. You can tell me per day, per week or per month.
+    options:
+    - id: '0'
+      value: Never
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    _sourceData:
+      phenx:
+        variableId: PX231201430300
+        variableIdSource: source.json variableIds
+        redcapName: dietary_intake_chocolate_encoded
+        originalQuestion: During the past month, how often did {you/SP} eat chocolate or any other types
+          of candy? Do not include sugar-free candy. You can tell me per day, per week or per month.
+        fieldNote: PX231201
+  - id: dietary_intake_chocolate_unit
+    fieldType: radio
+    question: Is that in days, weeks, or months?
+    options:
+    - id: '1'
+      value: Days
+    - id: '2'
+      value: Weeks
+    - id: '3'
+      value: Months
+    - id: '7'
+      value: Refused
+    - id: '9'
+      value: Don't know
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_chocolate_unit
+        originalQuestion: Is that in days, weeks, or months?
+        fieldNote: PX231201
+  - id: dietary_intake_chocolate_confirmation
+    fieldType: radio
+    question: '44. You said (DISPLAY NUMBER FROM Q43) times per (DISPLAY UNIT FROM Q43). Is that correct?'
+    options:
+    - id: '1'
+      value: 'Yes'
+    - id: '2'
+      value: No (Return to Q43)
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX231201430100
+        operator: greaterThan
+        expected: '1'
+      - targetId: dietary_intake_chocolate_unit
+        operator: equals
+        expected: '1'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX231201430100
+        operator: greaterThan
+        expected: '14'
+      - targetId: dietary_intake_chocolate_unit
+        operator: equals
+        expected: '2'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX231201430100
+        operator: greaterThan
+        expected: '60'
+      - targetId: dietary_intake_chocolate_unit
+        operator: equals
+        expected: '3'
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_chocolate_confirmation
+        originalQuestion: '44. You said (DISPLAY NUMBER FROM Q43) times per (DISPLAY UNIT FROM Q43). Is
+          that correct?'
+        branchingLogic: ([dietary_intake_chocolate]>1 AND [dietary_intake_chocolate_unit]=1) OR ([dietary_intake_chocolate]>14
+          AND [dietary_intake_chocolate_unit]=2) OR ([dietary_intake_chocolate]>60 AND [dietary_intake_chocolate_unit]=3)
+        fieldNote: PX231201
+  - id: PX231201450100
+    fieldType: text
+    question: "45.\t(During the past month), how often did {you/SP} eat doughnuts, sweet rolls, Danish,\
+      \ muffins, (pan dulce) or pop-tarts? Do not include sugar-free items. (You can tell me per day,\
+      \ per week or per month.)\n\nINTERVIEWER INSTRUCTIONS:\nINCLUDE: LOW-FAT KINDS.\nDO NOT INCLUDE:\
+      \ PANCAKES, WAFFLES, FRENCH TOAST, CAKE, ICE CREAMAND OTHER FROZEN DESSERTS OR CANDY."
+    inputType: number
+    validators:
+    - type: number
+    - type: numberBetween
+      params:
+      - 0.0
+      - 1.7976931348623157e+308
+      message: Enter a number greater than or equal to 0.
+    _sourceData:
+      phenx:
+        variableId: PX231201450100
+        variableIdSource: source.json variableIds
+        redcapName: dietary_intake_doughnuts
+        originalQuestion: "45.\t(During the past month), how often did {you/SP} eat doughnuts, sweet rolls,\
+          \ Danish, muffins, (pan dulce) or pop-tarts? Do not include sugar-free items. (You can tell\
+          \ me per day, per week or per month.)\r\r\n\r\r\nINTERVIEWER INSTRUCTIONS:\r\r\nINCLUDE: LOW-FAT\
+          \ KINDS.\r\r\nDO NOT INCLUDE: PANCAKES, WAFFLES, FRENCH TOAST, CAKE, ICE CREAMAND OTHER FROZEN\
+          \ DESSERTS OR CANDY."
+        fieldNote: PX231201
+  - id: PX231201450300
+    fieldType: radio
+    question: '(During the past month), how often did {you/SP} eat doughnuts, sweet rolls, Danish, muffins,
+      (pan dulce) or pop-tarts? Do not include sugar-free items. (You can tell me per day, per week or
+      per month.)
+
+
+      INTERVIEWER INSTRUCTIONS:
+
+      INCLUDE: LOW-FAT KINDS.
+
+      DO NOT INCLUDE: PANCAKES, WAFFLES, FRENCH TOAST, CAKE, ICE CREAMAND OTHER FROZEN DESSERTS OR CANDY.'
+    options:
+    - id: '0'
+      value: Never
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    _sourceData:
+      phenx:
+        variableId: PX231201450300
+        variableIdSource: source.json variableIds
+        redcapName: dietary_intake_doughnuts_encoded
+        originalQuestion: "(During the past month), how often did {you/SP} eat doughnuts, sweet rolls,\
+          \ Danish, muffins, (pan dulce) or pop-tarts? Do not include sugar-free items. (You can tell\
+          \ me per day, per week or per month.)\r\r\n\r\r\nINTERVIEWER INSTRUCTIONS:\r\r\nINCLUDE: LOW-FAT\
+          \ KINDS.\r\r\nDO NOT INCLUDE: PANCAKES, WAFFLES, FRENCH TOAST, CAKE, ICE CREAMAND OTHER FROZEN\
+          \ DESSERTS OR CANDY."
+        fieldNote: PX231201
+  - id: dietary_intake_doughnuts_unit
+    fieldType: radio
+    question: Is that in days, weeks, or months?
+    options:
+    - id: '1'
+      value: Days
+    - id: '2'
+      value: Weeks
+    - id: '3'
+      value: Months
+    - id: '7'
+      value: Refused
+    - id: '9'
+      value: Don't know
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_doughnuts_unit
+        originalQuestion: Is that in days, weeks, or months?
+        fieldNote: PX231201
+  - id: dietary_intake_doughtnuts_confirmation
+    fieldType: radio
+    question: '46. You said (DISPLAY NUMBER FROM Q45) times per (DISPLAY UNIT FROM Q45). Is that correct?'
+    options:
+    - id: '1'
+      value: 'Yes'
+    - id: '2'
+      value: No (Return to Q45)
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX231201450100
+        operator: greaterThan
+        expected: '1'
+      - targetId: dietary_intake_doughnuts_unit
+        operator: equals
+        expected: '1'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX231201450100
+        operator: greaterThan
+        expected: '14'
+      - targetId: dietary_intake_doughnuts_unit
+        operator: equals
+        expected: '2'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX231201450100
+        operator: greaterThan
+        expected: '60'
+      - targetId: dietary_intake_doughnuts_unit
+        operator: equals
+        expected: '3'
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_doughtnuts_confirmation
+        originalQuestion: '46. You said (DISPLAY NUMBER FROM Q45) times per (DISPLAY UNIT FROM Q45). Is
+          that correct?'
+        branchingLogic: ([dietary_intake_doughnuts]>1 AND [dietary_intake_doughnuts_unit]=1) OR ([dietary_intake_doughnuts]>14
+          AND [dietary_intake_doughnuts_unit]=2) OR ([dietary_intake_doughnuts]>60 AND [dietary_intake_doughnuts_unit]=3)
+        fieldNote: PX231201
+  - id: dietary_intake_sweets
+    fieldType: text
+    question: "47.\t(During the past month), how often did {you/SP} eat cookies, cake, pie or brownies?\
+      \ Do not include sugar-free kinds. (You can tell me per day, per week or per month.)\n\nINTERVIEWER\
+      \ INSTRUCTIONS:\nINCLUDE: LOW-FAT KINDS, TWINKIES AND HOSTESS CUPCAKES.\nDO NOT INCLUDE: ICE CREAM\
+      \ AND OTHER FROZEN DESSERTS OR CANDY."
+    inputType: number
+    validators:
+    - type: number
+    - type: numberBetween
+      params:
+      - 0.0
+      - 1.7976931348623157e+308
+      message: Enter a number greater than or equal to 0.
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_sweets
+        originalQuestion: "47.\t(During the past month), how often did {you/SP} eat cookies, cake, pie\
+          \ or brownies? Do not include sugar-free kinds. (You can tell me per day, per week or per month.)\r\
+          \r\n\r\r\nINTERVIEWER INSTRUCTIONS:\r\r\nINCLUDE: LOW-FAT KINDS, TWINKIES AND HOSTESS CUPCAKES.\r\
+          \r\nDO NOT INCLUDE: ICE CREAM AND OTHER FROZEN DESSERTS OR CANDY."
+        fieldNote: PX231201
+  - id: dietary_intake_sweets_encoded
+    fieldType: radio
+    question: '(During the past month), how often did {you/SP} eat cookies, cake, pie or brownies? Do
+      not include sugar-free kinds. (You can tell me per day, per week or per month.)
+
+
+      INTERVIEWER INSTRUCTIONS:
+
+      INCLUDE: LOW-FAT KINDS, TWINKIES AND HOSTESS CUPCAKES.
+
+      DO NOT INCLUDE: ICE CREAM AND OTHER FROZEN DESSERTS OR CANDY.'
+    options:
+    - id: '0'
+      value: Never
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_sweets_encoded
+        originalQuestion: "(During the past month), how often did {you/SP} eat cookies, cake, pie or brownies?\
+          \ Do not include sugar-free kinds. (You can tell me per day, per week or per month.)\r\r\n\r\
+          \r\nINTERVIEWER INSTRUCTIONS:\r\r\nINCLUDE: LOW-FAT KINDS, TWINKIES AND HOSTESS CUPCAKES.\r\r\
+          \nDO NOT INCLUDE: ICE CREAM AND OTHER FROZEN DESSERTS OR CANDY."
+        fieldNote: PX231201
+  - id: dietary_intake_sweets_unit
+    fieldType: radio
+    question: Is that in days, weeks, or months?
+    options:
+    - id: '1'
+      value: Days
+    - id: '2'
+      value: Weeks
+    - id: '3'
+      value: Months
+    - id: '7'
+      value: Refused
+    - id: '9'
+      value: Don't know
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_sweets_unit
+        originalQuestion: Is that in days, weeks, or months?
+        fieldNote: PX231201
+  - id: dietary_intake_sweets_confirmation
+    fieldType: radio
+    question: '48. You said (DISPLAY NUMBER FROM Q47) times per (DISPLAY UNIT FROM Q47). Is that correct?'
+    options:
+    - id: '1'
+      value: 'Yes'
+    - id: '2'
+      value: No (Return to Q47)
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_sweets
+        operator: greaterThan
+        expected: '1'
+      - targetId: dietary_intake_sweets_unit
+        operator: equals
+        expected: '1'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_sweets
+        operator: greaterThan
+        expected: '14'
+      - targetId: dietary_intake_sweets_unit
+        operator: equals
+        expected: '2'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_sweets
+        operator: greaterThan
+        expected: '60'
+      - targetId: dietary_intake_sweets_unit
+        operator: equals
+        expected: '3'
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_sweets_confirmation
+        originalQuestion: '48. You said (DISPLAY NUMBER FROM Q47) times per (DISPLAY UNIT FROM Q47). Is
+          that correct?'
+        branchingLogic: ([dietary_intake_sweets]>1 AND [dietary_intake_sweets_unit]=1) OR ([dietary_intake_sweets]>14
+          AND [dietary_intake_sweets_unit]=2) OR ([dietary_intake_sweets]>60 AND [dietary_intake_sweets_unit]=3)
+        fieldNote: PX231201
+  - id: dietary_intake_icecream
+    fieldType: text
+    question: "49.\t(During the past month), how often did {you/SP} eat ice cream or other frozen desserts?\
+      \ Do not include sugar-free kinds. (You can tell me per day, per week or per month.)\n\nINTERVIEWER\
+      \ INSTRUCTIONS:\nINCLUDE: LOW-FAT KINDS. ALSO INCLUDE FROZEN YOGURT AND SHERBET.\nDO NOT INCLUDE:\
+      \ NON-DAIRY FROZEN DESSERTS, SUCH AS SORBET, SNO-CONES."
+    inputType: number
+    validators:
+    - type: number
+    - type: numberBetween
+      params:
+      - 0.0
+      - 1.7976931348623157e+308
+      message: Enter a number greater than or equal to 0.
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_icecream
+        originalQuestion: "49.\t(During the past month), how often did {you/SP} eat ice cream or other\
+          \ frozen desserts? Do not include sugar-free kinds. (You can tell me per day, per week or per\
+          \ month.)\r\r\n\r\r\nINTERVIEWER INSTRUCTIONS:\r\r\nINCLUDE: LOW-FAT KINDS. ALSO INCLUDE FROZEN\
+          \ YOGURT AND SHERBET.\r\r\nDO NOT INCLUDE: NON-DAIRY FROZEN DESSERTS, SUCH AS SORBET, SNO-CONES."
+        fieldNote: PX231201
+  - id: dietary_intake_icecream_encoded
+    fieldType: radio
+    question: '(During the past month), how often did {you/SP} eat ice cream or other frozen desserts?
+      Do not include sugar-free kinds. (You can tell me per day, per week or per month.)
+
+
+      INTERVIEWER INSTRUCTIONS:
+
+      INCLUDE: LOW-FAT KINDS. ALSO INCLUDE FROZEN YOGURT AND SHERBET.
+
+      DO NOT INCLUDE: NON-DAIRY FROZEN DESSERTS, SUCH AS SORBET, SNO-CONES.'
+    options:
+    - id: '0'
+      value: Never
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_icecream_encoded
+        originalQuestion: "(During the past month), how often did {you/SP} eat ice cream or other frozen\
+          \ desserts? Do not include sugar-free kinds. (You can tell me per day, per week or per month.)\r\
+          \r\n\r\r\nINTERVIEWER INSTRUCTIONS:\r\r\nINCLUDE: LOW-FAT KINDS. ALSO INCLUDE FROZEN YOGURT\
+          \ AND SHERBET.\r\r\nDO NOT INCLUDE: NON-DAIRY FROZEN DESSERTS, SUCH AS SORBET, SNO-CONES."
+        fieldNote: PX231201
+  - id: dietary_intake_icecream_unit
+    fieldType: radio
+    question: Is that in days, weeks, or months?
+    options:
+    - id: '1'
+      value: Days
+    - id: '2'
+      value: Weeks
+    - id: '3'
+      value: Months
+    - id: '7'
+      value: Refused
+    - id: '9'
+      value: Don't know
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_icecream_unit
+        originalQuestion: Is that in days, weeks, or months?
+        fieldNote: PX231201
+  - id: dietary_intake_icecream_confirmation
+    fieldType: radio
+    question: '50. You said (DISPLAY NUMBER FROM Q49) times per (DISPLAY UNIT FROM Q49). Is that correct?'
+    options:
+    - id: '1'
+      value: 'Yes'
+    - id: '2'
+      value: No (Return to Q49)
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_icecream
+        operator: greaterThan
+        expected: '1'
+      - targetId: dietary_intake_icecream_unit
+        operator: equals
+        expected: '1'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_icecream
+        operator: greaterThan
+        expected: '14'
+      - targetId: dietary_intake_icecream_unit
+        operator: equals
+        expected: '2'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: dietary_intake_icecream
+        operator: greaterThan
+        expected: '60'
+      - targetId: dietary_intake_icecream_unit
+        operator: equals
+        expected: '3'
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_icecream_confirmation
+        originalQuestion: '50. You said (DISPLAY NUMBER FROM Q49) times per (DISPLAY UNIT FROM Q49). Is
+          that correct?'
+        branchingLogic: ([dietary_intake_icecream]>1 AND [dietary_intake_icecream_unit]=1) OR ([dietary_intake_icecream]>14
+          AND [dietary_intake_icecream_unit]=2) OR ([dietary_intake_icecream]>60 AND [dietary_intake_icecream_unit]=3)
+        fieldNote: PX231201
+  - id: PX231201510100
+    fieldType: text
+    question: "51.\t(During the past month), how often did {you/SP} eat popcorn? (You can tell me per\
+      \ day, per week or per month.)\n\nINTERVIEWER INSTRUCTIONS:\nINCLUDE: LOW-FAT POPCORN."
+    inputType: number
+    validators:
+    - type: number
+    - type: numberBetween
+      params:
+      - 0.0
+      - 1.7976931348623157e+308
+      message: Enter a number greater than or equal to 0.
+    _sourceData:
+      phenx:
+        variableId: PX231201510100
+        variableIdSource: source.json variableIds
+        redcapName: dietary_intake_popcorn
+        originalQuestion: "51.\t(During the past month), how often did {you/SP} eat popcorn? (You can\
+          \ tell me per day, per week or per month.)\r\r\n\r\r\nINTERVIEWER INSTRUCTIONS:\r\r\nINCLUDE:\
+          \ LOW-FAT POPCORN."
+        fieldNote: PX231201
+  - id: PX231201510300
+    fieldType: radio
+    question: '(During the past month), how often did {you/SP} eat popcorn? (You can tell me per day,
+      per week or per month.)
+
+
+      INTERVIEWER INSTRUCTIONS:
+
+      INCLUDE: LOW-FAT POPCORN.'
+    options:
+    - id: '0'
+      value: Never
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    _sourceData:
+      phenx:
+        variableId: PX231201510300
+        variableIdSource: source.json variableIds
+        redcapName: dietary_intake_popcorn_encoded
+        originalQuestion: "(During the past month), how often did {you/SP} eat popcorn? (You can tell\
+          \ me per day, per week or per month.)\r\r\n\r\r\nINTERVIEWER INSTRUCTIONS:\r\r\nINCLUDE: LOW-FAT\
+          \ POPCORN."
+        fieldNote: PX231201
+  - id: dietary_intake_popcorn_unit
+    fieldType: radio
+    question: Is that in days, weeks, or months?
+    options:
+    - id: '1'
+      value: Days
+    - id: '2'
+      value: Weeks
+    - id: '3'
+      value: Months
+    - id: '7'
+      value: Refused
+    - id: '9'
+      value: Don't know
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_popcorn_unit
+        originalQuestion: Is that in days, weeks, or months?
+        fieldNote: PX231201
+  - id: dietary_intake_popcorn_confirmation
+    fieldType: radio
+    question: '52. You said (DISPLAY NUMBER FROM Q51) times per (DISPLAY UNIT FROM Q51). Is that correct?'
+    options:
+    - id: '1'
+      value: 'Yes'
+    - id: '2'
+      value: No (Return to Q51)
+    - id: '777'
+      value: Refused
+    - id: '999'
+      value: Don't know
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX231201510100
+        operator: greaterThan
+        expected: '1'
+      - targetId: dietary_intake_popcorn_unit
+        operator: equals
+        expected: '1'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX231201510100
+        operator: greaterThan
+        expected: '14'
+      - targetId: dietary_intake_popcorn_unit
+        operator: equals
+        expected: '2'
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX231201510100
+        operator: greaterThan
+        expected: '60'
+      - targetId: dietary_intake_popcorn_unit
+        operator: equals
+        expected: '3'
+    _sourceData:
+      phenx:
+        redcapName: dietary_intake_popcorn_confirmation
+        originalQuestion: '52. You said (DISPLAY NUMBER FROM Q51) times per (DISPLAY UNIT FROM Q51). Is
+          that correct?'
+        branchingLogic: ([dietary_intake_popcorn]>1 AND [dietary_intake_popcorn_unit]=1) OR ([dietary_intake_popcorn]>14
+          AND [dietary_intake_popcorn_unit]=2) OR ([dietary_intake_popcorn]>60 AND [dietary_intake_popcorn_unit]=3)
+        fieldNote: PX231201

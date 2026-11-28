@@ -17,5 +17,11 @@
   "adaptations": [
     "Converted the English REDCap instrument to native eSheet YAML and omitted the administrative REDCap record ID.",
     "Used the source wording for a respondent answering about their own health, substituting “your” for the interviewer’s self/proxy prompt."
-  ]
+  ],
+  "questionEdits": {
+    "selfreported_health_status_assessment": {
+      "from": "Would you say [fill: your/ALIAS's] health in general is excellent, very good, good, fair, or poor?",
+      "to": "Would you say your health in general is excellent, very good, good, fair, or poor?"
+    }
+  }
 }

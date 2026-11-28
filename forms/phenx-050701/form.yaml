@@ -1,0 +1,406 @@
+id: phenx-050701
+title: Fruits and Vegetables Intake
+description: The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health;
+  official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+_sourceData:
+  phenx:
+    protocolId: '050701'
+    title: Fruits and Vegetables Intake
+    url: https://www.phenxtoolkit.org/protocols/view/50701
+    doi: https://doi.org/10.82568/phenx_toolkit/050701
+    protocolReleaseDate: '2009-10-30'
+    instrument: https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX050701.zip
+    instrumentSha256: e97c09d01dcb6724a89db5b76d6e58b8a1de068ab047b781fff4314ae4926da1
+    retrievedOn: '2026-11-28'
+    originalSource: 'Centers for Disease Control and Prevention, National Center for Health Statistics.
+      (2005). National Health Interview Survey (NHIS): Diet and nutrition questionnaire. Questions NAC.040_00.00
+      (question 1), NAC.070_00.00 (question 2), NAC.090_00.00 (question 3), NAC.100_00.00 (question 4),
+      NAC.110_00.00 (question 5), NAC.120_00.00 (question 6), NAC.130_00.00 (question 7), NAC.131_00.00
+      (question 8), and NAC.132_00.00 (question 9). National Cancer Institute. (2005). Five-factor screener:
+      National Health Interview Survey (NHIS) diet and nutrition. NAC.010-NAC.138.'
+    originalQuestionnaireUrl: https://epi.grants.cancer.gov/diet/screeners/NHIS2005.pdf
+    originalRights: CDC/NCHS identifies the National Health Interview Survey questionnaires as public
+      domain and asks users to cite NCHS.
+    originalRightsUrl: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHIS/2020/srvydesc-508.pdf#page=5
+    license: https://creativecommons.org/licenses/by/4.0/
+    licenseNoticeUrl: https://www.phenxtoolkit.org/resources/download
+    attribution: The Web-based PhenX Toolkit currently receives funding from the National Institutes of
+      Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+    adaptations:
+    - Converted the English REDCap instrument to native eSheet fields and omitted its administrative record
+      ID.
+    loinc:
+    - '62284-5'
+    variableIds:
+      pxt50701_fruit_juice_frequency: PX050701010000
+      pxt50701_fruit_frequency: PX050701020000
+      pxt50701_salad_frequency: PX050701030000
+      pxt50701_french_fries_frequency: PX050701040000
+      pxt50701_white_potato_frequency: PX050701050000
+      pxt50701_bean_frequency: PX050701060000
+      pxt50701_other_vegetable_frequency: PX050701070000
+      pxt50701_tomato_sauce_frequency: PX050701080000
+      pxt50701_salsa_frequency: PX050701090000
+  redcap:
+    administrativeRecord: phenx_fruits_and_vegetables_intake_record_id
+pages:
+- id: survey
+  fields:
+  - id: instructions_introduction
+    fieldType: display
+    content: 'These questions are about the different kinds of foods you ate or drank during the PAST
+      MONTH, that is, the past 30 days. When answering, please include meals and snacks eaten at home,
+      at work or school, in restaurants, and anyplace else.
+
+
+      *Read text if the respondent needs further clarification about the information requested.'
+    _sourceData:
+      phenx:
+        redcapName: instructions_introduction
+        originalQuestion: "These questions are about the different kinds of foods you ate or drank during\
+          \ the PAST MONTH, that is, the past 30 days. When answering, please include meals and snacks\
+          \ eaten at home, at work or school, in restaurants, and anyplace else.\r\r\n\r\r\n*Read text\
+          \ if the respondent needs further clarification about the information requested."
+        fieldNote: PX050701
+  - id: PX050701010000
+    fieldType: radio
+    question: 'During the past month, how often did you drink 100% FRUIT JUICE, such as orange, mango,
+      apple, and grape juices? Do NOT count fruit drinks.  *Read if necessary: INCLUDE only 100% pure
+      juices. Do NOT include fruit drinks with added sugar, like Kool-Aid®, Hi-C®, lemonade, cranberry
+      cocktail, Gatorade®, Tampico®, and Sunny Delight®.'
+    options:
+    - id: '00'
+      value: Never
+    - id: '01'
+      value: '1-3 times last month'
+    - id: '02'
+      value: '1-2 times per week'
+    - id: '03'
+      value: '3-4 times per week'
+    - id: '04'
+      value: '5-6 times per week'
+    - id: '05'
+      value: '1 time per day'
+    - id: '06'
+      value: '2 times per day'
+    - id: '07'
+      value: '3 times per day'
+    - id: '08'
+      value: '4 times per day'
+    - id: '09'
+      value: '5 or more times per day'
+    - id: '97'
+      value: Refused
+    - id: '99'
+      value: Don't know
+    _sourceData:
+      phenx:
+        variableId: PX050701010000
+        variableIdSource: source.json variableIds
+        redcapName: pxt50701_fruit_juice_frequency
+        originalQuestion: 'During the past month, how often did you drink 100% FRUIT JUICE, such as orange,
+          mango, apple, and grape juices? Do NOT count fruit drinks.  *Read if necessary: INCLUDE only
+          100% pure juices. Do NOT include fruit drinks with added sugar, like Kool-Aid®, Hi-C®, lemonade,
+          cranberry cocktail, Gatorade®, Tampico®, and Sunny Delight®.'
+        fieldNote: PX050701
+  - id: PX050701020000
+    fieldType: radio
+    question: 'During the past month... How often did you eat FRUIT? COUNT fresh, frozen, or canned fruit.
+      Do NOT count juices.  *Read if necessary: Include fruits such as apples, bananas, applesauce, melon,
+      berries, fruit salad, mangos, papayas, oranges, and grapes.'
+    options:
+    - id: '00'
+      value: Never
+    - id: '01'
+      value: '1-3 times last month'
+    - id: '02'
+      value: '1-2 times per week'
+    - id: '03'
+      value: '3-4 times per week'
+    - id: '04'
+      value: '5-6 times per week'
+    - id: '05'
+      value: '1 time per day'
+    - id: '06'
+      value: '2 times per day'
+    - id: '07'
+      value: '3 times per day'
+    - id: '08'
+      value: '4 times per day'
+    - id: '09'
+      value: '5 or more times per day'
+    - id: '97'
+      value: Refused
+    - id: '99'
+      value: Don't know
+    _sourceData:
+      phenx:
+        variableId: PX050701020000
+        variableIdSource: source.json variableIds
+        redcapName: pxt50701_fruit_frequency
+        originalQuestion: 'During the past month... How often did you eat FRUIT? COUNT fresh, frozen,
+          or canned fruit. Do NOT count juices.  *Read if necessary: Include fruits such as apples, bananas,
+          applesauce, melon, berries, fruit salad, mangos, papayas, oranges, and grapes.'
+        fieldNote: PX050701
+  - id: PX050701030000
+    fieldType: radio
+    question: 'During the past month, how often did you eat a green leafy or lettuce SALAD, with or without
+      other vegetables?  *Read if necessary: INCLUDE spinach salads'
+    options:
+    - id: '00'
+      value: Never
+    - id: '01'
+      value: '1-3 times last month'
+    - id: '02'
+      value: '1-2 times per week'
+    - id: '03'
+      value: '3-4 times per week'
+    - id: '04'
+      value: '5-6 times per week'
+    - id: '05'
+      value: '1 time per day'
+    - id: '06'
+      value: '2 times per day'
+    - id: '07'
+      value: '3 times per day'
+    - id: '08'
+      value: '4 times per day'
+    - id: '09'
+      value: '5 or more times per day'
+    - id: '97'
+      value: Refused
+    - id: '99'
+      value: Don't know
+    _sourceData:
+      phenx:
+        variableId: PX050701030000
+        variableIdSource: source.json variableIds
+        redcapName: pxt50701_salad_frequency
+        originalQuestion: 'During the past month, how often did you eat a green leafy or lettuce SALAD,
+          with or without other vegetables?  *Read if necessary: INCLUDE spinach salads'
+        fieldNote: PX050701
+  - id: PX050701040000
+    fieldType: radio
+    question: During the past month... How often did you eat FRENCH FRIES, home fries, or hash brown potatoes?
+    options:
+    - id: '00'
+      value: Never
+    - id: '01'
+      value: '1-3 times last month'
+    - id: '02'
+      value: '1-2 times per week'
+    - id: '03'
+      value: '3-4 times per week'
+    - id: '04'
+      value: '5-6 times per week'
+    - id: '05'
+      value: '1 time per day'
+    - id: '06'
+      value: '2 times per day'
+    - id: '07'
+      value: '3 times per day'
+    - id: '08'
+      value: '4 times per day'
+    - id: '09'
+      value: '5 or more times per day'
+    - id: '97'
+      value: Refused
+    - id: '99'
+      value: Don't know
+    _sourceData:
+      phenx:
+        variableId: PX050701040000
+        variableIdSource: source.json variableIds
+        redcapName: pxt50701_french_fries_frequency
+        originalQuestion: During the past month... How often did you eat FRENCH FRIES, home fries, or
+          hash brown potatoes?
+        fieldNote: PX050701
+  - id: PX050701050000
+    fieldType: radio
+    question: 'During the past month... How often did you eat other WHITE POTATOES? COUNT baked potatoes,
+      boiled potatoes, mashed potatoes, and potato salad.  *Read if necessary: Do NOT include yams or
+      sweet potatoes. INCLUDE red-skinned and Yukon Gold potatoes.'
+    options:
+    - id: '00'
+      value: Never
+    - id: '01'
+      value: '1-3 times last month'
+    - id: '02'
+      value: '1-2 times per week'
+    - id: '03'
+      value: '3-4 times per week'
+    - id: '04'
+      value: '5-6 times per week'
+    - id: '05'
+      value: '1 time per day'
+    - id: '06'
+      value: '2 times per day'
+    - id: '07'
+      value: '3 times per day'
+    - id: '08'
+      value: '4 times per day'
+    - id: '09'
+      value: '5 or more times per day'
+    - id: '97'
+      value: Refused
+    - id: '99'
+      value: Don't know
+    _sourceData:
+      phenx:
+        variableId: PX050701050000
+        variableIdSource: source.json variableIds
+        redcapName: pxt50701_white_potato_frequency
+        originalQuestion: 'During the past month... How often did you eat other WHITE POTATOES? COUNT
+          baked potatoes, boiled potatoes, mashed potatoes, and potato salad.  *Read if necessary: Do
+          NOT include yams or sweet potatoes. INCLUDE red-skinned and Yukon Gold potatoes.'
+        fieldNote: PX050701
+  - id: PX050701060000
+    fieldType: radio
+    question: During the past month... How often did you eat COOKED DRIED BEANS, such as refried beans,
+      baked beans, bean soup, and pork and beans? Do NOT include green beans.
+    options:
+    - id: '00'
+      value: Never
+    - id: '01'
+      value: '1-3 times last month'
+    - id: '02'
+      value: '1-2 times per week'
+    - id: '03'
+      value: '3-4 times per week'
+    - id: '04'
+      value: '5-6 times per week'
+    - id: '05'
+      value: '1 time per day'
+    - id: '06'
+      value: '2 times per day'
+    - id: '07'
+      value: '3 times per day'
+    - id: '08'
+      value: '4 times per day'
+    - id: '09'
+      value: '5 or more times per day'
+    - id: '97'
+      value: Refused
+    - id: '99'
+      value: Don't know
+    _sourceData:
+      phenx:
+        variableId: PX050701060000
+        variableIdSource: source.json variableIds
+        redcapName: pxt50701_bean_frequency
+        originalQuestion: During the past month... How often did you eat COOKED DRIED BEANS, such as refried
+          beans, baked beans, bean soup, and pork and beans? Do NOT include green beans.
+        fieldNote: PX050701
+  - id: PX050701070000
+    fieldType: radio
+    question: 'During the past month... Not counting what you just told me about (lettuce salads, white
+      potatoes, cooked dried beans), and not counting rice, how often did you eat OTHER VEGETABLES?  *Read
+      if necessary: Examples of other vegetables include tomatoes, string beans, carrots, corn, sweet
+      potatoes, cabbage, bean sprouts, collard greens, and broccoli.'
+    options:
+    - id: '00'
+      value: Never
+    - id: '01'
+      value: '1-3 times last month'
+    - id: '02'
+      value: '1-2 times per week'
+    - id: '03'
+      value: '3-4 times per week'
+    - id: '04'
+      value: '5-6 times per week'
+    - id: '05'
+      value: '1 time per day'
+    - id: '06'
+      value: '2 times per day'
+    - id: '07'
+      value: '3 times per day'
+    - id: '08'
+      value: '4 times per day'
+    - id: '09'
+      value: '5 or more times per day'
+    - id: '97'
+      value: Refused
+    - id: '99'
+      value: Don't know
+    _sourceData:
+      phenx:
+        variableId: PX050701070000
+        variableIdSource: source.json variableIds
+        redcapName: pxt50701_other_vegetable_frequency
+        originalQuestion: 'During the past month... Not counting what you just told me about (lettuce
+          salads, white potatoes, cooked dried beans), and not counting rice, how often did you eat OTHER
+          VEGETABLES?  *Read if necessary: Examples of other vegetables include tomatoes, string beans,
+          carrots, corn, sweet potatoes, cabbage, bean sprouts, collard greens, and broccoli.'
+        fieldNote: PX050701
+  - id: PX050701080000
+    fieldType: radio
+    question: During the past month... How often did you have TOMATO SAUCES such as spaghetti sauce or
+      pizza with tomato sauce?
+    options:
+    - id: '00'
+      value: Never
+    - id: '01'
+      value: '1-3 times last month'
+    - id: '02'
+      value: '1-2 times per week'
+    - id: '03'
+      value: '3-4 times per week'
+    - id: '04'
+      value: '5-6 times per week'
+    - id: '05'
+      value: '1 time per day'
+    - id: '06'
+      value: '2 times per day'
+    - id: '07'
+      value: '3 times per day'
+    - id: '08'
+      value: '4 times per day'
+    - id: '09'
+      value: '5 or more times per day'
+    - id: '97'
+      value: Refused
+    - id: '99'
+      value: Don't know
+    _sourceData:
+      phenx:
+        variableId: PX050701080000
+        variableIdSource: source.json variableIds
+        redcapName: pxt50701_tomato_sauce_frequency
+        originalQuestion: During the past month... How often did you have TOMATO SAUCES such as spaghetti
+          sauce or pizza with tomato sauce?
+        fieldNote: PX050701
+  - id: PX050701090000
+    fieldType: radio
+    question: During the past month... How often did you have SALSA?
+    options:
+    - id: '00'
+      value: Never
+    - id: '01'
+      value: '1-3 times last month'
+    - id: '02'
+      value: '1-2 times per week'
+    - id: '03'
+      value: '3-4 times per week'
+    - id: '04'
+      value: '5-6 times per week'
+    - id: '05'
+      value: '1 time per day'
+    - id: '06'
+      value: '2 times per day'
+    - id: '07'
+      value: '3 times per day'
+    - id: '08'
+      value: '4 times per day'
+    - id: '09'
+      value: '5 or more times per day'
+    - id: '97'
+      value: Refused
+    - id: '99'
+      value: Don't know
+    _sourceData:
+      phenx:
+        variableId: PX050701090000
+        variableIdSource: source.json variableIds
+        redcapName: pxt50701_salsa_frequency
+        originalQuestion: During the past month... How often did you have SALSA?
+        fieldNote: PX050701

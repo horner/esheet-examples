@@ -1,0 +1,192 @@
+id: phenx-020203
+title: Birth Weight - Proxy Reported Birth Weight
+description: The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health;
+  official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+_sourceData:
+  phenx:
+    protocolId: '020203'
+    title: Birth Weight - Proxy Reported Birth Weight
+    url: https://www.phenxtoolkit.org/protocols/view/20203
+    doi: https://doi.org/10.82568/phenx_toolkit/020203
+    protocolReleaseDate: '2009-03-27'
+    instrument: https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX020203.zip
+    instrumentSha256: '59e71ea6ea02b6c58b6f1076aee209575d1ee2cc3833a0c825dd553d4b9b53f9'
+    retrievedOn: '2026-11-28'
+    originalSource: 'Centers for Disease Control and Prevention, National Center for Health Statistics.
+      (2005-2006). National Health and Nutrition Examination Survey Questionnaire. Hyattsville, MD: U.S.
+      Department of Health and Human Services, Centers for Disease Control and Prevention. Questions ECQ.071,
+      ECQ.080, and ECQ.090. Centers for Disease Control and Prevention, National Center for Health Statistics.
+      (2005-2006). National Health and Nutrition Examination Survey III Early Childhood Questionnaire.
+      Hyattsville, MD: U.S. Department of Health and Human Services, Centers for Disease Control and Prevention.'
+    originalQuestionnaireUrl: https://wwwn.cdc.gov/nchs/nhanes/
+    originalRights: NCHS identifies federal agency materials as generally in the public domain and provides
+      a citation for NHANES survey questions. This example uses the CDC/NCHS items identified in the protocol
+      source.
+    originalRightsUrl: https://wwwn.cdc.gov/Nchs/Nhanes/Nhanescitation.Aspx
+    license: https://creativecommons.org/licenses/by/4.0/
+    licenseNoticeUrl: https://www.phenxtoolkit.org/resources/download
+    attribution: The Web-based PhenX Toolkit currently receives funding from the National Institutes of
+      Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+    adaptations:
+    - Converted the English REDCap instrument to native eSheet fields and omitted its administrative record
+      ID.
+    loinc:
+    - '56056-5'
+    hpo:
+    - HP:0004325
+    variableIds:
+      proxy_report_birthwt_g: PX020203010100
+      proxy_reported_birthweight_pounds: PX020203010200
+      proxy_reported_birthweight_ounces: PX020203010300
+      proxy_reported_birthweight_2500g: PX020203020000
+      proxy_reported_birthweight_4100g: PX020203030000
+  redcap:
+    administrativeRecord: phenx_proxyreported_birth_weight_record_id
+pages:
+- id: survey
+  fields:
+  - id: proxy_birthwt_gram
+    fieldType: radio
+    question: How much did participant weigh at birth? ENTER WEIGHT IN GRAMS OR POUNDS AND OUNCES
+    options:
+    - id: '1'
+      value: Grams
+    - id: '2'
+      value: Pounds and ounces
+    - id: '3'
+      value: Unknown
+    _sourceData:
+      phenx:
+        redcapName: proxy_birthwt_gram
+        originalQuestion: How much did participant weigh at birth? ENTER WEIGHT IN GRAMS OR POUNDS AND
+          OUNCES
+        fieldNote: PX020203
+  - id: PX020203010100
+    fieldType: text
+    question: How much did {you/[participant]} weigh at birth in grams?
+    inputType: number
+    validators:
+    - type: number
+    - type: numberBetween
+      params:
+      - 1.0
+      - 4000.0
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: proxy_birthwt_gram
+        operator: equals
+        expected: '1'
+    _sourceData:
+      phenx:
+        variableId: PX020203010100
+        variableIdSource: source.json variableIds
+        redcapName: proxy_report_birthwt_g
+        originalQuestion: How much did {you/[participant]} weigh at birth in grams?
+        branchingLogic: '[proxy_birthwt_gram] = ''1'''
+        fieldNote: PX020203
+  - id: PX020203010200
+    fieldType: text
+    question: How much did {you/[participant]} weigh at birth in pounds?
+    inputType: number
+    validators:
+    - type: number
+    - type: numberBetween
+      params:
+      - 1.0
+      - 20.0
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: proxy_birthwt_gram
+        operator: equals
+        expected: '2'
+    _sourceData:
+      phenx:
+        variableId: PX020203010200
+        variableIdSource: source.json variableIds
+        redcapName: proxy_reported_birthweight_pounds
+        originalQuestion: How much did {you/[participant]} weigh at birth in pounds?
+        branchingLogic: '[proxy_birthwt_gram] = ''2'''
+        fieldNote: PX020203
+  - id: PX020203010300
+    fieldType: text
+    question: How much did {you/[participant]} weigh at birth in ounces?
+    inputType: number
+    validators:
+    - type: number
+    - type: numberBetween
+      params:
+      - 0.0
+      - 15.0
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: proxy_birthwt_gram
+        operator: equals
+        expected: '2'
+    _sourceData:
+      phenx:
+        variableId: PX020203010300
+        variableIdSource: source.json variableIds
+        redcapName: proxy_reported_birthweight_ounces
+        originalQuestion: How much did {you/[participant]} weigh at birth in ounces?
+        branchingLogic: '[proxy_birthwt_gram] = ''2'''
+        fieldNote: PX020203
+  - id: PX020203020000
+    fieldType: radio
+    question: Did {you/[participant]} weigh ...?
+    options:
+    - id: '1'
+      value: More than 5 1/2 pounds (2500 g)
+    - id: '2'
+      value: Less than 5 1/2 pounds (2500 g)
+    - id: '7'
+      value: Refused
+    - id: '9'
+      value: Don't know
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: proxy_birthwt_gram
+        operator: equals
+        expected: '3'
+    _sourceData:
+      phenx:
+        variableId: PX020203020000
+        variableIdSource: source.json variableIds
+        redcapName: proxy_reported_birthweight_2500g
+        originalQuestion: Did {you/[participant]} weigh ...?
+        branchingLogic: '[proxy_birthwt_gram] = ''3'''
+        fieldNote: PX020203
+  - id: PX020203030000
+    fieldType: radio
+    question: Did {you/[participant]} weigh ...?
+    options:
+    - id: '1'
+      value: More than 9 pounds (4100 g)
+    - id: '2'
+      value: Less than 9 pounds (4100 g)
+    - id: '7'
+      value: Refused
+    - id: '9'
+      value: Don't know
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: proxy_birthwt_gram
+        operator: equals
+        expected: '3'
+    _sourceData:
+      phenx:
+        variableId: PX020203030000
+        variableIdSource: source.json variableIds
+        redcapName: proxy_reported_birthweight_4100g
+        originalQuestion: Did {you/[participant]} weigh ...?
+        branchingLogic: '[proxy_birthwt_gram] = ''3'''
+        fieldNote: PX020203

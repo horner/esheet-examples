@@ -1,0 +1,161 @@
+id: phenx-010401
+title: Birthplace of Grandparents
+description: The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health;
+  official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+_sourceData:
+  phenx:
+    protocolId: '010401'
+    title: Birthplace of Grandparents
+    url: https://www.phenxtoolkit.org/protocols/view/10401
+    doi: https://doi.org/10.82568/phenx_toolkit/010401
+    protocolReleaseDate: '2009-02-06'
+    instrument: https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX010401.zip
+    instrumentSha256: a6f6f0935f83f3bd9cdcf06dbd155f845d1404ed9b25b80971a18fb1d652278f
+    retrievedOn: '2026-11-28'
+    originalSource: 'U.S. Census Bureau. (2008). American Community Survey (ACS), 2008. Washington, DC:
+      Author. Question number: Person 1, #7.'
+    originalQuestionnaireUrl: https://www2.census.gov/programs-surveys/acs/methodology/questionnaires/2008/quest08.pdf
+    originalRights: The underlying item was published by the U.S. Census Bureau as author of the 2008
+      American Community Survey. U.S. government works are public domain in the United States under 17
+      USC 105.
+    originalRightsUrl: https://www.govinfo.gov/link/uscode/17/105
+    license: https://creativecommons.org/licenses/by/4.0/
+    licenseNoticeUrl: https://www.phenxtoolkit.org/resources/download
+    attribution: The Web-based PhenX Toolkit currently receives funding from the National Institutes of
+      Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+    adaptations:
+    - Converted the English REDCap instrument to native eSheet fields and omitted its administrative record
+      ID.
+    - Kept the REDCap option identifiers beginning with UNDEFINED_CODE verbatim. These identifiers distinguish
+      labeled choices within each field.
+    loinc:
+    - '63050-9'
+  redcap:
+    administrativeRecord: phenx_birthplace_of_grandparents_record_id
+pages:
+- id: survey
+  fields:
+  - id: PX010401010000
+    fieldType: radio
+    question: Where was your mother's mother born?
+    options:
+    - id: UNDEFINED_CODE
+      value: In the United States
+    - id: UNDEFINED_CODE_1
+      value: Outside the United States
+    - id: UNDEFINED_CODE_2
+      value: Don't know
+    _sourceData:
+      phenx:
+        variableId: PX010401010000
+        redcapName: maternal_grandmother_birthplace
+        originalQuestion: Where was your mother's mother born?
+        sourcePlaceholderCodes:
+        - UNDEFINED_CODE
+        - UNDEFINED_CODE_1
+        - UNDEFINED_CODE_2
+  - id: PX010401020000
+    fieldType: text
+    question: Where was your mother's mother born?  In the United States - Print name of state  Outside
+      the United States - Print U.S. Territory (e.g., Puerto Rico, U.S. Virgin Islands, Guam) or name
+      of foreign country etc.
+    _sourceData:
+      phenx:
+        variableId: PX010401020000
+        redcapName: maternal_grandmother_birthplace_location
+        originalQuestion: Where was your mother's mother born?  In the United States - Print name of state  Outside
+          the United States - Print U.S. Territory (e.g., Puerto Rico, U.S. Virgin Islands, Guam) or name
+          of foreign country etc.
+  - id: PX010401030000
+    fieldType: radio
+    question: Where was your mother's father born?
+    options:
+    - id: UNDEFINED_CODE
+      value: In the United States
+    - id: UNDEFINED_CODE_1
+      value: Outside the United States
+    - id: UNDEFINED_CODE_2
+      value: Don't know
+    _sourceData:
+      phenx:
+        variableId: PX010401030000
+        redcapName: maternal_grandfather_birthplace
+        originalQuestion: Where was your mother's father born?
+        sourcePlaceholderCodes:
+        - UNDEFINED_CODE
+        - UNDEFINED_CODE_1
+        - UNDEFINED_CODE_2
+  - id: PX010401040000
+    fieldType: text
+    question: Where was your mother's father born?  In the United States - Print name of state  Outside
+      the United States - Print U.S. Territory (e.g., Puerto Rico, U.S. Virgin Islands, Guam) or name
+      of foreign country etc.
+    _sourceData:
+      phenx:
+        variableId: PX010401040000
+        redcapName: maternal_grandfather_birthplace_location
+        originalQuestion: Where was your mother's father born?  In the United States - Print name of state  Outside
+          the United States - Print U.S. Territory (e.g., Puerto Rico, U.S. Virgin Islands, Guam) or name
+          of foreign country etc.
+  - id: PX010401050000
+    fieldType: radio
+    question: Where was your father's mother born?
+    options:
+    - id: UNDEFINED_CODE
+      value: In the United States
+    - id: UNDEFINED_CODE_1
+      value: Outside the United States
+    - id: UNDEFINED_CODE_2
+      value: Don't know
+    _sourceData:
+      phenx:
+        variableId: PX010401050000
+        redcapName: paternal_grandmother_birthplace
+        originalQuestion: Where was your father's mother born?
+        sourcePlaceholderCodes:
+        - UNDEFINED_CODE
+        - UNDEFINED_CODE_1
+        - UNDEFINED_CODE_2
+  - id: PX010401060000
+    fieldType: text
+    question: Where was your father's mother born?  In the United States - Print name of state  Outside
+      the United States - Print U.S. Territory (e.g., Puerto Rico, U.S. Virgin Islands, Guam) or name
+      of foreign country etc.
+    _sourceData:
+      phenx:
+        variableId: PX010401060000
+        redcapName: paternal_grandmother_birthplace_location
+        originalQuestion: Where was your father's mother born?  In the United States - Print name of state  Outside
+          the United States - Print U.S. Territory (e.g., Puerto Rico, U.S. Virgin Islands, Guam) or name
+          of foreign country etc.
+  - id: PX010401070000
+    fieldType: radio
+    question: Where was your father's father born?
+    options:
+    - id: UNDEFINED_CODE
+      value: In the United States
+    - id: UNDEFINED_CODE_1
+      value: Outside the United States
+    - id: UNDEFINED_CODE_2
+      value: Don't know
+    _sourceData:
+      phenx:
+        variableId: PX010401070000
+        redcapName: paternal_grandfather_birthplace
+        originalQuestion: Where was your father's father born?
+        sourcePlaceholderCodes:
+        - UNDEFINED_CODE
+        - UNDEFINED_CODE_1
+        - UNDEFINED_CODE_2
+  - id: PX010401080000
+    fieldType: text
+    question: Where was your father's father born?  In the United States - Print name of state  Outside
+      the United States - Print U.S. Territory (e.g., Puerto Rico, U.S. Virgin Islands, Guam) or name
+      of foreign country etc.
+    _sourceData:
+      phenx:
+        variableId: PX010401080000
+        redcapName: paternal_grandfather_birthplace_location
+        originalQuestion: Where was your father's father born?  In the United States - Print name of state  Outside
+          the United States - Print U.S. Territory (e.g., Puerto Rico, U.S. Virgin Islands, Guam) or name
+          of foreign country etc.

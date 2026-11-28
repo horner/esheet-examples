@@ -1,0 +1,27 @@
+{
+  "protocolId": "041401",
+  "title": "Rheumatic Fever/Rheumatic Heart Disease",
+  "url": "https://www.phenxtoolkit.org/protocols/view/41401",
+  "doi": "https://doi.org/10.82568/phenx_toolkit/041401",
+  "protocolReleaseDate": "2009-09-09",
+  "instrument": "https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX041401.zip",
+  "instrumentSha256": "856457f3e25ab56355276fb8f79df3c6976ce5c0cb79d5c62caac98a9e5baaa2",
+  "retrievedOn": "2026-11-28",
+  "originalSource": "Centers for Disease Control and Prevention (CDC). National Center for Health Statistics. Health Examination Survey (HES) I–III. Page 39. Questions 62a–62d (source for questions 1–4).",
+  "originalQuestionnaireUrl": "https://www.cdc.gov/nchs/nhanes/",
+  "originalRights": "These Health Examination Survey medical-history questions were published by the U.S. Public Health Service. U.S. government works are public domain in the United States under 17 USC 105.",
+  "originalRightsUrl": "https://www.govinfo.gov/link/uscode/17/105",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseNoticeUrl": "https://www.phenxtoolkit.org/resources/download",
+  "attribution": "The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.",
+  "adaptations": [
+    "Converted the English REDCap instrument to native eSheet fields and omitted its administrative record ID.",
+    "Kept the REDCap option identifiers beginning with UNDEFINED_CODE verbatim. These identifiers distinguish labeled choices within each field."
+  ],
+  "loinc": [
+    "62403-1"
+  ],
+  "hpo": [
+    "HP:0001945"
+  ]
+}

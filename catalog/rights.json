@@ -1,0 +1,199 @@
+{
+  "cdc-brfss": {
+    "protocolIds": [
+      "010903",
+      "100802",
+      "281201"
+    ],
+    "basis": "CDC addresses reproduction of BRFSS questionnaire items in FAQ 14 and requests acknowledgement of the survey as the original source.",
+    "url": "https://www.cdc.gov/brfss/about/brfss_faq.htm"
+  },
+  "cdc-yrbs": {
+    "protocolIds": [
+      "230701"
+    ],
+    "basis": "CDC identifies the English Youth Risk Behavior Survey questionnaires as public domain.",
+    "url": "https://www.cdc.gov/yrbs/faq/"
+  },
+  "census-acs": {
+    "protocolIds": [
+      "010201",
+      "010301",
+      "010401"
+    ],
+    "basis": "The underlying item was published by the U.S. Census Bureau as author of the 2008 American Community Survey. U.S. government works are public domain in the United States under 17 USC 105.",
+    "url": "https://www.govinfo.gov/link/uscode/17/105"
+  },
+  "communities-that-care": {
+    "protocolIds": [
+      "540101",
+      "540301"
+    ],
+    "basis": "PhenX explicitly identifies the original Communities That Care Youth Survey as public domain; the published account of its use corroborates that designation.",
+    "url": "https://www.phenxtoolkit.org/protocols/view/540301",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2851016/"
+  },
+  "coronavirus-anxiety-scale": {
+    "protocolIds": [
+      "960401"
+    ],
+    "basis": "The author specifies public-domain status on the original English Coronavirus Anxiety Scale. Credit Sherman A. Lee and the original publication.",
+    "url": "https://www.phenxtoolkit.org/toolkit_content/PDF/Coronavirus_Anxiety_Scale_CAS.pdf",
+    "sourceUrl": "https://doi.org/10.1080/07481187.2020.1748481"
+  },
+  "hes-medical-history": {
+    "protocolIds": [
+      "041401"
+    ],
+    "basis": "The U.S. Public Health Service published the Health Examination Survey medical history items used in this questionnaire. U.S. government works are in the public domain in the United States under 17 USC 105.",
+    "url": "https://www.govinfo.gov/link/uscode/17/105",
+    "sourceUrl": "https://www.phenxtoolkit.org/protocols/view/41401#tabsource"
+  },
+  "ipaq": {
+    "protocolIds": [
+      "661901"
+    ],
+    "basis": "The International Physical Activity Questionnaire research committee licenses IPAQ under CC BY 4.0, including adaptation.",
+    "url": "https://sites.google.com/view/ipaq/faq"
+  },
+  "nchs-nhanes": {
+    "protocolIds": [
+      "010102",
+      "010802",
+      "011002",
+      "020203",
+      "020707",
+      "020902",
+      "021002",
+      "021402",
+      "021504",
+      "050102",
+      "060702",
+      "081302",
+      "151102",
+      "190201",
+      "200201",
+      "231201",
+      "240603",
+      "250201",
+      "251501",
+      "880901"
+    ],
+    "basis": "NCHS identifies federal agency materials as generally in the public domain and provides a citation for NHANES survey questions. This example uses the CDC/NCHS items identified in the protocol source.",
+    "url": "https://www.cdc.gov/other/agencymaterials.html",
+    "sourceUrl": "https://wwwn.cdc.gov/Nchs/Nhanes/Nhanescitation.Aspx"
+  },
+  "nchs-nhis": {
+    "protocolIds": [
+      "011201",
+      "050202",
+      "050401",
+      "050601",
+      "050701",
+      "080601",
+      "081001",
+      "081501",
+      "270101",
+      "770101"
+    ],
+    "basis": "CDC/NCHS identifies the National Health Interview Survey questionnaires as public domain and asks users to cite NCHS.",
+    "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHIS/2020/srvydesc-508.pdf#page=5"
+  },
+  "nchs-nsfg": {
+    "protocolIds": [
+      "100203",
+      "100204",
+      "100303",
+      "100304",
+      "100502"
+    ],
+    "basis": "The National Center for Health Statistics identifies National Survey of Family Growth questionnaires as public domain and requests source credit. Each protocol cites questions from the 2011–13 or 2013–15 surveys.",
+    "url": "https://www.cdc.gov/nchs/data/nsfg/guidefaqs/NSFG-2022-2023-UsersGuide-revJuly2025.pdf#page=4",
+    "sourceUrl": "https://www.cdc.gov/nchs/nsfg/documentation/index.html"
+  },
+  "nci-fat": {
+    "protocolIds": [
+      "050801"
+    ],
+    "basis": "NCI explicitly identifies its Percentage Energy from Fat Screener as public domain.",
+    "url": "https://epi.grants.cancer.gov/diet/screeners/fat/"
+  },
+  "nci-nhis-five-factor": {
+    "protocolIds": [
+      "051001"
+    ],
+    "basis": "NCI identifies the Five-Factor Screener as questions administered in the 2005 NHIS. NCHS identifies NHIS questionnaires as public domain.",
+    "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHIS/2020/srvydesc-508.pdf#page=5",
+    "sourceUrl": "https://epi.grants.cancer.gov/diet/screeners/NHIS2005.pdf"
+  },
+  "panas-x": {
+    "status": "restricted",
+    "protocolIds": [
+      "180501"
+    ],
+    "basis": "The PANAS-X authors permit noncommercial reproduction. Commercial use requires written permission from the copyright holders.",
+    "url": "https://www.phenxtoolkit.org/protocols/view/180501"
+  },
+  "patient-centered-communication-cancer": {
+    "protocolIds": [
+      "320701"
+    ],
+    "status": "restricted",
+    "basis": "RTI International and the University of North Carolina at Chapel Hill license the source questionnaire under CC BY-ND 4.0. The license permits sharing unadapted material with attribution and restricts distribution of adaptations.",
+    "url": "https://www.phenxtoolkit.org/protocols/view/320701#tabsource",
+    "sourceUrl": "https://creativecommons.org/licenses/by-nd/4.0/"
+  },
+  "unc-genomic-knowledge": {
+    "protocolIds": [
+      "310401"
+    ],
+    "status": "restricted",
+    "basis": "The questionnaire source specifies CC BY-NC 3.0. Its grant for reuse and adaptation is limited to noncommercial purposes with attribution.",
+    "url": "https://www.phenxtoolkit.org/protocols/view/310401#tabsource",
+    "sourceUrl": "https://creativecommons.org/licenses/by-nc/3.0/"
+  },
+  "usda-ers": {
+    "protocolIds": [
+      "270301"
+    ],
+    "basis": "USDA permits reproduction and distribution of the public-domain works it creates. The six-item instrument is attributed to USDA Economic Research Service.",
+    "url": "https://www.usda.gov/about-usda/policies-and-links",
+    "sourceUrl": "https://www.ers.usda.gov/media/6426/six-item-short-form-food-security-survey-module.pdf"
+  },
+  "va-lec5": {
+    "protocolIds": [
+      "630101"
+    ],
+    "basis": "The U.S. Department of Veterans Affairs National Center for PTSD identifies this instrument as public domain. The source is intended for qualified health professionals and researchers.",
+    "url": "https://www.ptsd.va.gov/professional/assessment/te-measures/life_events_checklist.asp"
+  },
+  "va-pc-ptsd4": {
+    "protocolIds": [
+      "630201"
+    ],
+    "basis": "The U.S. Department of Veterans Affairs National Center for PTSD identifies the Primary Care PTSD Screen as public domain. Its intended users are qualified health professionals and researchers.",
+    "url": "https://www.ptsd.va.gov/professional/assessment/screens/pc-ptsd.asp",
+    "sourceUrl": "https://www.ptsd.va.gov/professional/assessment/documents/PC-PTSD-Screen-DSM4.pdf"
+  },
+  "va-pc-ptsd5": {
+    "protocolIds": [
+      "630202"
+    ],
+    "basis": "The U.S. Department of Veterans Affairs National Center for PTSD identifies this instrument as public domain. The source is intended for qualified health professionals and researchers.",
+    "url": "https://www.ptsd.va.gov/professional/assessment/screens/pc-ptsd.asp"
+  },
+  "va-pcl": {
+    "protocolIds": [
+      "122001"
+    ],
+    "basis": "The U.S. Department of Veterans Affairs National Center for PTSD identifies this instrument as public domain. The source is intended for qualified health professionals and researchers.",
+    "url": "https://www.ptsd.va.gov/professional/assessment/documents/PCL_Psychometric_Information.pdf"
+  },
+  "va-pcl5": {
+    "protocolIds": [
+      "122002"
+    ],
+    "basis": "The U.S. Department of Veterans Affairs National Center for PTSD identifies this instrument as public domain. The source is intended for qualified health professionals and researchers.",
+    "url": "https://www.ptsd.va.gov/professional/assessment/adult-sr/ptsd-checklist.asp"
+  }
+}

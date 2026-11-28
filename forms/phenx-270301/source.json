@@ -1,0 +1,24 @@
+{
+  "protocolId": "270301",
+  "title": "Food Insecurity",
+  "url": "https://www.phenxtoolkit.org/protocols/view/270301",
+  "doi": "https://doi.org/10.82568/phenx_toolkit/270301",
+  "protocolReleaseDate": "2020-05-11",
+  "instrument": "https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX270301.zip",
+  "instrumentSha256": "f479dee02809ab74b857f2bc05bfc3b59ca4d412295125d9da527406e8defd03",
+  "retrievedOn": "2026-11-28",
+  "originalSource": "U.S. Department of Agriculture (USDA), Economic Research Service. (2024). Six-Item Short Form of the Food Security Survey Module, questions HH3, HH4, AD1, AD1a, AD2 and AD3. Retrieved from https://www.ers.usda.gov/topics/food-nutrition-assistance/food-security-in-the-us/survey-tools/",
+  "originalQuestionnaireUrl": "https://www.ers.usda.gov/media/6426/six-item-short-form-food-security-survey-module.pdf",
+  "originalRights": "USDA permits reproduction and distribution of the public-domain works it creates. The six-item instrument is attributed to USDA Economic Research Service.",
+  "originalRightsUrl": "https://www.usda.gov/about-usda/policies-and-links",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseNoticeUrl": "https://www.phenxtoolkit.org/resources/download",
+  "attribution": "The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.",
+  "adaptations": [
+    "Converted the English REDCap instrument to native eSheet fields and omitted its administrative record ID.",
+    "Kept the REDCap option identifiers beginning with UNDEFINED_CODE verbatim. These identifiers distinguish labeled choices within each field."
+  ],
+  "loinc": [
+    "95361-2"
+  ]
+}

@@ -1,0 +1,185 @@
+id: phenx-100204
+title: Causes and Treatments of Known Infertility - Female
+description: The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health;
+  official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+_sourceData:
+  phenx:
+    protocolId: '100204'
+    title: Causes and Treatments of Known Infertility - Female
+    url: https://www.phenxtoolkit.org/protocols/view/100204
+    doi: https://doi.org/10.82568/phenx_toolkit/100204
+    protocolReleaseDate: '2017-04-11'
+    sourceFormat: phenx-data-dictionary-csv
+    instrument: https://www.phenxtoolkit.org/protocols/download
+    instrumentSha256: '1fb94c34e855111c27fb4a9485fd97498f508120e83761e66606cde3d9652b7d'
+    instrumentDigestScope: DD_100204_finalized.csv, extracted from the public Data Dictionary (CSV) download
+    retrievedOn: '2026-11-28'
+    originalSource: 'Centers for Disease Control and Prevention (CDC). National Survey of Family Growth
+      (NFSG) Staff Division of Vital Statistics, National Center for Health Statistics. National Survey
+      of Family Growth (NSFG) 2013-2015 Questions relevant in both Male and Female Protocols: INFHELP
+      IE-1 (question 1), INFSVCS IE-2 (question 2), NSFG INFRTHIS IE-7 (question 3). Female only questions
+      UF HD8 (question 4), ENDO H9 (question 5).'
+    originalQuestionnaireUrl: https://www.cdc.gov/nchs/nsfg/documentation/2013-2015.html
+    originalRights: The National Center for Health Statistics identifies National Survey of Family Growth
+      questionnaires as public domain and requests a citation.
+    originalRightsUrl: https://www.cdc.gov/nchs/data/nsfg/guidefaqs/NSFG-2022-2023-UsersGuide-revJuly2025.pdf#page=4
+    license: https://creativecommons.org/licenses/by/4.0/
+    licenseNoticeUrl: https://www.phenxtoolkit.org/resources/download
+    attribution: The Web-based PhenX Toolkit currently receives funding from the National Institutes of
+      Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+    adaptations:
+    - Converted the English PhenX data dictionary to native eSheet fields. Kept the published variable
+      IDs, code spellings, labels and source order.
+    - Used the official protocol to verify the selection control for each question and summarize interviewer
+      instructions. The linked protocol contains the full background and implementation guidance.
+    - Preserved the dictionary’s instruction to show questions 2 through 5 only after a Yes answer to
+      question 1.
+    dataDictionary:
+      fieldTypes:
+        PX100204010000: radio
+        PX100204020000: check
+        PX100204030000: check
+        PX100204040000: radio
+        PX100204050000: radio
+      before:
+      - 'Interviewer instructions: Show the response categories for questions 2 and 3. For question 1,
+        record Yes only if the primary purpose of the visit was to seek help having a baby. The asterisk
+        marks wording that the PhenX Working Group adapted from “wife” to “partner.”'
+    hpo:
+    - HP:0008222
+pages:
+- id: survey
+  fields:
+  - id: protocol-before-1
+    fieldType: display
+    content: 'Interviewer instructions: Show the response categories for questions 2 and 3. For question
+      1, record Yes only if the primary purpose of the visit was to seek help having a baby. The asterisk
+      marks wording that the PhenX Working Group adapted from “wife” to “partner.”'
+    _sourceData:
+      phenx:
+        sourceSection: PhenX protocol
+        url: https://www.phenxtoolkit.org/protocols/view/100204
+  - id: PX100204010000
+    fieldType: radio
+    question: Did you or your partner* ever go/Have you or your partner* ever been to a doctor or other
+      medical care provider to talk about ways to help you have a baby together?
+    options:
+    - id: '1'
+      value: 'Yes'
+    - id: '5'
+      value: No (skip to end)
+    _sourceData:
+      phenx:
+        variableId: PX100204010000
+        dictionaryName: PX100204_Causes_Treatments_Infertility_Doctor_Medical_Consultation
+        originalQuestion: Did you or your partner* ever go/Have you or your partner* ever been to a doctor
+          or other medical care provider to talk about ways to help you have a baby together?
+  - id: PX100204020000
+    fieldType: check
+    question: 'Which of the services (did/have) you or your/partner*) (have/had) to help you have a baby
+      together? ENTER all that apply:'
+    options:
+    - id: '1'
+      value: Advice
+    - id: '2'
+      value: Infertility testing
+    - id: '3'
+      value: Drugs to improve ovulation
+    - id: '4'
+      value: Surgery to correct blocked tubes
+    - id: '5'
+      value: Artificial insemination
+    - id: '6'
+      value: Treatment for varicocele
+    - id: '7'
+      value: Other types of medical help
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX100204010000
+        operator: equals
+        expected: '1'
+    _sourceData:
+      phenx:
+        variableId: PX100204020000
+        dictionaryName: PX100204_Causes_Treatments_Infertility_Consultation_Options
+        originalQuestion: 'Which of the services (did/have) you or your/partner*) (have/had) to help you
+          have a baby together? ENTER all that apply:'
+        branchingLogic: ASK IF Q1 = 1
+  - id: PX100204030000
+    fieldType: check
+    question: 'When you and your partner* went for medical help to have a baby together, was your partner
+      ever told that he had any of the following male infertility problems? ENTER all that apply:'
+    options:
+    - id: '1'
+      value: Low sperm count or no semen
+    - id: '2'
+      value: Varicocele
+    - id: '3'
+      value: Genetic disorder that alters sperm production
+    - id: '4'
+      value: Low testosterone level
+    - id: '5'
+      value: Other
+    - id: '6'
+      value: None of the above
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX100204010000
+        operator: equals
+        expected: '1'
+    _sourceData:
+      phenx:
+        variableId: PX100204030000
+        dictionaryName: PX100204_Causes_Treatments_Infertility_Male_Problems
+        originalQuestion: 'When you and your partner* went for medical help to have a baby together, was
+          your partner ever told that he had any of the following male infertility problems? ENTER all
+          that apply:'
+        branchingLogic: ASK IF Q1 = 1
+  - id: PX100204040000
+    fieldType: radio
+    question: Has a doctor or other medical care provider ever told you that you had fibroid tumors or
+      myomas in your uterus?
+    options:
+    - id: '1'
+      value: 'Yes'
+    - id: '5'
+      value: 'No'
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX100204010000
+        operator: equals
+        expected: '1'
+    _sourceData:
+      phenx:
+        variableId: PX100204040000
+        dictionaryName: PX100204_Causes_Treatments_Infertility_Diagnosis_Fibroid_Tumors_Myomas_Uterus
+        originalQuestion: Has a doctor or other medical care provider ever told you that you had fibroid
+          tumors or myomas in your uterus?
+        branchingLogic: ASK IF Q1 = 1
+  - id: PX100204050000
+    fieldType: radio
+    question: Has a doctor or other medical care provider ever told you had endometriosis?
+    options:
+    - id: '1'
+      value: 'Yes'
+    - id: '5'
+      value: 'No'
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX100204010000
+        operator: equals
+        expected: '1'
+    _sourceData:
+      phenx:
+        variableId: PX100204050000
+        dictionaryName: PX100204_Causes_Treatments_Infertility_Diagnosis_Endometriosis
+        originalQuestion: Has a doctor or other medical care provider ever told you had endometriosis?
+        branchingLogic: ASK IF Q1 = 1

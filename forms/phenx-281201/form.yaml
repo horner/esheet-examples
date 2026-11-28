@@ -1,0 +1,88 @@
+id: phenx-281201
+title: Housing Instability Due to Affordability
+description: The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health;
+  official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+_sourceData:
+  phenx:
+    protocolId: '281201'
+    title: Housing Instability Due to Affordability
+    url: https://www.phenxtoolkit.org/protocols/view/281201
+    doi: https://doi.org/10.82568/phenx_toolkit/281201
+    protocolReleaseDate: '2022-12-14'
+    instrument: https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX281201.zip
+    instrumentSha256: '9f2fdc68710897053ada6030c309ca41c42dc44d74b1bcc55e2b1c5abed2bd78'
+    retrievedOn: '2026-11-28'
+    originalSource: 'Centers of Disease Control and Prevention. (2015). Behavioral Risk Factor Surveillance
+      System (BRFSS), 2015. Washington, DC. Question number: Social Context, #1-2.'
+    originalQuestionnaireUrl: https://www.cdc.gov/brfss/questionnaires/
+    originalRights: CDC addresses reproduction of BRFSS questionnaire items in FAQ 14 and requests acknowledgement
+      of the survey as the original source.
+    originalRightsUrl: https://www.cdc.gov/brfss/about/brfss_faq.htm
+    license: https://creativecommons.org/licenses/by/4.0/
+    licenseNoticeUrl: https://www.phenxtoolkit.org/resources/download
+    attribution: The Web-based PhenX Toolkit currently receives funding from the National Institutes of
+      Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+    adaptations:
+    - Converted the English REDCap instrument to native eSheet fields and omitted its administrative record
+      ID.
+    loinc:
+    - '104560-8'
+  redcap:
+    administrativeRecord: housing_instability_affordability_record_id
+pages:
+- id: survey
+  fields:
+  - id: PX281201010000
+    fieldType: radio
+    question: Do you own or rent your home?
+    options:
+    - id: '1'
+      value: Own
+    - id: '2'
+      value: Rent
+    - id: '3'
+      value: Other arrangement
+    - id: '7'
+      value: Don't know / Not sure
+    _sourceData:
+      phenx:
+        variableId: PX281201010000
+        redcapName: housing_instability_affordability_rent_own_home
+        originalQuestion: Do you own or rent your home?
+  - id: PX281201020000
+    fieldType: radio
+    question: How often in the past 12 months would you say you were worried or stressed about having
+      enough money to pay your rent/mortgage? Would you say---
+    options:
+    - id: '1'
+      value: Always
+    - id: '2'
+      value: Usually
+    - id: '3'
+      value: Sometimes
+    - id: '4'
+      value: Rarely
+    - id: '5'
+      value: Never
+    - id: '8'
+      value: Not applicable
+    - id: '7'
+      value: Don't know / Not sure
+    rules:
+    - effect: visible
+      logic: OR
+      conditions:
+      - targetId: PX281201010000
+        operator: equals
+        expected: '1'
+      - targetId: PX281201010000
+        operator: equals
+        expected: '2'
+    _sourceData:
+      phenx:
+        variableId: PX281201020000
+        redcapName: housing_instability_affordability_worry_stress_past_12_months_have_enough_money
+        originalQuestion: How often in the past 12 months would you say you were worried or stressed about
+          having enough money to pay your rent/mortgage? Would you say---
+        branchingLogic: '[housing_instability_affordability_rent_own_home] = ''1'' or [housing_instability_affordability_rent_own_home]
+          = ''2'''

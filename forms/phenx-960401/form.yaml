@@ -1,0 +1,191 @@
+id: phenx-960401
+title: Coronavirus Anxiety Scale
+description: The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health;
+  official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+_sourceData:
+  phenx:
+    protocolId: '960401'
+    title: Coronavirus Anxiety Scale
+    url: https://www.phenxtoolkit.org/protocols/view/960401
+    doi: https://doi.org/10.82568/phenx_toolkit/960401
+    protocolReleaseDate: '2020-10-30'
+    instrument: https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX960401.zip
+    instrumentSha256: '8b404ab27c29102c3770cfb6c172a9ea2af6d0fd34da2b6f11e347e6428a8a1b'
+    retrievedOn: '2026-11-28'
+    originalSource: 'Lee, S. A. (2020). Coronavirus Anxiety Scale: A brief mental health screener for
+      COVID-19 related anxiety. Death Studies. https://doi.org/10.1080/07481187.2020.1748481'
+    originalQuestionnaireUrl: https://www.phenxtoolkit.org/toolkit_content/PDF/Coronavirus_Anxiety_Scale_CAS.pdf
+    originalRights: Sherman A. Lee placed the Coronavirus Anxiety Scale in the public domain, as stated
+      in the original questionnaire.
+    originalRightsUrl: https://www.phenxtoolkit.org/toolkit_content/PDF/Coronavirus_Anxiety_Scale_CAS.pdf
+    license: https://creativecommons.org/licenses/by/4.0/
+    licenseNoticeUrl: https://www.phenxtoolkit.org/resources/download
+    attribution: The Web-based PhenX Toolkit currently receives funding from the National Institutes of
+      Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+    adaptations:
+    - Converted the English REDCap instrument to native eSheet fields and omitted its administrative record
+      ID.
+    - Presented the unranked matrix as individually labeled questions with the same choices in the original
+      row order.
+    loinc:
+    - '96834-7'
+    variableIds:
+      px960401_coronavirus_anxiety_scale_experience_dizziness: PX960401010000
+      px960401_coronavirus_anxiety_scale_trouble_sleeping: PX960401020000
+      px960401_coronavirus_anxiety_scale_paralyzed_frozen: PX960401030000
+      px960401_coronavirus_anxiety_scale_lost_interest_eating: PX960401040000
+      px960401_coronavirus_anxiety_scale_nausea: PX960401050000
+  redcap:
+    administrativeRecord: px960401_coronavirus_anxiety_scale_record_id
+pages:
+- id: survey
+  fields:
+  - id: heading-PX960401010000
+    fieldType: display
+    content: How often have you experienced the following activities over the last 2 weeks?
+    _sourceData:
+      phenx:
+        redcapName: px960401_coronavirus_anxiety_scale_experience_dizziness
+        sourceColumn: Section Header
+  - id: PX960401010000
+    fieldType: radio
+    question: I felt dizzy, lightheaded, or faint, when I read or listened to news about the coronavirus
+    options:
+    - id: '0'
+      value: Not at all
+    - id: '1'
+      value: Rare, less than a day or two
+    - id: '2'
+      value: Several days
+    - id: '3'
+      value: More than 7 days
+    - id: '4'
+      value: Nearly every day over the last 2 weeks
+    _sourceData:
+      phenx:
+        variableId: PX960401010000
+        variableIdSource: source.json variableIds
+        redcapName: px960401_coronavirus_anxiety_scale_experience_dizziness
+        originalQuestion: I felt dizzy, lightheaded, or faint, when I read or listened to news about the
+          coronavirus
+        matrixGroup: mat1
+        fieldNote: PX960401
+  - id: PX960401020000
+    fieldType: radio
+    question: I had trouble falling or staying asleep because I was thinking about the coronavirus.
+    options:
+    - id: '0'
+      value: Not at all
+    - id: '1'
+      value: Rare, less than a day or two
+    - id: '2'
+      value: Several days
+    - id: '3'
+      value: More than 7 days
+    - id: '4'
+      value: Nearly every day over the last 2 weeks
+    _sourceData:
+      phenx:
+        variableId: PX960401020000
+        variableIdSource: source.json variableIds
+        redcapName: px960401_coronavirus_anxiety_scale_trouble_sleeping
+        originalQuestion: I had trouble falling or staying asleep because I was thinking about the coronavirus.
+        matrixGroup: mat1
+        fieldNote: PX960401
+  - id: PX960401030000
+    fieldType: radio
+    question: I felt paralyzed or frozen when I thought about or was exposed to information about the
+      coronavirus.
+    options:
+    - id: '0'
+      value: Not at all
+    - id: '1'
+      value: Rare, less than a day or two
+    - id: '2'
+      value: Several days
+    - id: '3'
+      value: More than 7 days
+    - id: '4'
+      value: Nearly every day over the last 2 weeks
+    _sourceData:
+      phenx:
+        variableId: PX960401030000
+        variableIdSource: source.json variableIds
+        redcapName: px960401_coronavirus_anxiety_scale_paralyzed_frozen
+        originalQuestion: I felt paralyzed or frozen when I thought about or was exposed to information
+          about the coronavirus.
+        matrixGroup: mat1
+        fieldNote: PX960401
+  - id: PX960401040000
+    fieldType: radio
+    question: I lost interest in eating when I thought about or was exposed to information about the coronavirus.
+    options:
+    - id: '0'
+      value: Not at all
+    - id: '1'
+      value: Rare, less than a day or two
+    - id: '2'
+      value: Several days
+    - id: '3'
+      value: More than 7 days
+    - id: '4'
+      value: Nearly every day over the last 2 weeks
+    _sourceData:
+      phenx:
+        variableId: PX960401040000
+        variableIdSource: source.json variableIds
+        redcapName: px960401_coronavirus_anxiety_scale_lost_interest_eating
+        originalQuestion: I lost interest in eating when I thought about or was exposed to information
+          about the coronavirus.
+        matrixGroup: mat1
+        fieldNote: PX960401
+  - id: PX960401050000
+    fieldType: radio
+    question: I felt nauseous or had stomach problems when I thought about or was exposed to information
+      about the coronavirus.
+    options:
+    - id: '0'
+      value: Not at all
+    - id: '1'
+      value: Rare, less than a day or two
+    - id: '2'
+      value: Several days
+    - id: '3'
+      value: More than 7 days
+    - id: '4'
+      value: Nearly every day over the last 2 weeks
+    _sourceData:
+      phenx:
+        variableId: PX960401050000
+        variableIdSource: source.json variableIds
+        redcapName: px960401_coronavirus_anxiety_scale_nausea
+        originalQuestion: I felt nauseous or had stomach problems when I thought about or was exposed
+          to information about the coronavirus.
+        matrixGroup: mat1
+        fieldNote: PX960401
+  - id: px960401_coronavirus_anxiety_scale_desc
+    fieldType: display
+    content: 'Scoring and interpretation
+
+      Total Score = Question 1 + Question 2 + Question 3 + Question 4 + Question 5
+
+      Each item of the CAS is rated on a 5-point scale, from 0 (not at all) to 4 (nearly every day), based
+      on experiences over the past two weeks. This scaling format is consistent with the DSM-5’s cross-cutting
+      symptom measure. A CAS total score ≥ 9 indicates probable dysfunctional coronavirus-related anxiety.
+      Elevated scores on a particular item or a high total scale score (≥ 9) may indicate problematic
+      symptoms for the individual that might warrant further assessment and/or treatment. Clinical judgement
+      should guide the interpretation of the CAS results.'
+    _sourceData:
+      phenx:
+        redcapName: px960401_coronavirus_anxiety_scale_desc
+        originalQuestion: '<div class="rich-text-field-label"><p style="text-autospace: none;">Scoring
+          and interpretation</p> <p style="text-autospace: none;"><span style="font-weight: normal;">Total
+          Score = Question 1 + Question 2 + Question 3 + Question 4 + Question 5</span></p> <p><span style="font-weight:
+          normal;">Each item of the CAS is rated on a 5-point scale, from 0 (not at all) to 4 (nearly
+          every day), based on experiences over the past two weeks. This scaling format is consistent
+          with the DSM-5’s cross-cutting symptom measure. A CAS total score ≥ 9 indicates probable dysfunctional
+          coronavirus-related anxiety. Elevated scores on a particular item or a high total scale score
+          (≥ 9) may indicate problematic symptoms for the individual that might warrant further assessment
+          and/or treatment. Clinical judgement should guide the interpretation of the CAS results.</span></p></div>'
+        textAdaptation: Converted neutral REDCap HTML layout to plain text.
+        fieldNote: PX960401

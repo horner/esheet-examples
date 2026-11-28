@@ -1,0 +1,23 @@
+{
+  "protocolId": "540301",
+  "title": "Family Risk and Protective Factors",
+  "url": "https://www.phenxtoolkit.org/protocols/view/540301",
+  "doi": "https://doi.org/10.82568/phenx_toolkit/540301",
+  "protocolReleaseDate": "2012-02-24",
+  "instrument": "https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX540301.zip",
+  "instrumentSha256": "d169e916b01a37c404941ea75d13e1d6816ad49a4007b08e4ac58cd481c08be9",
+  "retrievedOn": "2026-11-28",
+  "originalSource": "Arthur, M. W., Briney, J. S., Hawkins, J. D., Abbott, R. D., Brooke-Weiss, B. L., & Catalano, R. F. (2007). Measuring risk and protection in communities using the Communities That Care Youth Survey. Evaluation and Program Planning, 30 (2), 197-211. Substance Abuse and Mental Health Services Administration. (2004). Communities That Care (CTC) Youth Survey. Substance Abuse and Mental Health Services Administration. (2011). Communities That Care Normative Database (CTC NDB).",
+  "originalQuestionnaireUrl": "https://www.phenxtoolkit.org/protocols/view/540301#tabsource",
+  "originalRights": "The instrument is identified as public domain in the PhenX protocol. The survey developers also describe the Communities That Care Youth Survey as public domain.",
+  "originalRightsUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2851016/",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseNoticeUrl": "https://www.phenxtoolkit.org/resources/download",
+  "attribution": "The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.",
+  "adaptations": [
+    "Converted the English REDCap instrument to native eSheet fields and omitted its administrative record ID."
+  ],
+  "hpo": [
+    "HP:0030858"
+  ]
+}

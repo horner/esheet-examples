@@ -1,0 +1,58 @@
+{
+  "010102": {
+    "reason": "The source collects a birth date in year-month-day format and requires an integer age. The current mapping cannot enforce both source formats.",
+    "status": "mapping-review"
+  },
+  "021002": {
+    "reason": "The age at maximum weight must be a whole number. The available numeric field also accepts decimals.",
+    "status": "mapping-review"
+  },
+  "050102": {
+    "reason": "The instrument requires whole-number ages at feeding transitions. Two skip expressions in the ZIP use OR between unequal comparisons to 7 and 9, making them true for every response. Both need review.",
+    "status": "mapping-review"
+  },
+  "060702": {
+    "reason": "This interview draws names from a household roster and repeats a question for each person who smokes. The form needs both behaviors to reproduce the interview.",
+    "status": "mapping-review"
+  },
+  "100203": {
+    "reason": "The alternate data dictionary and published male questionnaire disagree about the wording of one answer. The question needs source reconciliation.",
+    "status": "mapping-review"
+  },
+  "100303": {
+    "reason": "The female questionnaire ends for a response that the alternate data dictionary also uses to display a later question. The intended skip rule needs clarification.",
+    "status": "mapping-review"
+  },
+  "100502": {
+    "reason": "The alternate dictionary codes “No” as 2, while the published questionnaire codes it as 5. Applicability also depends on a pregnancy item absent from the file.",
+    "status": "mapping-review"
+  },
+  "100802": {
+    "reason": "The official ZIP contains an empty folder. The alternate data dictionary represents the dose count as either an integer or one of three coded responses, including “All shots”. These alternatives need a mutually exclusive input.",
+    "status": "mapping-review"
+  },
+  "190201": {
+    "reason": "Three questions depend on a labeled image of pain locations. Mapping the questions requires the illustration, its reuse terms, and a way to preserve the labeled locations.",
+    "status": "mapping-review"
+  },
+  "251501": {
+    "reason": "The source declares several items as free text while also supplying coded response options. The intended response type needs reconciliation.",
+    "status": "mapping-review"
+  },
+  "270101": {
+    "reason": "The instrument requires whole-number visit counts and refers to urgent-care and emergency-room verification variables that are missing from its ZIP. The available items cannot reproduce the full interview.",
+    "status": "mapping-review"
+  },
+  "630101": {
+    "reason": "The published REDCap package summarizes the Life Events Checklist and its scoring. It contains no response fields. The VA publishes the original instrument separately.",
+    "status": "mapping-review"
+  },
+  "630202": {
+    "reason": "The published REDCap package summarizes the PTSD screen and its scoring. It contains no response fields. The VA publishes the original instrument separately.",
+    "status": "mapping-review"
+  },
+  "880901": {
+    "reason": "Duration responses in the source require whole numbers. The available numeric field also accepts decimals.",
+    "status": "mapping-review"
+  }
+}

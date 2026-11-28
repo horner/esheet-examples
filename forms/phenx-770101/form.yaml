@@ -10,7 +10,7 @@ _sourceData:
     doi: https://doi.org/10.82568/phenx_toolkit/770101
     protocolReleaseDate: '2016-08-30'
     instrument: https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX770101.zip
-    instrumentSha256: 5ea02503ce84b171fa783bdc8011786590efb3614aa79878e3315c91c337e607
+    instrumentSha256: '5ea02503ce84b171fa783bdc8011786590efb3614aa79878e3315c91c337e607'
     retrievedOn: '2026-11-28'
     originalSource: CDC/NCHS, 2014 National Health Interview Survey, Family Questionnaire, PHSTAT (FHS.500_00.000).
       Questionnaire version dated May 28, 2015.
@@ -27,6 +27,13 @@ _sourceData:
       record ID.
     - Used the source wording for a respondent answering about their own health, substituting “your” for
       the interviewer’s self/proxy prompt.
+    questionEdits:
+      selfreported_health_status_assessment:
+        from: 'Would you say [fill: your/ALIAS''s] health in general is excellent, very good, good, fair,
+          or poor?'
+        to: Would you say your health in general is excellent, very good, good, fair, or poor?
+  redcap:
+    administrativeRecord: phenx_selfreported_general_health_status_record_id
 pages:
 - id: survey
   fields:

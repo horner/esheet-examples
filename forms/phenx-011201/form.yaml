@@ -1,0 +1,67 @@
+id: phenx-011201
+title: Years Living in the U.S.
+description: The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health;
+  official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+_sourceData:
+  phenx:
+    protocolId: '011201'
+    title: Years Living in the U.S.
+    url: https://www.phenxtoolkit.org/protocols/view/11201
+    doi: https://doi.org/10.82568/phenx_toolkit/011201
+    protocolReleaseDate: '2009-02-06'
+    instrument: https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX011201.zip
+    instrumentSha256: '802ca36a7468ef477c8314fb5d9670e697aa1f8c3516c0654300572d8d1d6f0a'
+    retrievedOn: '2026-11-28'
+    originalSource: 'National Center for Health Statistics. (2007). National Health Interview Survey (NHIS)
+      Family Questionnaire, 2007. Atlanta, GA: Centers for Disease Control and Prevention. Question number
+      FSD.005_00.000. NHIS questionnaires, datasets, and related documentation, 1997–2008.'
+    originalQuestionnaireUrl: https://www.cdc.gov/nchs/nhis/documentation/index.html
+    originalRights: CDC/NCHS identifies the National Health Interview Survey questionnaires as public
+      domain and asks users to cite NCHS.
+    originalRightsUrl: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHIS/2020/srvydesc-508.pdf#page=5
+    license: https://creativecommons.org/licenses/by/4.0/
+    licenseNoticeUrl: https://www.phenxtoolkit.org/resources/download
+    attribution: The Web-based PhenX Toolkit currently receives funding from the National Institutes of
+      Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+    adaptations:
+    - Converted the English REDCap instrument to native eSheet fields and omitted its administrative record
+      ID.
+    loinc:
+    - '63060-8'
+  redcap:
+    administrativeRecord: phenx_years_living_in_the_us_record_id
+pages:
+- id: survey
+  fields:
+  - id: PX011201010000
+    fieldType: text
+    question: About how long have you been in the United States?
+    inputType: number
+    validators:
+    - type: number
+    - type: numberBetween
+      params:
+      - 1.0
+      - 94.0
+    _sourceData:
+      phenx:
+        variableId: PX011201010000
+        redcapName: years_living_in_us
+        originalQuestion: About how long have you been in the United States?
+  - id: PX011201010100
+    fieldType: radio
+    question: About how long have you been in the United States?
+    options:
+    - id: '0'
+      value: less than 1 year,
+    - id: '95'
+      value: '95+ years'
+    - id: '97'
+      value: Refused
+    - id: '99'
+      value: Don't know
+    _sourceData:
+      phenx:
+        variableId: PX011201010100
+        redcapName: years_living_in_us_coded
+        originalQuestion: About how long have you been in the United States?

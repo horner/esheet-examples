@@ -1,0 +1,34 @@
+{
+  "protocolId": "050701",
+  "title": "Fruits and Vegetables Intake",
+  "url": "https://www.phenxtoolkit.org/protocols/view/50701",
+  "doi": "https://doi.org/10.82568/phenx_toolkit/050701",
+  "protocolReleaseDate": "2009-10-30",
+  "instrument": "https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX050701.zip",
+  "instrumentSha256": "e97c09d01dcb6724a89db5b76d6e58b8a1de068ab047b781fff4314ae4926da1",
+  "retrievedOn": "2026-11-28",
+  "originalSource": "Centers for Disease Control and Prevention, National Center for Health Statistics. (2005). National Health Interview Survey (NHIS): Diet and nutrition questionnaire. Questions NAC.040_00.00 (question 1), NAC.070_00.00 (question 2), NAC.090_00.00 (question 3), NAC.100_00.00 (question 4), NAC.110_00.00 (question 5), NAC.120_00.00 (question 6), NAC.130_00.00 (question 7), NAC.131_00.00 (question 8), and NAC.132_00.00 (question 9). National Cancer Institute. (2005). Five-factor screener: National Health Interview Survey (NHIS) diet and nutrition. NAC.010-NAC.138.",
+  "originalQuestionnaireUrl": "https://epi.grants.cancer.gov/diet/screeners/NHIS2005.pdf",
+  "originalRights": "CDC/NCHS identifies the National Health Interview Survey questionnaires as public domain and asks users to cite NCHS.",
+  "originalRightsUrl": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHIS/2020/srvydesc-508.pdf#page=5",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseNoticeUrl": "https://www.phenxtoolkit.org/resources/download",
+  "attribution": "The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.",
+  "adaptations": [
+    "Converted the English REDCap instrument to native eSheet fields and omitted its administrative record ID."
+  ],
+  "loinc": [
+    "62284-5"
+  ],
+  "variableIds": {
+    "pxt50701_fruit_juice_frequency": "PX050701010000",
+    "pxt50701_fruit_frequency": "PX050701020000",
+    "pxt50701_salad_frequency": "PX050701030000",
+    "pxt50701_french_fries_frequency": "PX050701040000",
+    "pxt50701_white_potato_frequency": "PX050701050000",
+    "pxt50701_bean_frequency": "PX050701060000",
+    "pxt50701_other_vegetable_frequency": "PX050701070000",
+    "pxt50701_tomato_sauce_frequency": "PX050701080000",
+    "pxt50701_salsa_frequency": "PX050701090000"
+  }
+}

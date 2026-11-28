@@ -1,0 +1,103 @@
+id: phenx-081302
+title: Professional Dental Care
+description: The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health;
+  official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+_sourceData:
+  phenx:
+    protocolId: '081302'
+    title: Professional Dental Care
+    url: https://www.phenxtoolkit.org/protocols/view/81302
+    doi: https://doi.org/10.82568/phenx_toolkit/081302
+    protocolReleaseDate: '2024-09-16'
+    instrument: https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX081302.zip
+    instrumentSha256: b3c818426eceed08500a10d6d296373dbdc7afe998fb7ed9d62f17129037ab71
+    retrievedOn: '2026-11-28'
+    originalSource: 'Centers for Disease Control and Prevention, National Center for Health Statistics.
+      National Health and Nutritional Examination Survey (NHANES) 2019-2020. Oral Health (Question OHQ.030
+      and OHQ.033). Hyattsville, MD: U.S. Department of Health and Human Services, Centers for Disease
+      Control and Prevention.'
+    originalQuestionnaireUrl: https://wwwn.cdc.gov/nchs/nhanes/
+    originalRights: NCHS identifies federal agency materials as generally in the public domain and provides
+      a citation for NHANES survey questions. This example uses the CDC/NCHS items identified in the protocol
+      source.
+    originalRightsUrl: https://wwwn.cdc.gov/Nchs/Nhanes/Nhanescitation.Aspx
+    license: https://creativecommons.org/licenses/by/4.0/
+    licenseNoticeUrl: https://www.phenxtoolkit.org/resources/download
+    attribution: The Web-based PhenX Toolkit currently receives funding from the National Institutes of
+      Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+    adaptations:
+    - Converted the English REDCap instrument to native eSheet fields and omitted its administrative record
+      ID.
+  redcap:
+    administrativeRecord: professional_dental_care_record_id
+pages:
+- id: survey
+  fields:
+  - id: PX081302010001
+    fieldType: radio
+    question: About how long has it been since {you/SP} last visited a dentist? Include all types of dentists,
+      such as, orthodontists, oral surgeons, and all other dental specialists, as well as dental hygienists.
+    options:
+    - id: '1'
+      value: '6 months or less'
+    - id: '2'
+      value: More than 6 months, but not more than 1 year ago
+    - id: '3'
+      value: More than 1 year, but not more than 2 years ago
+    - id: '4'
+      value: More than 2 years, but not more than 3 years ago
+    - id: '5'
+      value: More than 3 years, but not more than 5 years ago
+    - id: '6'
+      value: More than 5 years ago
+    - id: '7'
+      value: Never have been
+    - id: '77'
+      value: Refused
+    - id: '99'
+      value: Don't know
+    _sourceData:
+      phenx:
+        variableId: PX081302010001
+        redcapName: professional_dental_care_last_visit
+        originalQuestion: About how long has it been since {you/SP} last visited a dentist? Include all
+          types of dentists, such as, orthodontists, oral surgeons, and all other dental specialists,
+          as well as dental hygienists.
+  - id: PX081302010002
+    fieldType: radio
+    question: What was the main reason {you/SP} last visited the dentist?
+    options:
+    - id: '1'
+      value: Went in on own for check-up, examination, or cleaning
+    - id: '2'
+      value: Was called in by the dentist for check-up, examination, or cleaning
+    - id: '3'
+      value: Something was wrong, bothering or hurting {Me/SP}
+    - id: '4'
+      value: Went for treatment of a condition that dentist discovered at earlier check-up or examination
+    - id: '5'
+      value: Other
+    - id: '7'
+      value: Refused
+    - id: '9'
+      value: Don't know
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX081302010001
+        operator: notEquals
+        expected: '7'
+      - targetId: PX081302010001
+        operator: notEquals
+        expected: '77'
+      - targetId: PX081302010001
+        operator: notEquals
+        expected: '99'
+    _sourceData:
+      phenx:
+        variableId: PX081302010002
+        redcapName: professional_dental_care_visit_reason
+        originalQuestion: What was the main reason {you/SP} last visited the dentist?
+        branchingLogic: '[professional_dental_care_last_visit] != ''7'' AND [professional_dental_care_last_visit]
+          != ''77'' AND [professional_dental_care_last_visit] != ''99'''

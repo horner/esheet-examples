@@ -1,0 +1,96 @@
+id: phenx-011002
+title: Educational Attainment - Individual
+description: The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health;
+  official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+_sourceData:
+  phenx:
+    protocolId: '011002'
+    title: Educational Attainment - Individual
+    url: https://www.phenxtoolkit.org/protocols/view/11002
+    doi: https://doi.org/10.82568/phenx_toolkit/011002
+    protocolReleaseDate: '2020-07-21'
+    instrument: https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX011002.zip
+    instrumentSha256: b3ea95663790ca55c9b2d21342d27589002585909426a20102f796b569355169
+    retrievedOn: '2026-11-28'
+    originalSource: 'Centers for Disease Control and Prevention. (2020). National Health and Nutrition
+      Examination Survey (NHANES), Demographics Module, 2019–2020. Atlanta, GA: Author. Question number:
+      DMQ.141.'
+    originalQuestionnaireUrl: https://wwwn.cdc.gov/nchs/nhanes/
+    originalRights: NCHS identifies federal agency materials as generally in the public domain and provides
+      a citation for NHANES survey questions. This example uses the CDC/NCHS items identified in the protocol
+      source.
+    originalRightsUrl: https://wwwn.cdc.gov/Nchs/Nhanes/Nhanescitation.Aspx
+    license: https://creativecommons.org/licenses/by/4.0/
+    licenseNoticeUrl: https://www.phenxtoolkit.org/resources/download
+    attribution: The Web-based PhenX Toolkit currently receives funding from the National Institutes of
+      Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+    adaptations:
+    - Converted the English REDCap instrument to native eSheet fields and omitted its administrative record
+      ID.
+    loinc:
+    - '63056-6'
+  redcap:
+    administrativeRecord: educational_attainment_individual_record_id
+pages:
+- id: survey
+  fields:
+  - id: PX011002010000
+    fieldType: radio
+    question: What is the highest grade or level of school you have completed or the highest degree you
+      have received? [HAND CARD, READ HAND CARD CATEGORIES IF NECESSARY. ENTER HIGHEST LEVEL OF SCHOOL.]
+    options:
+    - id: '0'
+      value: NEVER ATTENDED/KINDERGARTEN ONLY
+    - id: '1'
+      value: '1ST GRADE'
+    - id: '2'
+      value: '2ND GRADE'
+    - id: '3'
+      value: '3RD GRADE'
+    - id: '4'
+      value: '4TH GRADE'
+    - id: '5'
+      value: '5TH GRADE'
+    - id: '6'
+      value: '6TH GRADE'
+    - id: '7'
+      value: '7TH GRADE'
+    - id: '8'
+      value: '8TH GRADE'
+    - id: '9'
+      value: '9TH GRADE'
+    - id: '10'
+      value: '10TH GRADE'
+    - id: '11'
+      value: '11TH GRADE'
+    - id: '12'
+      value: '12TH GRADE, NO DIPLOMA'
+    - id: '13'
+      value: HIGH SCHOOL GRADUATE
+    - id: '14'
+      value: GED OR EQUIVALENT
+    - id: '15'
+      value: SOME COLLEGE, NO DEGREE
+    - id: '16'
+      value: 'ASSOCIATE DEGREE: OCCUPATIONAL, TECHNICAL, OR VOCATIONAL PROGRAM'
+    - id: '17'
+      value: 'ASSOCIATE DEGREE: ACADEMIC PROGRAM'
+    - id: '18'
+      value: 'BACHELOR''S DEGREE (EXAMPLE: BA, AB, BS, BBA)'
+    - id: '19'
+      value: 'MASTER''S DEGREE (EXAMPLE: MA, MS, MEng, MEd, MBA)'
+    - id: '20'
+      value: 'PROFESSIONAL SCHOOL DEGREE (EXAMPLE: MD, DDS, DVM, JD)'
+    - id: '21'
+      value: 'DOCTORAL DEGREE (EXAMPLE: PhD, EdD)'
+    - id: '77'
+      value: REFUSED
+    - id: '99'
+      value: DON'T KNOW
+    _sourceData:
+      phenx:
+        variableId: PX011002010000
+        redcapName: educational_attainment_individual_highest_grade
+        originalQuestion: What is the highest grade or level of school you have completed or the highest
+          degree you have received? [HAND CARD, READ HAND CARD CATEGORIES IF NECESSARY. ENTER HIGHEST
+          LEVEL OF SCHOOL.]

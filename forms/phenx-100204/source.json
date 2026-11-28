@@ -1,0 +1,39 @@
+{
+  "protocolId": "100204",
+  "title": "Causes and Treatments of Known Infertility - Female",
+  "url": "https://www.phenxtoolkit.org/protocols/view/100204",
+  "doi": "https://doi.org/10.82568/phenx_toolkit/100204",
+  "protocolReleaseDate": "2017-04-11",
+  "sourceFormat": "phenx-data-dictionary-csv",
+  "instrument": "https://www.phenxtoolkit.org/protocols/download",
+  "instrumentSha256": "1fb94c34e855111c27fb4a9485fd97498f508120e83761e66606cde3d9652b7d",
+  "instrumentDigestScope": "DD_100204_finalized.csv, extracted from the public Data Dictionary (CSV) download",
+  "retrievedOn": "2026-11-28",
+  "originalSource": "Centers for Disease Control and Prevention (CDC). National Survey of Family Growth (NFSG) Staff Division of Vital Statistics, National Center for Health Statistics. National Survey of Family Growth (NSFG) 2013-2015 Questions relevant in both Male and Female Protocols: INFHELP IE-1 (question 1), INFSVCS IE-2 (question 2), NSFG INFRTHIS IE-7 (question 3). Female only questions UF HD8 (question 4), ENDO H9 (question 5).",
+  "originalQuestionnaireUrl": "https://www.cdc.gov/nchs/nsfg/documentation/2013-2015.html",
+  "originalRights": "The National Center for Health Statistics identifies National Survey of Family Growth questionnaires as public domain and requests a citation.",
+  "originalRightsUrl": "https://www.cdc.gov/nchs/data/nsfg/guidefaqs/NSFG-2022-2023-UsersGuide-revJuly2025.pdf#page=4",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseNoticeUrl": "https://www.phenxtoolkit.org/resources/download",
+  "attribution": "The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.",
+  "adaptations": [
+    "Converted the English PhenX data dictionary to native eSheet fields. Kept the published variable IDs, code spellings, labels and source order.",
+    "Used the official protocol to verify the selection control for each question and summarize interviewer instructions. The linked protocol contains the full background and implementation guidance.",
+    "Preserved the dictionary’s instruction to show questions 2 through 5 only after a Yes answer to question 1."
+  ],
+  "dataDictionary": {
+    "fieldTypes": {
+      "PX100204010000": "radio",
+      "PX100204020000": "check",
+      "PX100204030000": "check",
+      "PX100204040000": "radio",
+      "PX100204050000": "radio"
+    },
+    "before": [
+      "Interviewer instructions: Show the response categories for questions 2 and 3. For question 1, record Yes only if the primary purpose of the visit was to seek help having a baby. The asterisk marks wording that the PhenX Working Group adapted from “wife” to “partner.”"
+    ]
+  },
+  "hpo": [
+    "HP:0008222"
+  ]
+}

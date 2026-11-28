@@ -1,0 +1,206 @@
+id: phenx-081501
+title: Toothache and Orofacial Pain
+description: The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health;
+  official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+_sourceData:
+  phenx:
+    protocolId: '081501'
+    title: Toothache and Orofacial Pain
+    url: https://www.phenxtoolkit.org/protocols/view/81501
+    doi: https://doi.org/10.82568/phenx_toolkit/081501
+    protocolReleaseDate: '2009-12-30'
+    instrument: https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX081501.zip
+    instrumentSha256: '11efc4b35cfafcd4c0a59102fa2eb46d51063a8ae2bed41347f95e71f92717e2'
+    retrievedOn: '2026-11-28'
+    originalSource: Centers for Disease Control and Prevention (CDC), National Center for Health Statistics
+      (NCHS). (1989). National Health Interview Survey (NHIS), Orofacial Pain. Questions R1a (question
+      1); R4f (question 2); R4a, b, and f (questions 3–5); and R5a, b, and f (questions 6–8).
+    originalQuestionnaireUrl: https://www.cdc.gov/nchs/nhis/documentation/index.html
+    originalRights: CDC/NCHS identifies the National Health Interview Survey questionnaires as public
+      domain and asks users to cite NCHS.
+    originalRightsUrl: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHIS/2020/srvydesc-508.pdf#page=5
+    license: https://creativecommons.org/licenses/by/4.0/
+    licenseNoticeUrl: https://www.phenxtoolkit.org/resources/download
+    attribution: The Web-based PhenX Toolkit currently receives funding from the National Institutes of
+      Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+    adaptations:
+    - Converted the English REDCap instrument to native eSheet fields and omitted its administrative record
+      ID.
+    loinc:
+    - '62606-9'
+    hpo:
+    - HP:0000164
+  redcap:
+    administrativeRecord: phenx_toothache_and_orofacial_pain_record_id
+pages:
+- id: survey
+  fields:
+  - id: PX081501010000
+    fieldType: radio
+    question: During the past 6 months, did you have a toothache more than once, when biting or chewing?
+    options:
+    - id: '1'
+      value: 'Yes'
+    - id: '2'
+      value: 'No'
+    _sourceData:
+      phenx:
+        variableId: PX081501010000
+        redcapName: multiple_tooth_pain_biting_chewing
+        originalQuestion: During the past 6 months, did you have a toothache more than once, when biting
+          or chewing?
+  - id: PX081501020000
+    fieldType: text
+    question: On a scale of 1-10, where 1 is mild and 10 is severe, how would you rate this pain at its
+      worst?
+    inputType: number
+    validators:
+    - type: number
+    - type: numberBetween
+      params:
+      - 1.0
+      - 10.0
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX081501010000
+        operator: equals
+        expected: '1'
+    _sourceData:
+      phenx:
+        variableId: PX081501020000
+        redcapName: tooth_pain_rating
+        originalQuestion: On a scale of 1-10, where 1 is mild and 10 is severe, how would you rate this
+          pain at its worst?
+        branchingLogic: '[multiple_tooth_pain_biting_chewing] = ''1'''
+  - id: PX081501030000
+    fieldType: radio
+    question: (During the past 6 months) Did you have pain in the jaw joint or in front of the ear more
+      than once?
+    options:
+    - id: '1'
+      value: 'Yes'
+    - id: '2'
+      value: 'No'
+    _sourceData:
+      phenx:
+        variableId: PX081501030000
+        redcapName: multiple_jaw_front_ear_pain
+        originalQuestion: (During the past 6 months) Did you have pain in the jaw joint or in front of
+          the ear more than once?
+  - id: PX081501040000
+    fieldType: radio
+    question: When you have this pain, does it come and go or is it continuous and uninterrupted?
+    options:
+    - id: '1'
+      value: Come and go
+    - id: '2'
+      value: Continuous/uninterrupted
+    - id: '8'
+      value: Other
+    - id: '9'
+      value: DK (Don't Know)
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX081501030000
+        operator: equals
+        expected: '1'
+    _sourceData:
+      phenx:
+        variableId: PX081501040000
+        redcapName: jaw_front_ear_pain_continuous
+        originalQuestion: When you have this pain, does it come and go or is it continuous and uninterrupted?
+        branchingLogic: '[multiple_jaw_front_ear_pain] = ''1'''
+  - id: PX081501050000
+    fieldType: text
+    question: On a scale of 1-10, where 1 is mild and 10 is severe, how would you rate this pain at its
+      worst?
+    inputType: number
+    validators:
+    - type: number
+    - type: numberBetween
+      params:
+      - 1.0
+      - 10.0
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX081501030000
+        operator: equals
+        expected: '1'
+    _sourceData:
+      phenx:
+        variableId: PX081501050000
+        redcapName: jaw_front_ear_pain_rating
+        originalQuestion: On a scale of 1-10, where 1 is mild and 10 is severe, how would you rate this
+          pain at its worst?
+        branchingLogic: '[multiple_jaw_front_ear_pain] = ''1'''
+  - id: PX081501060000
+    fieldType: radio
+    question: (During the past 6 months) Did you have a dull, aching pain across your face or cheek more
+      than once? Do not count sinus pain.
+    options:
+    - id: '1'
+      value: 'Yes'
+    - id: '2'
+      value: 'No'
+    _sourceData:
+      phenx:
+        variableId: PX081501060000
+        redcapName: multiple_face_cheek_pain
+        originalQuestion: (During the past 6 months) Did you have a dull, aching pain across your face
+          or cheek more than once? Do not count sinus pain.
+  - id: PX081501070000
+    fieldType: radio
+    question: When you have this pain, does it come and go or is it continuous and uninterrupted?
+    options:
+    - id: '1'
+      value: Come and go
+    - id: '2'
+      value: Continuous/uninterrupted
+    - id: '8'
+      value: Other
+    - id: '9'
+      value: DK (Don't Know)
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX081501060000
+        operator: equals
+        expected: '1'
+    _sourceData:
+      phenx:
+        variableId: PX081501070000
+        redcapName: face_cheek_pain_continuous
+        originalQuestion: When you have this pain, does it come and go or is it continuous and uninterrupted?
+        branchingLogic: '[multiple_face_cheek_pain] = ''1'''
+  - id: PX081501080000
+    fieldType: text
+    question: On a scale of 1-10, where 1 is mild and 10 is severe, how would you rate this pain at its
+      worst?
+    inputType: number
+    validators:
+    - type: number
+    - type: numberBetween
+      params:
+      - 1.0
+      - 10.0
+    rules:
+    - effect: visible
+      logic: AND
+      conditions:
+      - targetId: PX081501060000
+        operator: equals
+        expected: '1'
+    _sourceData:
+      phenx:
+        variableId: PX081501080000
+        redcapName: face_cheek_pain_rating
+        originalQuestion: On a scale of 1-10, where 1 is mild and 10 is severe, how would you rate this
+          pain at its worst?
+        branchingLogic: '[multiple_face_cheek_pain] = ''1'''

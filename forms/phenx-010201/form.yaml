@@ -1,0 +1,65 @@
+id: phenx-010201
+title: Birthplace
+description: The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health;
+  official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+_sourceData:
+  phenx:
+    protocolId: '010201'
+    title: Birthplace
+    url: https://www.phenxtoolkit.org/protocols/view/10201
+    doi: https://doi.org/10.82568/phenx_toolkit/010201
+    protocolReleaseDate: '2009-02-06'
+    instrument: https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX010201.zip
+    instrumentSha256: '7dc0ee092d879189e542da22f52218daf507fa98aad0e3dbedb4890429c92ac9'
+    retrievedOn: '2026-11-28'
+    originalSource: 'U.S. Census Bureau. (2008). American Community Survey (ACS), 2008. Washington, DC:
+      Author. Question number: Person 1, #7.'
+    originalQuestionnaireUrl: https://www2.census.gov/programs-surveys/acs/methodology/questionnaires/2008/quest08.pdf
+    originalRights: The underlying item was published by the U.S. Census Bureau as author of the 2008
+      American Community Survey. U.S. government works are public domain in the United States under 17
+      USC 105.
+    originalRightsUrl: https://www.govinfo.gov/link/uscode/17/105
+    license: https://creativecommons.org/licenses/by/4.0/
+    licenseNoticeUrl: https://www.phenxtoolkit.org/resources/download
+    attribution: The Web-based PhenX Toolkit currently receives funding from the National Institutes of
+      Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+    adaptations:
+    - Converted the English REDCap instrument to native eSheet fields and omitted its administrative record
+      ID.
+    - Kept the REDCap option identifiers beginning with UNDEFINED_CODE verbatim. These identifiers distinguish
+      labeled choices within each field.
+    loinc:
+    - '63046-7'
+  redcap:
+    administrativeRecord: phenx_birthplace_record_id
+pages:
+- id: survey
+  fields:
+  - id: PX010201010000
+    fieldType: radio
+    question: Where were you born?
+    options:
+    - id: UNDEFINED_CODE
+      value: In the United States
+    - id: UNDEFINED_CODE_1
+      value: Outside the United States
+    _sourceData:
+      phenx:
+        variableId: PX010201010000
+        redcapName: birthplace
+        originalQuestion: Where were you born?
+        sourcePlaceholderCodes:
+        - UNDEFINED_CODE
+        - UNDEFINED_CODE_1
+  - id: PX010201020000
+    fieldType: text
+    question: Where were you born?  In the United States - Print name of state.  Outside the United States
+      - Print U.S. Territory (e.g., Puerto Rico, U.S. Virgin Islands, Guam) or name of foreign country
+      etc.
+    _sourceData:
+      phenx:
+        variableId: PX010201020000
+        redcapName: birthplace_location
+        originalQuestion: Where were you born?  In the United States - Print name of state.  Outside the
+          United States - Print U.S. Territory (e.g., Puerto Rico, U.S. Virgin Islands, Guam) or name
+          of foreign country etc.

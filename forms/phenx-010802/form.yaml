@@ -1,0 +1,46 @@
+id: phenx-010802
+title: Current Address
+description: The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health;
+  official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+_sourceData:
+  phenx:
+    protocolId: '010802'
+    title: Current Address
+    url: https://www.phenxtoolkit.org/protocols/view/10802
+    doi: https://doi.org/10.82568/phenx_toolkit/010802
+    protocolReleaseDate: '2024-09-16'
+    instrument: https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX010802.zip
+    instrumentSha256: e3be8433054f0c5f98fb7ef78bfee1f08a37e9c461eb2dab2f22ef9a30172271
+    retrievedOn: '2026-11-28'
+    originalSource: 'Centers for Disease Control and Prevention, National Center for Health Statistics.
+      National Health and Nutritional Examination Survey (NHANES) 2019-2020. Screener Module 1 (Question
+      SCQ.070a ). Hyattsville, MD: U.S. Department of Health and Human Services, Centers for Disease Control
+      and Prevention.'
+    originalQuestionnaireUrl: https://wwwn.cdc.gov/nchs/nhanes/
+    originalRights: NCHS identifies federal agency materials as generally in the public domain and provides
+      a citation for NHANES survey questions. This example uses the CDC/NCHS items identified in the protocol
+      source.
+    originalRightsUrl: https://wwwn.cdc.gov/Nchs/Nhanes/Nhanescitation.Aspx
+    license: https://creativecommons.org/licenses/by/4.0/
+    licenseNoticeUrl: https://www.phenxtoolkit.org/resources/download
+    attribution: The Web-based PhenX Toolkit currently receives funding from the National Institutes of
+      Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+    adaptations:
+    - Converted the English REDCap instrument to native eSheet fields and omitted its administrative record
+      ID.
+  redcap:
+    administrativeRecord: address_record_id
+pages:
+- id: survey
+  fields:
+  - id: PX010802010000
+    fieldType: text
+    question: 'Please tell me your complete physical street address.  {#} {DIRECTION} {STREET NAME} {STREET/ROAD/AVENUE}
+      {DIRECTION} {#} {PO BOX} {RURAL ROUTE #} {RURAL ROUTEBOX} {CITY} {STATE} {ZIP}'
+    _sourceData:
+      phenx:
+        variableId: PX010802010000
+        redcapName: address_physical
+        originalQuestion: 'Please tell me your complete physical street address.  {#} {DIRECTION} {STREET
+          NAME} {STREET/ROAD/AVENUE} {DIRECTION} {#} {PO BOX} {RURAL ROUTE #} {RURAL ROUTEBOX} {CITY}
+          {STATE} {ZIP}'

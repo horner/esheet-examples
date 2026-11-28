@@ -1,0 +1,610 @@
+id: phenx-540101
+title: Community Risk and Protective Factors
+description: The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health;
+  official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+_sourceData:
+  phenx:
+    protocolId: '540101'
+    title: Community Risk and Protective Factors
+    url: https://www.phenxtoolkit.org/protocols/view/540101
+    doi: https://doi.org/10.82568/phenx_toolkit/540101
+    protocolReleaseDate: '2012-02-24'
+    instrument: https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX540101.zip
+    instrumentSha256: d63d6835be36343011bae2aa2707e54b09b918bf04b7aeedd348c9ea08335204
+    retrievedOn: '2026-11-28'
+    originalSource: Arthur, M. W., Briney, J. S., Hawkins, J. D., Abbott, R. D., Brooke-Weiss, B. L.,
+      & Catalano, R. F. (2007). Measuring risk and protection in communities using the Communities That
+      Care Youth Survey. Evaluation and Program Planning, 30 (2), 197-211. Substance Abuse and Mental
+      Health Services Administration. (2004). Communities That Care (CTC) Youth Survey. Substance Abuse
+      and Mental Health Services Administration. (2011). Communities That Care Normative Database (CTC
+      NDB).
+    originalQuestionnaireUrl: https://www.phenxtoolkit.org/protocols/view/540101#tabsource
+    originalRights: The instrument is identified as public domain in the PhenX protocol. The survey developers
+      also describe the Communities That Care Youth Survey as public domain.
+    originalRightsUrl: https://pmc.ncbi.nlm.nih.gov/articles/PMC2851016/
+    license: https://creativecommons.org/licenses/by/4.0/
+    licenseNoticeUrl: https://www.phenxtoolkit.org/resources/download
+    attribution: The Web-based PhenX Toolkit currently receives funding from the National Institutes of
+      Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+    adaptations:
+    - Converted the English REDCap instrument to native eSheet fields and omitted its administrative record
+      ID.
+    hpo:
+    - HP:0030858
+  redcap:
+    administrativeRecord: get_record_id
+pages:
+- id: survey
+  fields:
+  - id: PX540101010000
+    fieldType: radio
+    question: If you wanted to get some beer, wine, or hard liquor (for example, vodka, whiskey, or gin),
+      how easy would it be for you to get some?
+    options:
+    - id: '1'
+      value: Very hard
+    - id: '2'
+      value: Sort of hard
+    - id: '3'
+      value: Sort of easy
+    - id: '4'
+      value: Very easy
+    _sourceData:
+      phenx:
+        variableId: PX540101010000
+        redcapName: get_beer_wine_liquor
+        originalQuestion: If you wanted to get some beer, wine, or hard liquor (for example, vodka, whiskey,
+          or gin), how easy would it be for you to get some?
+  - id: PX540101020000
+    fieldType: radio
+    question: If you wanted to get some cigarettes, how easy would it be for you to get some?
+    options:
+    - id: '1'
+      value: Very hard
+    - id: '2'
+      value: Sort of hard
+    - id: '3'
+      value: Sort of easy
+    - id: '4'
+      value: Very easy
+    _sourceData:
+      phenx:
+        variableId: PX540101020000
+        redcapName: get_cigarettes
+        originalQuestion: If you wanted to get some cigarettes, how easy would it be for you to get some?
+  - id: PX540101030000
+    fieldType: radio
+    question: If a kid smoked marijuana in your neighborhood, would he or she be caught by the police?
+    options:
+    - id: '4'
+      value: NO!
+    - id: '3'
+      value: 'no'
+    - id: '2'
+      value: 'yes'
+    - id: '1'
+      value: YES!
+    _sourceData:
+      phenx:
+        variableId: PX540101030000
+        redcapName: kid_smoked_marijuana_get_caught
+        originalQuestion: If a kid smoked marijuana in your neighborhood, would he or she be caught by
+          the police?
+  - id: PX540101040000
+    fieldType: radio
+    question: If you wanted to get a drug like cocaine, LSD, or amphetamines, how easy would it be for
+      you to get some?
+    options:
+    - id: '1'
+      value: Very hard
+    - id: '2'
+      value: Sort of hard
+    - id: '3'
+      value: Sort of easy
+    - id: '4'
+      value: Very easy
+    _sourceData:
+      phenx:
+        variableId: PX540101040000
+        redcapName: get_cocaine_lsd_amphetamines
+        originalQuestion: If you wanted to get a drug like cocaine, LSD, or amphetamines, how easy would
+          it be for you to get some?
+  - id: PX540101050000
+    fieldType: radio
+    question: If a kid drank some beer, wine, or hard liquor (for example, vodka, whiskey, or gin) in
+      your neighborhood, would he or she be caught by the police?
+    options:
+    - id: '4'
+      value: NO!
+    - id: '3'
+      value: 'no'
+    - id: '2'
+      value: 'yes'
+    - id: '1'
+      value: YES!
+    _sourceData:
+      phenx:
+        variableId: PX540101050000
+        redcapName: kid_drank_get_caught
+        originalQuestion: If a kid drank some beer, wine, or hard liquor (for example, vodka, whiskey,
+          or gin) in your neighborhood, would he or she be caught by the police?
+  - id: PX540101060000
+    fieldType: radio
+    question: If you wanted to get a handgun, how easy would it be for you to get one?
+    options:
+    - id: '1'
+      value: Very hard
+    - id: '2'
+      value: Sort of hard
+    - id: '3'
+      value: Sort of easy
+    - id: '4'
+      value: Very easy
+    _sourceData:
+      phenx:
+        variableId: PX540101060000
+        redcapName: get_handgun
+        originalQuestion: If you wanted to get a handgun, how easy would it be for you to get one?
+  - id: PX540101070000
+    fieldType: radio
+    question: If a kid carried a handgun in your neighborhood would he or she be caught by the police?
+    options:
+    - id: '4'
+      value: NO!
+    - id: '3'
+      value: 'no'
+    - id: '2'
+      value: 'yes'
+    - id: '1'
+      value: YES!
+    _sourceData:
+      phenx:
+        variableId: PX540101070000
+        redcapName: kid_carried_handgun_get_caught
+        originalQuestion: If a kid carried a handgun in your neighborhood would he or she be caught by
+          the police?
+  - id: PX540101080000
+    fieldType: radio
+    question: If you wanted to get some marijuana, how easy would it be for you to get some?
+    options:
+    - id: '1'
+      value: Very hard
+    - id: '2'
+      value: Sort of hard
+    - id: '3'
+      value: Sort of easy
+    - id: '4'
+      value: Very easy
+    _sourceData:
+      phenx:
+        variableId: PX540101080000
+        redcapName: marijuana_how_easy_for_you
+        originalQuestion: If you wanted to get some marijuana, how easy would it be for you to get some?
+  - id: PX540101090000
+    fieldType: radio
+    question: If a kid smoked a cigarette in your neighborhood would he or she be caught by the police?
+    options:
+    - id: '4'
+      value: NO!
+    - id: '3'
+      value: 'no'
+    - id: '2'
+      value: 'yes'
+    - id: '1'
+      value: YES!
+    _sourceData:
+      phenx:
+        variableId: PX540101090000
+        redcapName: kid_smoked_cigarette_get_caught
+        originalQuestion: If a kid smoked a cigarette in your neighborhood would he or she be caught by
+          the police?
+  - id: PX540101100100
+    fieldType: radio
+    question: 'How wrong would most adults (over 21) in your neighborhood think it is for kids your age:
+      to use marijuana?'
+    options:
+    - id: '1'
+      value: Very wrong
+    - id: '2'
+      value: Wrong
+    - id: '3'
+      value: A little bit wrong
+    - id: '4'
+      value: Not wrong at all
+    _sourceData:
+      phenx:
+        variableId: PX540101100100
+        redcapName: adults_attitude_kid_using_marijuana
+        originalQuestion: 'How wrong would most adults (over 21) in your neighborhood think it is for
+          kids your age: to use marijuana?'
+  - id: PX540101100200
+    fieldType: radio
+    question: 'How wrong would most adults (over 21) in your neighborhood think it is for kids your age:
+      to drink alcohol?'
+    options:
+    - id: '1'
+      value: Very wrong
+    - id: '2'
+      value: Wrong
+    - id: '3'
+      value: A little bit wrong
+    - id: '4'
+      value: Not wrong at all
+    _sourceData:
+      phenx:
+        variableId: PX540101100200
+        redcapName: adults_attitude_kid_using_alcohol
+        originalQuestion: 'How wrong would most adults (over 21) in your neighborhood think it is for
+          kids your age: to drink alcohol?'
+  - id: PX540101100300
+    fieldType: radio
+    question: 'How wrong would most adults (over 21) in your neighborhood think it is for kids your age:
+      to smoke cigarettes?'
+    options:
+    - id: '1'
+      value: Very wrong
+    - id: '2'
+      value: Wrong
+    - id: '3'
+      value: A little bit wrong
+    - id: '4'
+      value: Not wrong at all
+    _sourceData:
+      phenx:
+        variableId: PX540101100300
+        redcapName: adults_attitude_kid_using_cigarettes
+        originalQuestion: 'How wrong would most adults (over 21) in your neighborhood think it is for
+          kids your age: to smoke cigarettes?'
+  - id: PX540101110000
+    fieldType: radio
+    question: If I had to move, I would miss the neighborhood I now live in.
+    options:
+    - id: '4'
+      value: NO!
+    - id: '3'
+      value: 'no'
+    - id: '2'
+      value: 'yes'
+    - id: '1'
+      value: YES!
+    _sourceData:
+      phenx:
+        variableId: PX540101110000
+        redcapName: would_miss_the_neighborhood
+        originalQuestion: If I had to move, I would miss the neighborhood I now live in.
+  - id: PX540101120000
+    fieldType: radio
+    question: My neighbors notice when I am doing a good job and let me know about it.
+    options:
+    - id: '1'
+      value: NO!
+    - id: '2'
+      value: 'no'
+    - id: '3'
+      value: 'yes'
+    - id: '4'
+      value: YES!
+    _sourceData:
+      phenx:
+        variableId: PX540101120000
+        redcapName: neighbors_notice_good_job
+        originalQuestion: My neighbors notice when I am doing a good job and let me know about it.
+  - id: PX540101130000
+    fieldType: radio
+    question: I like my neighborhood.
+    options:
+    - id: '4'
+      value: NO!
+    - id: '3'
+      value: 'no'
+    - id: '2'
+      value: 'yes'
+    - id: '1'
+      value: YES!
+    _sourceData:
+      phenx:
+        variableId: PX540101130000
+        redcapName: like_my_neighborhood
+        originalQuestion: I like my neighborhood.
+  - id: PX540101140000
+    fieldType: radio
+    question: There are lots of adults in my neighborhood I could talk to about something important.
+    options:
+    - id: '1'
+      value: NO!
+    - id: '2'
+      value: 'no'
+    - id: '3'
+      value: 'yes'
+    - id: '4'
+      value: YES!
+    _sourceData:
+      phenx:
+        variableId: PX540101140000
+        redcapName: talk_to_adults_in_neighborhood
+        originalQuestion: There are lots of adults in my neighborhood I could talk to about something
+          important.
+  - id: PX540101150100
+    fieldType: radio
+    question: How much do each of the following statements describe your neighborhood? Crime and/or drug
+      selling
+    options:
+    - id: '1'
+      value: NO!
+    - id: '2'
+      value: 'no'
+    - id: '3'
+      value: 'yes'
+    - id: '4'
+      value: YES!
+    _sourceData:
+      phenx:
+        variableId: PX540101150100
+        redcapName: statements_describe_neighborhood_crime
+        originalQuestion: How much do each of the following statements describe your neighborhood? Crime
+          and/or drug selling
+  - id: PX540101150200
+    fieldType: radio
+    question: How much do each of the following statements describe your neighborhood? Fights
+    options:
+    - id: '1'
+      value: NO!
+    - id: '2'
+      value: 'no'
+    - id: '3'
+      value: 'yes'
+    - id: '4'
+      value: YES!
+    _sourceData:
+      phenx:
+        variableId: PX540101150200
+        redcapName: statements_describe_neighborhood_fights
+        originalQuestion: How much do each of the following statements describe your neighborhood? Fights
+  - id: PX540101150300
+    fieldType: radio
+    question: How much do each of the following statements describe your neighborhood? Lots of empty or
+      abandoned buildings
+    options:
+    - id: '1'
+      value: NO!
+    - id: '2'
+      value: 'no'
+    - id: '3'
+      value: 'yes'
+    - id: '4'
+      value: YES!
+    _sourceData:
+      phenx:
+        variableId: PX540101150300
+        redcapName: statements_describe_neighborhood_abandoned_buildings
+        originalQuestion: How much do each of the following statements describe your neighborhood? Lots
+          of empty or abandoned buildings
+  - id: PX540101150400
+    fieldType: radio
+    question: How much do each of the following statements describe your neighborhood? Lots of graffiti
+    options:
+    - id: '1'
+      value: NO!
+    - id: '2'
+      value: 'no'
+    - id: '3'
+      value: 'yes'
+    - id: '4'
+      value: YES!
+    _sourceData:
+      phenx:
+        variableId: PX540101150400
+        redcapName: statements_describe_neighborhood_graffiti
+        originalQuestion: How much do each of the following statements describe your neighborhood? Lots
+          of graffiti
+  - id: PX540101160000
+    fieldType: radio
+    question: How many times have you changed homes since kindergarten?
+    options:
+    - id: '1'
+      value: Never
+    - id: '2'
+      value: One or two times
+    - id: '3'
+      value: Three or four times
+    - id: '4'
+      value: Five or six times
+    - id: '5'
+      value: Seven or more times
+    _sourceData:
+      phenx:
+        variableId: PX540101160000
+        redcapName: times_changed_homes_since_kindergarten
+        originalQuestion: How many times have you changed homes since kindergarten?
+  - id: PX540101170000
+    fieldType: radio
+    question: There are people in my neighborhood who are proud of me when I do something well.
+    options:
+    - id: '1'
+      value: NO!
+    - id: '2'
+      value: 'no'
+    - id: '3'
+      value: 'yes'
+    - id: '4'
+      value: YES!
+    _sourceData:
+      phenx:
+        variableId: PX540101170000
+        redcapName: people_in_neighborhood_proud
+        originalQuestion: There are people in my neighborhood who are proud of me when I do something
+          well.
+  - id: PX540101180100
+    fieldType: radio
+    question: Which of the following activities for people your age are available in your community? Sports
+      teams
+    options:
+    - id: '4'
+      value: 'Yes'
+    - id: '1'
+      value: 'No'
+    _sourceData:
+      phenx:
+        variableId: PX540101180100
+        redcapName: activities_in_community_sports_teams
+        originalQuestion: Which of the following activities for people your age are available in your
+          community? Sports teams
+  - id: PX540101180200
+    fieldType: radio
+    question: Which of the following activities for people your age are available in your community? Scouting
+    options:
+    - id: '4'
+      value: 'Yes'
+    - id: '1'
+      value: 'No'
+    _sourceData:
+      phenx:
+        variableId: PX540101180200
+        redcapName: activities_in_community_scouting
+        originalQuestion: Which of the following activities for people your age are available in your
+          community? Scouting
+  - id: PX540101180300
+    fieldType: radio
+    question: Which of the following activities for people your age are available in your community? Boys
+      and girls clubs
+    options:
+    - id: '4'
+      value: 'Yes'
+    - id: '1'
+      value: 'No'
+    _sourceData:
+      phenx:
+        variableId: PX540101180300
+        redcapName: activities_in_community_boysgirls_clubs
+        originalQuestion: Which of the following activities for people your age are available in your
+          community? Boys and girls clubs
+  - id: PX540101180400
+    fieldType: radio
+    question: Which of the following activities for people your age are available in your community? 4-H
+      clubs
+    options:
+    - id: '4'
+      value: 'Yes'
+    - id: '1'
+      value: 'No'
+    _sourceData:
+      phenx:
+        variableId: PX540101180400
+        redcapName: activities_in_community_4h_clubs
+        originalQuestion: Which of the following activities for people your age are available in your
+          community? 4-H clubs
+  - id: PX540101180500
+    fieldType: radio
+    question: Which of the following activities for people your age are available in your community? Service
+      Clubs
+    options:
+    - id: '4'
+      value: 'Yes'
+    - id: '1'
+      value: 'No'
+    _sourceData:
+      phenx:
+        variableId: PX540101180500
+        redcapName: activities_in_community_service_clubs
+        originalQuestion: Which of the following activities for people your age are available in your
+          community? Service Clubs
+  - id: PX540101190000
+    fieldType: radio
+    question: Have you changed schools (including changing from elementary to middle or middle to high
+      school) in the past year?
+    options:
+    - id: '1'
+      value: 'No'
+    - id: '3'
+      value: 'Yes'
+    _sourceData:
+      phenx:
+        variableId: PX540101190000
+        redcapName: changed_schools_in_past_year
+        originalQuestion: Have you changed schools (including changing from elementary to middle or middle
+          to high school) in the past year?
+  - id: PX540101200000
+    fieldType: radio
+    question: I feel safe in my neighborhood.
+    options:
+    - id: '4'
+      value: NO!
+    - id: '3'
+      value: 'no'
+    - id: '2'
+      value: 'yes'
+    - id: '1'
+      value: YES!
+    _sourceData:
+      phenx:
+        variableId: PX540101200000
+        redcapName: feel_safe_in_neighborhood
+        originalQuestion: I feel safe in my neighborhood.
+  - id: PX540101210000
+    fieldType: radio
+    question: How many times have you changed schools (including changing from elementary to middle or
+      middle to high school) since kindergarten?
+    options:
+    - id: '1'
+      value: Never
+    - id: '2'
+      value: One or two times
+    - id: '3'
+      value: Three or four times
+    - id: '4'
+      value: Five or six times
+    - id: '5'
+      value: Seven or more times
+    _sourceData:
+      phenx:
+        variableId: PX540101210000
+        redcapName: changed_schools_since_kindergarten
+        originalQuestion: How many times have you changed schools (including changing from elementary
+          to middle or middle to high school) since kindergarten?
+  - id: PX540101220000
+    fieldType: radio
+    question: I'd like to get out of my neighborhood.
+    options:
+    - id: '1'
+      value: NO!
+    - id: '2'
+      value: 'no'
+    - id: '3'
+      value: 'yes'
+    - id: '4'
+      value: YES!
+    _sourceData:
+      phenx:
+        variableId: PX540101220000
+        redcapName: like_get_out_of_neighborhood
+        originalQuestion: I'd like to get out of my neighborhood.
+  - id: PX540101230000
+    fieldType: radio
+    question: Have you changed homes in the past year?
+    options:
+    - id: '1'
+      value: 'No'
+    - id: '3'
+      value: 'Yes'
+    _sourceData:
+      phenx:
+        variableId: PX540101230000
+        redcapName: changed_homes_in_past_year
+        originalQuestion: Have you changed homes in the past year?
+  - id: PX540101240000
+    fieldType: radio
+    question: There are people in my neighborhood who encourage me to do my best.
+    options:
+    - id: '1'
+      value: NO!
+    - id: '2'
+      value: 'no'
+    - id: '3'
+      value: 'yes'
+    - id: '4'
+      value: YES!
+    _sourceData:
+      phenx:
+        variableId: PX540101240000
+        redcapName: people_in_neighborhood_who_encourage
+        originalQuestion: There are people in my neighborhood who encourage me to do my best.

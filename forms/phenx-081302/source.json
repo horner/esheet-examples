@@ -1,0 +1,20 @@
+{
+  "protocolId": "081302",
+  "title": "Professional Dental Care",
+  "url": "https://www.phenxtoolkit.org/protocols/view/81302",
+  "doi": "https://doi.org/10.82568/phenx_toolkit/081302",
+  "protocolReleaseDate": "2024-09-16",
+  "instrument": "https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX081302.zip",
+  "instrumentSha256": "b3c818426eceed08500a10d6d296373dbdc7afe998fb7ed9d62f17129037ab71",
+  "retrievedOn": "2026-11-28",
+  "originalSource": "Centers for Disease Control and Prevention, National Center for Health Statistics. National Health and Nutritional Examination Survey (NHANES) 2019-2020. Oral Health (Question OHQ.030 and OHQ.033). Hyattsville, MD: U.S. Department of Health and Human Services, Centers for Disease Control and Prevention.",
+  "originalQuestionnaireUrl": "https://wwwn.cdc.gov/nchs/nhanes/",
+  "originalRights": "NCHS identifies federal agency materials as generally in the public domain and provides a citation for NHANES survey questions. This example uses the CDC/NCHS items identified in the protocol source.",
+  "originalRightsUrl": "https://wwwn.cdc.gov/Nchs/Nhanes/Nhanescitation.Aspx",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseNoticeUrl": "https://www.phenxtoolkit.org/resources/download",
+  "attribution": "The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.",
+  "adaptations": [
+    "Converted the English REDCap instrument to native eSheet fields and omitted its administrative record ID."
+  ]
+}

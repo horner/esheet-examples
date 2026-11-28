@@ -1,0 +1,74 @@
+id: phenx-200201
+title: Ear Infections (Otitis Media)
+description: The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health;
+  official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+_sourceData:
+  phenx:
+    protocolId: '200201'
+    title: Ear Infections (Otitis Media)
+    url: https://www.phenxtoolkit.org/protocols/view/200201
+    doi: https://doi.org/10.82568/phenx_toolkit/200201
+    protocolReleaseDate: '2010-10-08'
+    instrument: https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX200201.zip
+    instrumentSha256: b75b394c65ec8abf18341cbfe5ef8f27381814fddfc0c50195880e264ce8da6c
+    retrievedOn: '2026-11-28'
+    originalSource: 'Centers for Disease Control and Prevention (CDC), National Center for Health Statistics
+      (NCHS). (2009–2010). National Health and Nutrition Examination Survey. Audiometry Procedures Manual.
+      Hyattsville, MD: U.S. Department of Health and Human Services, Centers for Disease Control and Prevention.'
+    originalQuestionnaireUrl: https://wwwn.cdc.gov/nchs/nhanes/
+    originalRights: NCHS identifies federal agency materials as generally in the public domain and provides
+      a citation for NHANES survey questions. This example uses the CDC/NCHS items identified in the protocol
+      source.
+    originalRightsUrl: https://wwwn.cdc.gov/Nchs/Nhanes/Nhanescitation.Aspx
+    license: https://creativecommons.org/licenses/by/4.0/
+    licenseNoticeUrl: https://www.phenxtoolkit.org/resources/download
+    attribution: The Web-based PhenX Toolkit currently receives funding from the National Institutes of
+      Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+    adaptations:
+    - Converted the English REDCap instrument to native eSheet fields and omitted its administrative record
+      ID.
+    loinc:
+    - '62979-0'
+    hpo:
+    - HP:0000388
+  redcap:
+    administrativeRecord: phenx_ear_infections_otitis_media_record_id
+pages:
+- id: survey
+  fields:
+  - id: PX200201010000
+    fieldType: radio
+    question: '{Have you/Has Sample Person} ever had 3 or more ear infections?'
+    options:
+    - id: '1'
+      value: 'Yes'
+    - id: '2'
+      value: 'No'
+    - id: '7'
+      value: Refused
+    - id: '9'
+      value: Don't Know
+    _sourceData:
+      phenx:
+        variableId: PX200201010000
+        redcapName: three_or_more_ear_infections
+        originalQuestion: '{Have you/Has Sample Person} ever had 3 or more ear infections?'
+  - id: PX200201020000
+    fieldType: radio
+    question: '{Have you/Has Sample Person} ever had a tube placed in {your/his/her} ear to drain the
+      fluid from {your/his/her} ear?'
+    options:
+    - id: '1'
+      value: 'Yes'
+    - id: '2'
+      value: 'No'
+    - id: '7'
+      value: Refused
+    - id: '9'
+      value: Don't Know
+    _sourceData:
+      phenx:
+        variableId: PX200201020000
+        redcapName: tubes_in_ears
+        originalQuestion: '{Have you/Has Sample Person} ever had a tube placed in {your/his/her} ear to
+          drain the fluid from {your/his/her} ear?'

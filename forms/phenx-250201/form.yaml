@@ -1,0 +1,710 @@
+id: phenx-250201
+title: Auditory Perception and Noise Exposure
+description: The Web-based PhenX Toolkit currently receives funding from the National Institutes of Health;
+  official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+_sourceData:
+  phenx:
+    protocolId: '250201'
+    title: Auditory Perception and Noise Exposure
+    url: https://www.phenxtoolkit.org/protocols/view/250201
+    doi: https://doi.org/10.82568/phenx_toolkit/250201
+    protocolReleaseDate: '2018-07-02'
+    instrument: https://www.phenxtoolkit.org/toolkit_content/redcap_zip/PX250201.zip
+    instrumentSha256: '68596a3b091dffaa5dd31373ed8511bd7798bfa8b3fc177a5a8d1fe382fcc701'
+    retrievedOn: '2026-11-28'
+    originalSource: 'Centers for Disease Control and Prevention, National Center for Health Statistics.
+      National Health and Nutrition Examination Survey Questionnaire ( SP) AUDIOMETRY - AUQ Target Group:
+      SPs 1+, 2011, Items AUQ.060 through AUQ.380.'
+    originalQuestionnaireUrl: https://wwwn.cdc.gov/nchs/nhanes/
+    originalRights: NCHS identifies federal agency materials as generally in the public domain and provides
+      a citation for NHANES survey questions. This example uses the CDC/NCHS items identified in the protocol
+      source.
+    originalRightsUrl: https://wwwn.cdc.gov/Nchs/Nhanes/Nhanescitation.Aspx
+    license: https://creativecommons.org/licenses/by/4.0/
+    licenseNoticeUrl: https://www.phenxtoolkit.org/resources/download
+    attribution: The Web-based PhenX Toolkit currently receives funding from the National Institutes of
+      Health; official current and archived versions of the PhenX Toolkit are available at www.phenxtoolkit.org.
+    adaptations:
+    - Converted the English REDCap instrument to native eSheet fields and omitted its administrative record
+      ID.
+  redcap:
+    administrativeRecord: PhenX_-_Auditory_Perception_and_Noise_Exposure_record_id
+pages:
+- id: survey
+  fields:
+  - id: PX250201010000
+    fieldType: radio
+    question: Which statement best describes {your/SP's} hearing (without a hearing aid or other listening
+      devices)? Would you say {your/his/her} hearing is excellent, good, that {you have/s/he has} a little
+      trouble, moderate trouble, a lot of trouble, or {are you/is s/he} deaf?
+    options:
+    - id: '1'
+      value: EXCELLENT
+    - id: '2'
+      value: GOOD
+    - id: '3'
+      value: A LITTLE TROUBLE
+    - id: '4'
+      value: MODERATE HEARING TROUBLE
+    - id: '5'
+      value: A LOT OF TROUBLE
+    - id: '6'
+      value: DEAF
+    - id: '77'
+      value: REFUSED
+    - id: '99'
+      value: DON'T KNOW
+    _sourceData:
+      phenx:
+        variableId: PX250201010000
+        redcapName: Auditory_Perception_Noise_Exposure_Hearing_Rating
+        originalQuestion: Which statement best describes {your/SP's} hearing (without a hearing aid or
+          other listening devices)? Would you say {your/his/her} hearing is excellent, good, that {you
+          have/s/he has} a little trouble, moderate trouble, a lot of trouble, or {are you/is s/he} deaf?
+  - id: PX250201020000
+    fieldType: radio
+    question: Can {you/SP} usually hear and understand what a person says without seeing his or her face
+      if that person whispers to {you/him/her} from across a quiet room?
+    options:
+    - id: '1'
+      value: 'YES'
+    - id: '2'
+      value: 'NO'
+    - id: '7'
+      value: REFUSED
+    - id: '9'
+      value: DON'T KNOW
+    _sourceData:
+      phenx:
+        variableId: PX250201020000
+        redcapName: Auditory_Perception_Noise_Exposure_Hearing_Without_Face_Whisper
+        originalQuestion: Can {you/SP} usually hear and understand what a person says without seeing his
+          or her face if that person whispers to {you/him/her} from across a quiet room?
+  - id: PX250201030000
+    fieldType: radio
+    question: Can {you/SP} usually hear and understand what a person says without seeing his or her face
+      if that person talks in a normal voice to {you/him/her} from across a quiet room?
+    options:
+    - id: '1'
+      value: 'YES'
+    - id: '2'
+      value: 'NO'
+    - id: '7'
+      value: REFUSED
+    - id: '9'
+      value: DON'T KNOW
+    _sourceData:
+      phenx:
+        variableId: PX250201030000
+        redcapName: Auditory_Perception_Noise_Exposure_Hearing_Without_Face_Normal_Voice
+        originalQuestion: Can {you/SP} usually hear and understand what a person says without seeing his
+          or her face if that person talks in a normal voice to {you/him/her} from across a quiet room?
+  - id: PX250201040000
+    fieldType: radio
+    question: Can {you/SP} usually hear and understand what a person says without seeing his or her face
+      if that person shouts to {you/him/her} from across a quiet room?
+    options:
+    - id: '1'
+      value: 'YES'
+    - id: '2'
+      value: 'NO'
+    - id: '7'
+      value: REFUSED
+    - id: '9'
+      value: DON'T KNOW
+    _sourceData:
+      phenx:
+        variableId: PX250201040000
+        redcapName: Auditory_Perception_Noise_Exposure_Hearing_Without_Face_Shouting
+        originalQuestion: Can {you/SP} usually hear and understand what a person says without seeing his
+          or her face if that person shouts to {you/him/her} from across a quiet room?
+  - id: PX250201050000
+    fieldType: radio
+    question: 'Can {you/SP} usually hear and understand what a person says without seeing his or her face
+      if that person speaks loudly into {your/his/her} better ear? INTERVIEWER: IF THE INTERVIEWEE HEARS
+      BETTER IN ONE EAR THAN THE OTHER, RECORD THE RESPONSE FOR SPEAKING LOUDLY INTO THE BETTER EAR.'
+    options:
+    - id: '1'
+      value: 'YES'
+    - id: '2'
+      value: 'NO'
+    - id: '7'
+      value: REFUSED
+    - id: '9'
+      value: DON'T KNOW
+    _sourceData:
+      phenx:
+        variableId: PX250201050000
+        redcapName: Auditory_Perception_Noise_Exposure_Hearing_Without_Face_Better_Ear
+        originalQuestion: 'Can {you/SP} usually hear and understand what a person says without seeing
+          his or her face if that person speaks loudly into {your/his/her} better ear? INTERVIEWER: IF
+          THE INTERVIEWEE HEARS BETTER IN ONE EAR THAN THE OTHER, RECORD THE RESPONSE FOR SPEAKING LOUDLY
+          INTO THE BETTER EAR.'
+  - id: PX250201060000
+    fieldType: radio
+    question: How often {do you/does SP} find it difficult to follow a conversation if there is background
+      noise, for example, when other people are talking, TV or radio is on, or children are playing? Would
+      you say...
+    options:
+    - id: '1'
+      value: always
+    - id: '2'
+      value: usually
+    - id: '3'
+      value: about half the time
+    - id: '4'
+      value: seldom
+    - id: '5'
+      value: never
+    - id: '7'
+      value: REFUSED
+    - id: '9'
+      value: DON'T KNOW
+    _sourceData:
+      phenx:
+        variableId: PX250201060000
+        redcapName: Auditory_Perception_Noise_Exposure_Conversation_Background_Noise_Difficulty
+        originalQuestion: How often {do you/does SP} find it difficult to follow a conversation if there
+          is background noise, for example, when other people are talking, TV or radio is on, or children
+          are playing? Would you say...
+  - id: PX250201070000
+    fieldType: radio
+    question: How often does {your/SP's} hearing cause {you/him/her} to feel frustrated when talking to
+      members of {your/his/her} family or to friends? Would you say...
+    options:
+    - id: '1'
+      value: always
+    - id: '2'
+      value: usually
+    - id: '3'
+      value: about half the time
+    - id: '4'
+      value: seldom
+    - id: '5'
+      value: never
+    - id: '7'
+      value: REFUSED
+    - id: '9'
+      value: DON'T KNOW
+    _sourceData:
+      phenx:
+        variableId: PX250201070000
+        redcapName: Auditory_Perception_Noise_Exposure_Frustration
+        originalQuestion: How often does {your/SP's} hearing cause {you/him/her} to feel frustrated when
+          talking to members of {your/his/her} family or to friends? Would you say...
+  - id: PX250201080000
+    fieldType: radio
+    question: '{Have you/Has SP} ever had 3 = or more ear infections? Please include ear infections {you/he/she}
+      may have had when {you were/he was/she was} a child.'
+    options:
+    - id: '1'
+      value: 'YES'
+    - id: '2'
+      value: 'NO'
+    - id: '7'
+      value: REFUSED
+    - id: '9'
+      value: DON'T KNOW
+    _sourceData:
+      phenx:
+        variableId: PX250201080000
+        redcapName: Auditory_Perception_Noise_Exposure_Ear_Infections
+        originalQuestion: '{Have you/Has SP} ever had 3 = or more ear infections? Please include ear infections
+          {you/he/she} may have had when {you were/he was/she was} a child.'
+  - id: PX250201090000
+    fieldType: radio
+    question: '{Have you/Has SP} ever had a tube placed in {your/his/her} ear to drain the fluid from
+      {your/his/her} ear?'
+    options:
+    - id: '1'
+      value: 'YES'
+    - id: '2'
+      value: 'NO'
+    - id: '7'
+      value: REFUSED
+    - id: '9'
+      value: DON'T KNOW
+    _sourceData:
+      phenx:
+        variableId: PX250201090000
+        redcapName: Auditory_Perception_Noise_Exposure_Tube_Drain_Fluid
+        originalQuestion: '{Have you/Has SP} ever had a tube placed in {your/his/her} ear to drain the
+          fluid from {your/his/her} ear?'
+  - id: PX250201100000
+    fieldType: radio
+    question: A hearing test by a specialist is one that is done in a sound proof booth or room, or with
+      headphones. Hearing specialists include audiologists, ear nose and throat doctors, and trained technicians
+      or occupational nurses. When was the last time {you had/SP had} {your/his/her} hearing tested by
+      a hearing specialist? READ CATEGORIES IF NECESSARY
+    options:
+    - id: '1'
+      value: LESS THAN A YEAR AGO
+    - id: '2'
+      value: '1 YEAR TO 4 YEARS AGO'
+    - id: '3'
+      value: '5 TO 9 YEARS AGO'
+    - id: '4'
+      value: TEN OR MORE YEARS AGO
+    - id: '5'
+      value: NEVER
+    - id: '7'
+      value: REFUSED
+    - id: '9'
+      value: DON'T KNOW
+    _sourceData:
+      phenx:
+        variableId: PX250201100000
+        redcapName: Auditory_Perception_Noise_Exposure_Hearing_Specialist_Testing
+        originalQuestion: A hearing test by a specialist is one that is done in a sound proof booth or
+          room, or with headphones. Hearing specialists include audiologists, ear nose and throat doctors,
+          and trained technicians or occupational nurses. When was the last time {you had/SP had} {your/his/her}
+          hearing tested by a hearing specialist? READ CATEGORIES IF NECESSARY
+  - id: PX250201110000
+    fieldType: radio
+    question: '{Have you/Has SP} ever worn a hearing aid or cochlear implant?'
+    options:
+    - id: '1'
+      value: 'YES'
+    - id: '2'
+      value: 'NO'
+    - id: '7'
+      value: REFUSED
+    - id: '9'
+      value: DON'T KNOW
+    _sourceData:
+      phenx:
+        variableId: PX250201110000
+        redcapName: Auditory_Perception_Noise_Exposure_Hearing_Aid_Implant
+        originalQuestion: '{Have you/Has SP} ever worn a hearing aid or cochlear implant?'
+  - id: PX250201120000
+    fieldType: radio
+    question: 'Hearing Aid: A small electronic device that amplifies the sounds you hear. It is worn in
+      or behind the ear to help you hear. Cochlear Implant: A cochlear implant is an electrical device
+      that a surgeon puts in your ear. It helps you hear by sending sounds directly to the brain. It is
+      used only when you are almost totally deaf. Which was it? CODE ALL THAT APPLY'
+    options:
+    - id: '1'
+      value: A HEARING AID
+    - id: '2'
+      value: A COCHLEAR IMPLANT
+    - id: '7'
+      value: REFUSED
+    - id: '9'
+      value: DON'T KNOW
+    _sourceData:
+      phenx:
+        variableId: PX250201120000
+        redcapName: Auditory_Perception_Noise_Exposure_Hearing_Aid_Type
+        originalQuestion: 'Hearing Aid: A small electronic device that amplifies the sounds you hear.
+          It is worn in or behind the ear to help you hear. Cochlear Implant: A cochlear implant is an
+          electrical device that a surgeon puts in your ear. It helps you hear by sending sounds directly
+          to the brain. It is used only when you are almost totally deaf. Which was it? CODE ALL THAT
+          APPLY'
+  - id: PX250201130000
+    fieldType: radio
+    question: In the past 12 = months, how often {have you/has SP} worn a hearing aid?
+    options:
+    - id: '1'
+      value: always
+    - id: '2'
+      value: usually
+    - id: '3'
+      value: about half the time
+    - id: '4'
+      value: seldom
+    - id: '5'
+      value: never
+    - id: '7'
+      value: REFUSED
+    - id: '9'
+      value: DON'T KNOW
+    _sourceData:
+      phenx:
+        variableId: PX250201130000
+        redcapName: Auditory_Perception_Noise_Exposure_Hearing_Aid_Past_Year
+        originalQuestion: In the past 12 = months, how often {have you/has SP} worn a hearing aid?
+  - id: PX250201140000
+    fieldType: radio
+    question: '{Have you/Has SP} ever used assistive listening devices (ALDs), such as FM systems, closed-captioned
+      television, amplified telephone, relay services, or a sign-language interpreter?'
+    options:
+    - id: '1'
+      value: 'YES'
+    - id: '2'
+      value: 'NO'
+    - id: '7'
+      value: REFUSED
+    - id: '9'
+      value: DON'T KNOW
+    _sourceData:
+      phenx:
+        variableId: PX250201140000
+        redcapName: Auditory_Perception_Noise_Exposure_Assistive_Listening_Devices
+        originalQuestion: '{Have you/Has SP} ever used assistive listening devices (ALDs), such as FM
+          systems, closed-captioned television, amplified telephone, relay services, or a sign-language
+          interpreter?'
+  - id: PX250201150000
+    fieldType: radio
+    question: In the past 12 = months, {have you/has SP} been bothered by ringing, roaring, or buzzing
+      in {your/his/her} ears or head that lasts for 5 = minutes or more?
+    options:
+    - id: '1'
+      value: 'YES'
+    - id: '2'
+      value: 'NO'
+    - id: '7'
+      value: REFUSED
+    - id: '9'
+      value: DON'T KNOW
+    _sourceData:
+      phenx:
+        variableId: PX250201150000
+        redcapName: Auditory_Perception_Noise_Exposure_Ringing_Roaring_Buzzing_Past_Year
+        originalQuestion: In the past 12 = months, {have you/has SP} been bothered by ringing, roaring,
+          or buzzing in {your/his/her} ears or head that lasts for 5 = minutes or more?
+  - id: PX250201160000
+    fieldType: radio
+    question: How long {have you/has SP} been bothered by this ringing, roaring, or buzzing in {your/his/her}
+      ears or head? READ CATEGORIES IF NECESSARY
+    options:
+    - id: '1'
+      value: LESS THAN THREE MONTHS
+    - id: '2'
+      value: THREE MONTHS TO A YEAR
+    - id: '3'
+      value: '1 TO 4 YEARS'
+    - id: '4'
+      value: '5 TO 9 YEARS'
+    - id: '5'
+      value: TEN OR MORE YEARS
+    - id: '7'
+      value: REFUSED
+    - id: '9'
+      value: DON'T KNOW
+    _sourceData:
+      phenx:
+        variableId: PX250201160000
+        redcapName: Auditory_Perception_Noise_Exposure_Ringing_Roaring_Buzzing_History
+        originalQuestion: How long {have you/has SP} been bothered by this ringing, roaring, or buzzing
+          in {your/his/her} ears or head? READ CATEGORIES IF NECESSARY
+  - id: PX250201170000
+    fieldType: radio
+    question: In the past 12 = months, how often {have you/has SP} had this ringing, roaring, or buzzing
+      in {your/his/her} ears or head? Would you say...
+    options:
+    - id: '1'
+      value: almost always
+    - id: '2'
+      value: at least once a day
+    - id: '3'
+      value: at least once a week
+    - id: '4'
+      value: at least once a month
+    - id: '5'
+      value: less frequently than once a month
+    - id: '7'
+      value: REFUSED
+    - id: '9'
+      value: DON'T KNOW
+    _sourceData:
+      phenx:
+        variableId: PX250201170000
+        redcapName: Auditory_Perception_Noise_Exposure_Ringing_Roaring_Buzzing_Frequency
+        originalQuestion: In the past 12 = months, how often {have you/has SP} had this ringing, roaring,
+          or buzzing in {your/his/her} ears or head? Would you say...
+  - id: PX250201180000
+    fieldType: radio
+    question: '{Are you/Is SP} bothered by ringing, roaring, or buzzing in {your/his/her} ears or head
+      only after listening to loud sounds or loud music?'
+    options:
+    - id: '1'
+      value: 'YES'
+    - id: '2'
+      value: 'NO'
+    - id: '7'
+      value: REFUSED
+    - id: '9'
+      value: DON'T KNOW
+    _sourceData:
+      phenx:
+        variableId: PX250201180000
+        redcapName: Auditory_Perception_Noise_Exposure_Ringing_Roaring_Buzzing_Loud_Music_Sound
+        originalQuestion: '{Are you/Is SP} bothered by ringing, roaring, or buzzing in {your/his/her}
+          ears or head only after listening to loud sounds or loud music?'
+  - id: PX250201190000
+    fieldType: radio
+    question: '{Are you/Is SP} bothered by ringing, roaring, or buzzing in {your/his/her} ears or head
+      when going to sleep?'
+    options:
+    - id: '1'
+      value: 'YES'
+    - id: '2'
+      value: 'NO'
+    - id: '7'
+      value: REFUSED
+    - id: '9'
+      value: DON'T KNOW
+    _sourceData:
+      phenx:
+        variableId: PX250201190000
+        redcapName: Auditory_Perception_Noise_Exposure_Ringing_Roaring_Buzzing_Sleep
+        originalQuestion: '{Are you/Is SP} bothered by ringing, roaring, or buzzing in {your/his/her}
+          ears or head when going to sleep?'
+  - id: PX250201200000
+    fieldType: radio
+    question: How much of a problem is this ringing, roaring, or buzzing in {your/his/her} ears or head?
+    options:
+    - id: '1'
+      value: No problem
+    - id: '2'
+      value: A small problem
+    - id: '3'
+      value: A moderate problem
+    - id: '4'
+      value: A big problem
+    - id: '5'
+      value: A very big problem
+    - id: '7'
+      value: REFUSED
+    - id: '9'
+      value: DON'T KNOW
+    _sourceData:
+      phenx:
+        variableId: PX250201200000
+        redcapName: Auditory_Perception_Noise_Exposure_Ringing_Roaring_Buzzing_Problem_Rating
+        originalQuestion: How much of a problem is this ringing, roaring, or buzzing in {your/his/her}
+          ears or head?
+  - id: PX250201210000
+    fieldType: radio
+    question: This next question is about {your/SP's} use of firearms that {you/he/she} may have used
+      for target shooting, hunting, for {your/his/her} job or in military service. {Have you/Has SP} ever
+      used firearms for any reason?
+    options:
+    - id: '1'
+      value: 'YES'
+    - id: '2'
+      value: 'NO'
+    - id: '7'
+      value: REFUSED
+    - id: '9'
+      value: DON'T KNOW
+    _sourceData:
+      phenx:
+        variableId: PX250201210000
+        redcapName: Auditory_Perception_Noise_Exposure_Firearms_Usage
+        originalQuestion: This next question is about {your/SP's} use of firearms that {you/he/she} may
+          have used for target shooting, hunting, for {your/his/her} job or in military service. {Have
+          you/Has SP} ever used firearms for any reason?
+  - id: PX250201220000
+    fieldType: radio
+    question: 'How many total rounds {have you/has SP} ever fired? READ CATEGORIES IF NECESSARY. INTERVIEWER:
+      ONE ROUND EQUALS ONE SHOT. INCLUDE TARGET SHOOTING, HUNTING, YOUR JOB, AND MILITARY SERVICE.'
+    options:
+    - id: '1'
+      value: '1 TO LESS THAN 100 ROUNDS'
+    - id: '2'
+      value: '100 TO LESS THAN 1000 ROUNDS'
+    - id: '3'
+      value: '1000 TO LESS THAN 10,000 ROUNDS'
+    - id: '4'
+      value: '10,000 TO LESS THAN 50,000 ROUNDS'
+    - id: '5'
+      value: '50,000 ROUNDS OR MORE'
+    - id: '7'
+      value: REFUSED
+    - id: '9'
+      value: DON'T KNOW
+    _sourceData:
+      phenx:
+        variableId: PX250201220000
+        redcapName: Auditory_Perception_Noise_Exposure_Firearms_Usage_History
+        originalQuestion: 'How many total rounds {have you/has SP} ever fired? READ CATEGORIES IF NECESSARY.
+          INTERVIEWER: ONE ROUND EQUALS ONE SHOT. INCLUDE TARGET SHOOTING, HUNTING, YOUR JOB, AND MILITARY
+          SERVICE.'
+  - id: PX250201230000
+    fieldType: radio
+    question: How often {did you/did SP} wear hearing protection devices (ear plugs, ear muffs) when shooting
+      firearms?
+    options:
+    - id: '1'
+      value: always
+    - id: '2'
+      value: usually
+    - id: '3'
+      value: about half the time
+    - id: '4'
+      value: seldom
+    - id: '5'
+      value: never
+    - id: '7'
+      value: REFUSED
+    - id: '9'
+      value: DON'T KNOW
+    _sourceData:
+      phenx:
+        variableId: PX250201230000
+        redcapName: Auditory_Perception_Noise_Exposure_Firearms_Safety_Protection
+        originalQuestion: How often {did you/did SP} wear hearing protection devices (ear plugs, ear muffs)
+          when shooting firearms?
+  - id: PX250201240000
+    fieldType: radio
+    question: '{Have you/Has SP} ever had a job, or combination of jobs where {you were/s/he was} exposed
+      to loud sounds or noise for 4 = or more hours a day, several days a week? Loud means so loud that
+      {you/s/he} must speak in a raised voice to be heard.'
+    options:
+    - id: '1'
+      value: 'YES'
+    - id: '2'
+      value: 'NO'
+    - id: '3'
+      value: NEVER WORKED
+    - id: '7'
+      value: REFUSED
+    - id: '9'
+      value: DON'T KNOW
+    _sourceData:
+      phenx:
+        variableId: PX250201240000
+        redcapName: Auditory_Perception_Noise_Exposure_Job_Loud_Noise_Sound
+        originalQuestion: '{Have you/Has SP} ever had a job, or combination of jobs where {you were/s/he
+          was} exposed to loud sounds or noise for 4 = or more hours a day, several days a week? Loud
+          means so loud that {you/s/he} must speak in a raised voice to be heard.'
+  - id: PX250201250000
+    fieldType: radio
+    question: For how many months or years {have you/has SP} been exposed at work to loud sounds or noise
+      for 4 = or more hours a day, several days a week? READ CATEGORIES IF NECESSARY
+    options:
+    - id: '1'
+      value: LESS THAN 3 MONTHS
+    - id: '2'
+      value: '3 TO 11 MONTHS'
+    - id: '3'
+      value: '1 TO 2 YEARS'
+    - id: '4'
+      value: '3 TO 4 YEARS'
+    - id: '5'
+      value: '5 TO 9 YEARS'
+    - id: '6'
+      value: '10 TO 14 YEARS'
+    - id: '7'
+      value: '15 OR MORE YEARS'
+    - id: '77'
+      value: REFUSED
+    - id: '99'
+      value: DON'T KNOW
+    _sourceData:
+      phenx:
+        variableId: PX250201250000
+        redcapName: Auditory_Perception_Noise_Exposure_Job_Loud_Noise_Sound_History
+        originalQuestion: For how many months or years {have you/has SP} been exposed at work to loud
+          sounds or noise for 4 = or more hours a day, several days a week? READ CATEGORIES IF NECESSARY
+  - id: PX250201260000
+    fieldType: radio
+    question: In {your/SP's} work {were you/was he/was she} exposed to very loud noise? Very loud noise
+      is noise that is so loud {you have/he has/she has} to shout in order to be understood by someone
+      standing 3 = feet away from {you/him/her}.
+    options:
+    - id: '1'
+      value: 'YES'
+    - id: '2'
+      value: 'NO'
+    - id: '7'
+      value: REFUSED
+    - id: '9'
+      value: DON'T KNOW
+    _sourceData:
+      phenx:
+        variableId: PX250201260000
+        redcapName: Auditory_Perception_Noise_Exposure_Job_Very_Loud_Noise_Sound
+        originalQuestion: In {your/SP's} work {were you/was he/was she} exposed to very loud noise? Very
+          loud noise is noise that is so loud {you have/he has/she has} to shout in order to be understood
+          by someone standing 3 = feet away from {you/him/her}.
+  - id: PX250201270000
+    fieldType: radio
+    question: This next question is about {your/SP's} work in jobs where there was very loud noise for
+      4 = or more hours a day, several days a week. Please give me the total number of months or years
+      for all jobs where this has happened. READ CATEGORIES IF NECESSARY
+    options:
+    - id: '1'
+      value: LESS THAN 3 MONTHS
+    - id: '2'
+      value: '3 TO 11 MONTHS'
+    - id: '3'
+      value: '1 TO 2 YEARS'
+    - id: '4'
+      value: '3 TO 4 YEARS'
+    - id: '5'
+      value: '5 TO 9 YEARS'
+    - id: '6'
+      value: '10 TO 14 YEARS'
+    - id: '7'
+      value: '15 OR MORE YEARS'
+    - id: '77'
+      value: REFUSED
+    - id: '99'
+      value: DON'T KNOW
+    _sourceData:
+      phenx:
+        variableId: PX250201270000
+        redcapName: Auditory_Perception_Noise_Exposure_Job_Very_Loud_Noise_Sound_History
+        originalQuestion: This next question is about {your/SP's} work in jobs where there was very loud
+          noise for 4 = or more hours a day, several days a week. Please give me the total number of months
+          or years for all jobs where this has happened. READ CATEGORIES IF NECESSARY
+  - id: PX250201280000
+    fieldType: radio
+    question: Outside of a job, {have you/has SP} ever been exposed to very loud noise or music for 10
+      or more hours a week? This is noise so loud that {you have/s/he has} to shout to be understood or
+      heard 3 = feet away. Examples are noise from power tools, lawn mowers, farm machinery, cars, trucks,
+      motorcycles, motor boats, or loud music.
+    options:
+    - id: '1'
+      value: 'YES'
+    - id: '2'
+      value: 'NO'
+    - id: '3'
+      value: NEVER WORKED
+    - id: '7'
+      value: REFUSED
+    - id: '9'
+      value: DON'T KNOW
+    _sourceData:
+      phenx:
+        variableId: PX250201280000
+        redcapName: Auditory_Perception_Noise_Exposure_Loud_Noise_Sound
+        originalQuestion: Outside of a job, {have you/has SP} ever been exposed to very loud noise or
+          music for 10 or more hours a week? This is noise so loud that {you have/s/he has} to shout to
+          be understood or heard 3 = feet away. Examples are noise from power tools, lawn mowers, farm
+          machinery, cars, trucks, motorcycles, motor boats, or loud music.
+  - id: PX250201290000
+    fieldType: radio
+    question: 'In the past 12 = months, how often {did you/did SP} wear hearing protection devices (ear
+      plugs, ear muffs) when exposed to very loud sounds or noise? Please include both on the job and
+      off the job exposures. DEFINITIONS: Protective Hearing Device: These protect you from noise that
+      is so loud that it might damage your hearing. Examples are ear plugs, protective earmuffs, or special
+      headphones.'
+    options:
+    - id: '1'
+      value: ALWAYS
+    - id: '2'
+      value: USUALLY
+    - id: '3'
+      value: ABOUT HALF THE TIME
+    - id: '4'
+      value: SELDOM
+    - id: '5'
+      value: NEVER
+    - id: '6'
+      value: NO NOISE EXPOSURE PAST 12,MONTHS
+    - id: '77'
+      value: REFUSED
+    - id: '99'
+      value: DON'T KNOW
+    _sourceData:
+      phenx:
+        variableId: PX250201290000
+        redcapName: Auditory_Perception_Noise_Exposure_Loud_Noise_Sound_Hearing_Protection
+        originalQuestion: 'In the past 12 = months, how often {did you/did SP} wear hearing protection
+          devices (ear plugs, ear muffs) when exposed to very loud sounds or noise? Please include both
+          on the job and off the job exposures. DEFINITIONS: Protective Hearing Device: These protect
+          you from noise that is so loud that it might damage your hearing. Examples are ear plugs, protective
+          earmuffs, or special headphones.'
