@@ -2,7 +2,19 @@
 
 Browse the PhenX Toolkit catalog, open a prebuilt form in the eSheet builder, try its questions in Preview, or export an edited copy. This repository holds native eSheet YAML, the source instruments used to build it, and a dated catalog snapshot. The builder reads these files directly on your computer.
 
-## Open the builder
+## Try a form online
+
+Open an example below and choose **Download raw file** on GitHub. Open the [public eSheet demo](https://esheet.mieweb.org/demo/), choose **Form Builder**, and use **Import** to load the downloaded YAML. Select **Preview** to try the questions or **Build** to edit them.
+
+| Example YAML | What to look for |
+| --- | --- |
+| [Oral Mucosal Lesions](forms/phenx-081001/form.yaml) | Answer Yes to the first question to see the follow-up. Change it to No to hide it. |
+| [Food Insecurity](forms/phenx-270301/form.yaml) | Try the USDA six-item household interview. The meal-size question controls the frequency follow-up. |
+| [Rheumatic Fever/Rheumatic Heart Disease](forms/phenx-041401/form.yaml) | Follow the medication history branch of this cardiovascular questionnaire. |
+| [Coronavirus Anxiety Scale](forms/phenx-960401/form.yaml) | See how five matrix rows become individual frequency questions under their shared two-week prompt. |
+| [Auditory Perception and Noise Exposure](forms/phenx-250201/form.yaml) | Explore a longer interview on hearing and environmental noise exposure. |
+
+## Run the full gallery locally
 
 Use Node.js 22.12 or later and the pnpm version pinned in `package.json`. Start the gallery from the repository root.
 
@@ -13,15 +25,7 @@ pnpm builder
 
 Open the local address printed by Vite. **Ready forms** lists examples you can edit. **All protocols** searches the full catalog by title, topic, source or PhenX ID. Reviewed forms can also be found by their published LOINC or HPO identifiers when available. A catalog entry without a local form links to the official protocol and explains its current status.
 
-| Try in Preview | What to look for |
-| --- | --- |
-| [Oral Mucosal Lesions](http://127.0.0.1:42397/?protocol=081001&view=preview) | Answer Yes to the first question to see the follow-up. Change it to No to hide it. |
-| [Food Insecurity](http://127.0.0.1:42397/?protocol=270301&view=preview) | Try the USDA six-item household interview. The meal-size question controls the frequency follow-up. |
-| [Rheumatic Fever/Rheumatic Heart Disease](http://127.0.0.1:42397/?protocol=041401&view=preview) | Follow the medication history branch of this cardiovascular questionnaire. |
-| [Coronavirus Anxiety Scale](http://127.0.0.1:42397/?protocol=960401&view=preview) | See how five matrix rows become individual frequency questions under their shared two-week prompt. |
-| [Auditory Perception and Noise Exposure](http://127.0.0.1:42397/?protocol=250201&view=preview) | Explore a longer interview on hearing and environmental noise exposure. |
-
-Switch to **Build** to edit, then **Export** to keep a copy. Gallery edits last for the current browser session in that tab until the page reloads. For an existing builder, import the desired protocol's `forms/phenx-<id>/form.yaml` directly.
+Use **Export** to save an edited copy before reloading the gallery.
 
 ## What the repository distributes
 
